@@ -27,7 +27,7 @@ import { readdir, readFile, writeFile, mkdir } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
 import path from 'node:path';
 import * as parse5 from 'parse5';
-import { LANGUAGES, TRANSLATED, byCode, keyOf, ASTRO_CID } from '../src/i18n/languages.mjs';
+import { LANGUAGES, TRANSLATED, byCode, keyOf, ASTRO_CID, SCOPE_ATTR_NAME } from '../src/i18n/languages.mjs';
 
 const { parse, parseFragment, serialize } = parse5;
 
@@ -178,8 +178,8 @@ function stamp(doc) {
         const html = RAW.has(el.tagName) ? rawText(el) : serialize(el.content || el);
         rec.textKey = keyOf(html);
         /* The scoped-style attribute this build gave the carrier's children,
-           so a translation can carry the same one (see withCid). */
-        rec.cid = /data-astro-cid-[a-z0-9]+/.exec(html)?.[0] || null;
+           so a translation can carry the same one (see withScopeAttr). */
+        rec.scopeAttr = html.match(SCOPE_ATTR_NAME)?.[0] || null;
         add(rec.textKey);
       }
     }
@@ -198,9 +198,9 @@ function stamp(doc) {
 /* A dictionary entry may hold the scoped-style attribute of the build it was
    translated from. Swap it for this build's, or drop it when the English has
    none, so scoped CSS still reaches the translated markup. */
-function withCid(html, cid) {
-  return cid
-    ? html.replace(/data-astro-cid-[a-z0-9]+/g, cid)
+function withScopeAttr(html, scopeAttr) {
+  return scopeAttr
+    ? html.replace(SCOPE_ATTR_NAME, scopeAttr)
     : html.replace(ASTRO_CID, '');
 }
 function translate(doc, lang, ctx, info) {
@@ -249,7 +249,7 @@ function translate(doc, lang, ctx, info) {
         let out;
         if (isLd(node)) out = pt ? getAttr(node, 'data-pt') : ldFor(node);
         else if (pt) out = getAttr(node, 'data-pt');
-        else if (has(dict, rec.textKey)) out = withCid(dict[rec.textKey], rec.cid);
+        else if (has(dict, rec.textKey)) out = withScopeAttr(dict[rec.textKey], rec.scopeAttr);
         if (out != null) {
           /* Outer element wins: its old descendants are gone and not visited. */
           setChildren(node, RAW.has(node.tagName) ? [textNode(out)] : parseFragment(node, out).childNodes);

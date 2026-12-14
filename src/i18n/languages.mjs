@@ -27,6 +27,11 @@ export const byCode = (code) => LANGUAGES.find((l) => l.code === code);
 /* Dictionary key for an English string: Astro's scoped-style attributes
    (data-astro-cid-…) removed, because their hash changes between Astro
    versions, then whitespace collapsed and trimmed. Used the same way at build
-   time and in the browser. */
-export const ASTRO_CID = /\s+data-astro-cid-[a-z0-9]+(?:="")?/g;
+   time and in the browser (Base.astro keeps its own copy of the pattern,
+   because its inline script can't import this module). */
+const SCOPE_ATTR = 'data-astro-cid-[a-z0-9]+';
+/* The attribute name alone, e.g. data-astro-cid-abc123. */
+export const SCOPE_ATTR_NAME = new RegExp(SCOPE_ATTR, 'g');
+/* The attribute with its leading space and optional empty value. */
+export const ASTRO_CID = new RegExp(`\\s+${SCOPE_ATTR}(?:="")?`, 'g');
 export const keyOf = (s) => String(s).replace(ASTRO_CID, '').replace(/\s+/g, ' ').trim();
