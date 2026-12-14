@@ -24,6 +24,9 @@ export const SOURCE_LANG = 'en';
 export const TRANSLATED = LANGUAGES.filter((l) => l.code !== SOURCE_LANG);
 export const byCode = (code) => LANGUAGES.find((l) => l.code === code);
 
-/* Dictionary key for an English string: whitespace collapsed and trimmed.
-   Used the same way at build time and in the browser. */
-export const keyOf = (s) => String(s).replace(/\s+/g, ' ').trim();
+/* Dictionary key for an English string: Astro's scoped-style attributes
+   (data-astro-cid-…) removed, because their hash changes between Astro
+   versions, then whitespace collapsed and trimmed. Used the same way at build
+   time and in the browser. */
+export const ASTRO_CID = /\s+data-astro-cid-[a-z0-9]+(?:="")?/g;
+export const keyOf = (s) => String(s).replace(ASTRO_CID, '').replace(/\s+/g, ' ').trim();

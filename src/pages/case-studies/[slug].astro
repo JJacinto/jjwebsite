@@ -429,7 +429,7 @@ document.getElementById('pwAsk')?.addEventListener('click', function () {
   var title = (jjLangNow() === 'pt' && this.getAttribute('data-title-pt')) || this.getAttribute('data-title') || '';
   if (typeof window.jjComposeWith === 'function') {
     window.jjComposeWith(jjT2(
-      'Hi João, could you send me the password for the case studies? I'd like to read "{title}".',
+      "Hi João, could you send me the password for the case studies? I'd like to read \"{title}\".",
       'Olá João, podes enviar-me a palavra-passe dos casos de estudo? Gostava de ler "{title}".'
     ).replace('{title}', title));
   }
