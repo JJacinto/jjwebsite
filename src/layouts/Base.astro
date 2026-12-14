@@ -641,8 +641,9 @@ const FLAGS: Record<string, string> = {
   }
   function current() { return codeOfLang(root.lang); }
   /* The dictionary key for an English string (same as keyOf() in
-     src/i18n/languages.mjs): whitespace collapsed and trimmed. */
-  function keyOf(s) { return String(s).replace(/\s+/g, ' ').trim(); }
+     src/i18n/languages.mjs): scoped-style attributes removed, whitespace
+     collapsed and trimmed. */
+  function keyOf(s) { return String(s).replace(/\s+data-astro-cid-[a-z0-9]+(?:="")?/g, '').replace(/\s+/g, ' ').trim(); }
   function mode() { return root.dataset.langMode === 'fetch' ? 'fetch' : 'url'; }
 
   /* ---------- stamping ---------- */

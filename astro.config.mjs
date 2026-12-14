@@ -25,6 +25,17 @@ export default defineConfig({
     i18nPages(),
   ],
   outDir: './dist',
+  /* Astro 7 defaults to 'jsx', which drops whitespace between inline
+     elements. Keep the Astro 6 behaviour so copy spacing doesn't change. */
+  compressHTML: true,
+  vite: {
+    build: {
+      /* Astro 7 (Vite 8) defaults to esnext and strips vendor prefixes such
+         as -webkit-backdrop-filter that older Safari still needs. Same
+         browser floor as Vite 7's default. */
+      cssTarget: ['chrome107', 'edge107', 'firefox104', 'safari16'],
+    },
+  },
   redirects: {
     '/en/':              '/',
     '/en/about':         '/about',

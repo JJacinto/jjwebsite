@@ -27,7 +27,7 @@ import { readdir, readFile, writeFile, mkdir } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
 import path from 'node:path';
 import * as parse5 from 'parse5';
-import { LANGUAGES, TRANSLATED, byCode, keyOf } from '../src/i18n/languages.mjs';
+import { LANGUAGES, TRANSLATED, byCode, keyOf, ASTRO_CID, SCOPE_ATTR_NAME } from '../src/i18n/languages.mjs';
 
 const { parse, parseFragment, serialize } = parse5;
 
@@ -175,7 +175,11 @@ function stamp(doc) {
     if (hasPt) {
       if (isLd(el)) ldKeys(rawText(el), add);
       else {
-        rec.textKey = keyOf(RAW.has(el.tagName) ? rawText(el) : serialize(el.content || el));
+        const html = RAW.has(el.tagName) ? rawText(el) : serialize(el.content || el);
+        rec.textKey = keyOf(html);
+        /* The scoped-style attribute this build gave the carrier's children,
+           so a translation can carry the same one (see withScopeAttr). */
+        rec.scopeAttr = html.match(SCOPE_ATTR_NAME)?.[0] || null;
         add(rec.textKey);
       }
     }
@@ -191,6 +195,14 @@ function stamp(doc) {
 }
 
 /* ---- translation ---- */
+/* A dictionary entry may hold the scoped-style attribute of the build it was
+   translated from. Swap it for this build's, or drop it when the English has
+   none, so scoped CSS still reaches the translated markup. */
+function withScopeAttr(html, scopeAttr) {
+  return scopeAttr
+    ? html.replace(SCOPE_ATTR_NAME, scopeAttr)
+    : html.replace(ASTRO_CID, '');
+}
 function translate(doc, lang, ctx, info) {
   const pt = lang.code === 'pt';
   const dict = ctx.dicts?.[lang.code] || {};
@@ -237,7 +249,7 @@ function translate(doc, lang, ctx, info) {
         let out;
         if (isLd(node)) out = pt ? getAttr(node, 'data-pt') : ldFor(node);
         else if (pt) out = getAttr(node, 'data-pt');
-        else if (has(dict, rec.textKey)) out = dict[rec.textKey];
+        else if (has(dict, rec.textKey)) out = withScopeAttr(dict[rec.textKey], rec.scopeAttr);
         if (out != null) {
           /* Outer element wins: its old descendants are gone and not visited. */
           setChildren(node, RAW.has(node.tagName) ? [textNode(out)] : parseFragment(node, out).childNodes);
@@ -348,7 +360,10 @@ async function loadDicts(rootDir) {
   const uis = {};
   for (const l of TRANSLATED) {
     if (l.code === 'pt') continue;
-    dicts[l.code] = await readJson(path.join(rootDir, 'src', 'i18n', 'pages', `${l.code}.json`), {});
+    /* Re-keyed with keyOf so entries saved with an older scoped-style hash
+       in their key still match. */
+    const raw = await readJson(path.join(rootDir, 'src', 'i18n', 'pages', `${l.code}.json`), {});
+    dicts[l.code] = Object.fromEntries(Object.entries(raw).map(([k, v]) => [keyOf(k), v]));
     uis[l.code] = await readJson(path.join(rootDir, 'src', 'i18n', 'ui', `${l.code}.json`), null);
   }
   return { dicts, uis };

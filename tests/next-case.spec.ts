@@ -21,13 +21,11 @@ test.describe('next-case pager', () => {
     expect(page.url()).toContain(VISIBLE_CASE_SLUGS[0]);
   });
 
-  test('hidden case is still reachable by direct URL', async ({ page }) => {
-    const response = await page.goto(`/case-studies/${HIDDEN_CASE_SLUG}`);
-    expect(response?.status()).toBe(200);
-
-    // Soft-hide: even on the hidden page, the pager still walks visible cases.
-    const nextHref = await page.locator('.next-case').getAttribute('href');
-    expect(nextHref).not.toContain(HIDDEN_CASE_SLUG);
-    expect(VISIBLE_CASE_SLUGS.some(s => nextHref?.includes(s))).toBe(true);
+  test('hidden case URL sends visitors to the case studies list', async ({ page }) => {
+    // Hidden cases are not built; their old URL is a stub page that redirects
+    // (src/pages/case-studies/reshaping-an-ai-training-platform.astro).
+    await page.goto(`/case-studies/${HIDDEN_CASE_SLUG}`);
+    await page.waitForURL('**/case-studies/');
+    await expect(page.locator('.next-case')).toHaveCount(0);
   });
 });

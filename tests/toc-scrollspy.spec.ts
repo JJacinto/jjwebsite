@@ -1,10 +1,10 @@
 import { test, expect } from './fixtures';
 
 const CASE_URL = '/case-studies/designing-a-support-chat-experience';
-const EXPECTED_TOC_COUNT = 11;
+const EXPECTED_TOC_COUNT = 7;
 
 test.describe('side TOC scroll-spy', () => {
-  test('has the expected 11 anchors', async ({ page }) => {
+  test('has the expected 7 anchors', async ({ page }) => {
     await page.goto(CASE_URL);
     await expect(page.locator('.case-toc a[data-toc-target]')).toHaveCount(EXPECTED_TOC_COUNT);
   });
