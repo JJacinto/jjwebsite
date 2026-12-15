@@ -1520,7 +1520,13 @@ p { font-family: var(--font-body); font-size: 0.95rem; color: var(--fg2); line-h
 /* ============================================================
    Case study data
    ============================================================ */
-const CASE_PASSWORD = 'alohomora';
+/* SHA-256 of the lowercased password; the plaintext is not kept in the repo. */
+const CASE_PASSWORD_SHA256 = 'f6cf7f88816a2ec9b06d512d87224c0a7e04f4bc9b0acefbe837af735b4c78e9';
+function jjSha256Hex(text) {
+  return crypto.subtle.digest('SHA-256', new TextEncoder().encode(text)).then(function (buf) {
+    return Array.from(new Uint8Array(buf)).map(function (b) { return b.toString(16).padStart(2, '0'); }).join('');
+  });
+}
 
 function isUnlocked() {
   return sessionStorage.getItem('jj-case-unlocked') === '1';
@@ -1556,11 +1562,11 @@ function renderPasswordGate(caseId) {
   setTimeout(() => document.getElementById('pwInput')?.focus(), 50);
 }
 
-function submitPassword(e, caseId) {
+async function submitPassword(e, caseId) {
   e.preventDefault();
   const input = document.getElementById('pwInput');
   const error = document.getElementById('pwError');
-  if (input.value.trim().toLowerCase() === CASE_PASSWORD) {
+  if (await jjSha256Hex(input.value.trim().toLowerCase()) === CASE_PASSWORD_SHA256) {
     sessionStorage.setItem('jj-case-unlocked', '1');
     renderCasePage(caseId);
   } else {
