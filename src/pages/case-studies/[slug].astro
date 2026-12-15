@@ -5,6 +5,7 @@ import RedefiningWebinarBody from '../../components/cases/RedefiningWebinarBody.
 import UnderstandingWebinarOrganizersBody from '../../components/cases/UnderstandingWebinarOrganizersBody.astro';
 import LeadingDesignSystemBody from '../../components/cases/LeadingDesignSystemBody.astro';
 import DesigningSupportChatBody from '../../components/cases/DesigningSupportChatBody.astro';
+import PoliciesPermissionsBody from '../../components/cases/PoliciesPermissionsBody.astro';
 import CaseSummary from '../../components/cases/CaseSummary.astro';
 
 /* Hidden cases are not built: no page, no sitemap entry (see cases.ts). */
@@ -30,6 +31,7 @@ const customBodySlugs = new Set([
   'understanding-webinar-organizers',
   'leading-and-managing-a-design-system',
   'designing-a-support-chat-experience',
+  'policies-and-permissions',
 ]);
 const hasCustomBody = customBodySlugs.has(c.slug);
 
@@ -173,6 +175,10 @@ const tocItems = c.slug === 'redefining-webinar-customization'
           <DesigningSupportChatBody>
             <CaseSummary c={c} />
           </DesigningSupportChatBody>
+        ) : c.slug === 'policies-and-permissions' ? (
+          <PoliciesPermissionsBody>
+            <CaseSummary c={c} />
+          </PoliciesPermissionsBody>
         ) : (
           <RedefiningWebinarBody>
             <CaseSummary c={c} />

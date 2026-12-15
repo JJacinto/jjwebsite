@@ -60,6 +60,40 @@ export interface Case {
 
 export const CASES: Case[] = [
   {
+    /* DRAFT, not built. Skeleton for the Anchorage case: every field marked
+       [TODO: João to confirm] still needs João's real facts. Nothing here is
+       invented beyond what the site already says (40 steps to 1, Shared
+       Policies, the 2026 Impact Award). Flip hidden to false only after the
+       TODOs are gone and João has checked what Anchorage allows in public. */
+    hidden: true,
+    slug: 'policies-and-permissions',
+    legacyId: 'case-anchorage',
+    cat: 'Design · Anchorage Digital',
+    title: 'Policies and permissions',
+    subtitle: 'Redesigning how institutions set who can approve what at Anchorage Digital. A 40-step admin flow became one configuration step.',
+    img: '/assets/images/case-anchorage.avif', imgW: 1600, imgH: 900, /* [TODO: João to confirm] image does not exist yet */
+    year: '[TODO: João to confirm]', role: 'Senior Product Designer, Core Experience', company: 'Anchorage Digital', duration: '[TODO: João to confirm]',
+    keywords: ['Permissions', 'Policy design', 'Enterprise admin', 'Information architecture', 'Crypto infrastructure'],
+    achievements: [],
+    outcomes: [
+      { n: '40 → 1', title: 'Admin steps', desc: 'to set up a policy, before and after the redesign [TODO: João to confirm how this was counted]' },
+      { n: '[TODO]', title: '[TODO: João to confirm]', desc: '[TODO: a second measured outcome, e.g. setup time, support tickets or errors]' },
+    ],
+    sections: [],
+    quote: '',
+    intro: '[TODO: João to confirm] One paragraph for search engines: Anchorage Digital, my role, when, how, and the outcome (40 admin steps down to one).',
+    problem: 'Setting who could approve what took an admin through about 40 steps. [TODO: João to confirm: who the admins were and what went wrong because of it]',
+    cut: '[TODO: João to confirm] What we chose not to build, and why.',
+    shipped: 'One configuration step for policies and permissions. [TODO: João to confirm what that step looks like]',
+    result: 'A 40-step admin flow became one configuration step. [TODO: João to confirm a second result and the 2026 Impact Award link]',
+    cardNum: '40 → 1', cardLabel: 'admin steps',
+    decisions: [
+      { title: '[TODO: Decision 1]', body: '[TODO: João to confirm]' },
+      { title: '[TODO: Decision 2]', body: '[TODO: João to confirm]' },
+      { title: '[TODO: Decision 3]', body: '[TODO: João to confirm]' },
+    ],
+  },
+  {
     slug: 'redefining-webinar-customization',
     legacyId: 'case-webinar',
     cat: 'Design · StreamYard',
