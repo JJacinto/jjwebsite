@@ -1,3 +1,5 @@
+> **Out of date.** This folder is the earlier single-file version of the site, kept for reference. The live site is the Astro app in `src/` (see the root `README.md` and `docs/deploy.md`). `nginx.conf` and `docker-compose.yml` here still describe the nginx container on the NAS; see `docs/security-bar.md`.
+
 # João Jacinto — Personal Website
 
 A single-page portfolio website built with vanilla HTML/CSS/JS. No build step, no dependencies — just static files served by nginx.

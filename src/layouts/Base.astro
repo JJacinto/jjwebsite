@@ -129,7 +129,8 @@ const schemaGraphPt = buildGraph(true);
 const ldEscape = (g: unknown) => JSON.stringify(g).replace(/</g, '\\u003c');
 
 /* Umami analytics — privacy-friendly, no cookies. Renders only when
-   both env vars are set in the hosting platform (Vercel/Netlify/etc.):
+   both env vars are set at build time (the env block of the build step
+   in .github/workflows/deploy.yml):
    - PUBLIC_UMAMI_SCRIPT_URL  e.g. https://analytics.joaojacinto.com/script.js
    - PUBLIC_UMAMI_WEBSITE_ID  e.g. 1a2b3c4d-... (from Umami dashboard) */
 const umamiSrc = import.meta.env.PUBLIC_UMAMI_SCRIPT_URL;
