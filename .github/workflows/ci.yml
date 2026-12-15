@@ -1,0 +1,48 @@
+name: Checks
+
+# Runs on every pull request to main, so a broken build, a failing test
+# or a high/critical production advisory shows up before the merge, not
+# after the deploy. Nothing here has secrets: no deploy, no tunnel.
+on:
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+# Read-only token (security bar rule 5).
+permissions:
+  contents: read
+
+concurrency:
+  group: checks-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  checks:
+    # Pinned: Playwright 1.60 has no browser build for ubuntu-latest (26.04).
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4.3.1
+        with:
+          persist-credentials: false
+
+      - name: Set up Node.js
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: '22'
+          cache: 'npm'
+
+      - name: Install dependencies
+        run: npm ci
+
+      # Security bar rule 6: fail on high/critical advisories in what ships.
+      - name: Audit production dependencies
+        run: npm audit --omit=dev --audit-level=high
+
+      - name: Install Playwright browser
+        run: npx playwright install --with-deps chromium
+
+      # The Playwright config builds the site and serves the preview itself.
+      - name: Build and test
+        run: npm test

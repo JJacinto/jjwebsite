@@ -30,6 +30,7 @@ A change touching any of these also gets a diff-only `security-reviewer` pass.
 
 ## Automatic checks
 - Pre-commit: gitleaks `--redact` (phase 2).
+- ci.yml (every PR to main): `npm audit --omit=dev --audit-level=high`, build and Playwright tests; SHA-pinned actions, read-only token.
 - deploy.yml: gitleaks step, `npm audit` gate, pinned actions, minimal permissions (phase 2). Dependabot, weekly and grouped (phase 2).
 - Weekly job: live header check, TLS expiry, full npm audit (phase 3).
 
