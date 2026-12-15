@@ -10,9 +10,27 @@ test.describe('case-study password gate', () => {
     await expect(page.locator('#pwInput')).toBeFocused();
   });
 
-  test('correct password unlocks and persists in sessionStorage', async ({ page }) => {
+  test('public abstract (hero, summary, outcomes) is visible while locked', async ({ page }) => {
     await page.goto(CASE_URL);
-    await page.locator('#pwInput').fill('alohomora');
+    const overlay = page.locator('#pw-overlay');
+    await expect(overlay.locator('.case-gate-head .case-cat')).toBeVisible();
+    await expect(overlay.locator('.case-gate-head .case-title')).toBeVisible();
+    await expect(overlay.locator('.case-gate-head .case-subtitle')).toBeVisible();
+    await expect(overlay.locator('.case-summary')).toBeVisible();
+    await expect(overlay.locator('.case-summary-row')).toHaveCount(4);
+    await expect(page.locator('#case-content')).toBeHidden();
+  });
+
+  test('a matching SHA-256 digest unlocks and persists in sessionStorage', async ({ page }) => {
+    await page.goto(CASE_URL);
+    // Make digest() return the stored digest, so the compare is exercised
+    // without the password appearing in the tests.
+    await page.evaluate(() => {
+      const hex: string = (window as any).eval('CASE_PASSWORD_SHA256');
+      const bytes = new Uint8Array(hex.match(/../g)!.map(h => parseInt(h, 16)));
+      (crypto.subtle as any).digest = async () => bytes.buffer;
+    });
+    await page.locator('#pwInput').fill('anything');
     await page.locator('#pwForm button[type="submit"]').click();
 
     await expect(page.locator('#case-content')).toBeVisible();
@@ -20,6 +38,19 @@ test.describe('case-study password gate', () => {
 
     const flag = await page.evaluate(() => sessionStorage.getItem('jj-case-unlocked'));
     expect(flag).toBe('1');
+  });
+
+  test('the digest constant is a SHA-256 hex and a wrong input does not match it', async ({ page }) => {
+    await page.goto(CASE_URL);
+    const r = await page.evaluate(async () => {
+      const w = window as any;
+      const stored: string = w.eval('CASE_PASSWORD_SHA256');
+      const wrong: string = await w.eval("jjSha256Hex('wrong')");
+      return { stored, wrong };
+    });
+    expect(r.stored).toMatch(/^[0-9a-f]{64}$/);
+    expect(r.wrong).toMatch(/^[0-9a-f]{64}$/);
+    expect(r.wrong).not.toBe(r.stored);
   });
 
   test('wrong password shakes the input, clears it, and shows an error', async ({ page }) => {
