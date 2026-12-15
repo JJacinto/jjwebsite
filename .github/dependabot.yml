@@ -1,0 +1,11 @@
+# Keeps the SHA-pinned actions current. Each bump is a small PR that runs the
+# same checks as any other (ci.yml); merging it is the only step.
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+    groups:
+      actions:
+        patterns: ['*']

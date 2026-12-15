@@ -19,26 +19,37 @@ concurrency:
   group: deploy-nas
   cancel-in-progress: false
 
+# The deploy only reads the repo. Secrets reach it through env, not the token.
+permissions:
+  contents: read
+
 jobs:
   deploy:
-    runs-on: ubuntu-latest
+    # Same image as ci.yml, so a green PR check means the same build here.
+    runs-on: ubuntu-24.04
     # A healthy deploy takes ~2 min. Never sit for hours waiting on a login.
     timeout-minutes: 10
-    env:
-      TUNNEL_SERVICE_TOKEN_ID: ${{ secrets.CF_ACCESS_CLIENT_ID }}
-      TUNNEL_SERVICE_TOKEN_SECRET: ${{ secrets.CF_ACCESS_CLIENT_SECRET }}
+    # The tunnel token is given only to the steps that open the tunnel, so
+    # npm install and the build (third-party code) never see it.
     steps:
       - name: Checkout code
-        uses: actions/checkout@v4
+        uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4.3.1
+        with:
+          persist-credentials: false
 
       - name: Set up Node.js
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
         with:
           node-version: '22'
           cache: 'npm'
 
       - name: Install dependencies
         run: npm ci
+
+      # Security bar rule 6: no deploy with a high or critical advisory in
+      # the production dependencies.
+      - name: Audit production dependencies
+        run: npm audit --omit=dev --audit-level=high
 
       - name: Build Astro site
         env:
@@ -50,8 +61,15 @@ jobs:
         run: npm run build
 
       - name: Install cloudflared
+        # Pinned version and checksum: a changed or tampered package stops the
+        # deploy instead of running with the deploy secrets. Dependabot can't
+        # bump this one: to upgrade, change both values (docs/deploy.md).
+        env:
+          CLOUDFLARED_VERSION: '2026.12.0'
+          CLOUDFLARED_SHA256: '463f9762f77350d19cccfa2e8a518f7d69465af9532ef68427c6d1f740c5417d'
         run: |
-          curl -L --output cloudflared.deb https://github.com/cloudflare/cloudflared/releases/latest/download/cloudflared-linux-amd64.deb
+          curl -fsSL --output cloudflared.deb "https://github.com/cloudflare/cloudflared/releases/download/${CLOUDFLARED_VERSION}/cloudflared-linux-amd64.deb"
+          echo "${CLOUDFLARED_SHA256}  cloudflared.deb" | sha256sum -c -
           sudo dpkg -i cloudflared.deb
           cloudflared --version
 
@@ -65,18 +83,27 @@ jobs:
           printf '%s\n' "$SSH_PRIVATE_KEY" > "$HOME/.ssh/deploy_key"
           chmod 600 "$HOME/.ssh/deploy_key"
 
+          # The NAS SSH host key (public). Read through the tunnel on 2026-12-15.
+          # If the NAS is reinstalled or its key changes, the deploy stops at
+          # "Test SSH connection" with a host key error: see docs/deploy.md.
+          echo 'ssh.joaojacinto.com ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIOTr2WTcqGGTYhneuC6VKC883s+ziV00CWvupLw7PR8s' > "$HOME/.ssh/known_hosts"
+          chmod 600 "$HOME/.ssh/known_hosts"
+
           {
             echo "Host nas"
             echo "  HostName ssh.joaojacinto.com"
             echo "  User jjacinto8"
             echo "  IdentityFile $HOME/.ssh/deploy_key"
-            echo "  StrictHostKeyChecking no"
-            echo "  UserKnownHostsFile /dev/null"
+            echo "  StrictHostKeyChecking yes"
+            echo "  UserKnownHostsFile $HOME/.ssh/known_hosts"
             echo "  ProxyCommand cloudflared access ssh --hostname %h"
           } > "$HOME/.ssh/config"
           chmod 600 "$HOME/.ssh/config"
 
       - name: Test SSH connection
+        env:
+          TUNNEL_SERVICE_TOKEN_ID: ${{ secrets.CF_ACCESS_CLIENT_ID }}
+          TUNNEL_SERVICE_TOKEN_SECRET: ${{ secrets.CF_ACCESS_CLIENT_SECRET }}
         run: |
           # With a valid Cloudflare Access service token this takes seconds.
           # If Access rejects the token, cloudflared prints a browser login URL
@@ -88,9 +115,14 @@ jobs:
             return "${PIPESTATUS[0]}"
           }
           try_ssh && exit 0
-          echo "First try failed, retrying in 15 s"; sleep 15
-          try_ssh && exit 0
-          if grep -q "browser window should have opened" /tmp/ssh.log; then
+          # A changed host key won't fix itself: skip the retry.
+          if ! grep -q "Host key verification failed" /tmp/ssh.log; then
+            echo "First try failed, retrying in 15 s"; sleep 15
+            try_ssh && exit 0
+          fi
+          if grep -q "Host key verification failed" /tmp/ssh.log; then
+            echo "::error title=A chave SSH do NAS mudou::O NAS respondeu com uma chave diferente da guardada no deploy.yml. Se reinstalaste o NAS ou o SSH, ver docs/deploy.md (A chave SSH do NAS mudou). Se não, não faças deploy e investiga."
+          elif grep -q "browser window should have opened" /tmp/ssh.log; then
             echo "::error title=Cloudflare Access recusou o token::O túnel pediu login no browser em vez de aceitar o service token. Ver docs/deploy.md: no Cloudflare Zero Trust, Service Tokens > github-actions-joaojacinto-main > Rotate secret, e atualizar CF_ACCESS_CLIENT_ID e CF_ACCESS_CLIENT_SECRET no GitHub."
           else
             echo "::error title=Túnel não chegou ao SSH do NAS::O Access aceitou o token, mas a ligação ao NAS falhou. Ver o túnel nas-home (Networking > Tunnels): está Healthy e a rota ssh.joaojacinto.com aponta para ssh://host.docker.internal:22? O SSH do NAS está ligado?"
@@ -98,6 +130,9 @@ jobs:
           exit 1
 
       - name: Deploy via tar over SSH
+        env:
+          TUNNEL_SERVICE_TOKEN_ID: ${{ secrets.CF_ACCESS_CLIENT_ID }}
+          TUNNEL_SERVICE_TOKEN_SECRET: ${{ secrets.CF_ACCESS_CLIENT_SECRET }}
         run: |
           tar -cz \
             --exclude='.DS_Store' \
@@ -106,6 +141,9 @@ jobs:
             "tar -xz --overwrite -C /home/jjacinto8/sites/joaojacinto/public"
 
       - name: Fix permissions on NAS
+        env:
+          TUNNEL_SERVICE_TOKEN_ID: ${{ secrets.CF_ACCESS_CLIENT_ID }}
+          TUNNEL_SERVICE_TOKEN_SECRET: ${{ secrets.CF_ACCESS_CLIENT_SECRET }}
         run: |
           ssh -F "$HOME/.ssh/config" nas "\
             find /home/jjacinto8/sites/joaojacinto/public -type d -exec chmod 755 {} \; && \
