@@ -22,4 +22,8 @@ O token expira a 22 abr 2027: antes disso, **⋯ → Refresh token** (mantém as
 
 **Versão do cloudflared**: está fixa em `deploy.yml` (versão e SHA-256), para um pacote alterado não correr com os secrets. Para atualizar: escolhe a versão em github.com/cloudflare/cloudflared/releases, calcula o SHA-256 do `cloudflared-linux-amd64.deb` e troca os dois valores. As actions (`checkout`, `setup-node`) estão fixas por SHA e o Dependabot abre um PR por semana, agrupado, para as atualizar: basta fazer merge.
 
+## Mudar o nginx
+
+A config que o NAS deve correr está em `joao-website/nginx.conf`. Cada PR verifica-a contra o site construído (passo "Check nginx config" em `ci.yml`). O deploy não a copia: depois de mudar o ficheiro, pede "/nas aplica o nginx do site" numa sessão no PC. Essa sessão copia o ficheiro para o lado da config viva, corre `nginx -t` no contentor e faz reload.
+
 Os outros secrets do workflow: `SSH_PRIVATE_KEY` (chave do utilizador `jjacinto8` no NAS), `CF_API_TOKEN` e `CF_ZONE_ID` (purge da cache).
