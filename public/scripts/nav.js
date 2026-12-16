@@ -306,11 +306,29 @@ window.addEventListener('resize', movePillIndicator);
 function toggleMobile(force) {
   const menu   = document.getElementById('mobileMenu');
   const toggle = document.getElementById('navToggle');
+  const wasOpen = menu.classList.contains('open');
   const open   = menu.classList.toggle('open', typeof force === 'boolean' ? force : undefined);
   toggle.classList.toggle('open', open);
   toggle.setAttribute('aria-expanded', String(open));
   document.documentElement.classList.toggle('menu-open', open);
-  document.querySelectorAll('main, footer').forEach(el => { el.inert = open; });
+  /* Everything outside the bar and the menu goes inert while it is open
+     (the browser then keeps Tab, clicks and screen readers inside). The
+     elements that were already inert are left alone and not restored. */
+  Array.from(document.body.children).forEach(el => {
+    if (el === menu || el === document.getElementById('nav') || /^(SCRIPT|STYLE|LINK|TEMPLATE)$/.test(el.tagName)) return;
+    if (open) {
+      if (el.inert) return;
+      el.inert = true;
+      el.setAttribute('data-inert-by', 'menu');
+    } else if (el.getAttribute('data-inert-by') === 'menu') {
+      el.inert = false;
+      el.removeAttribute('data-inert-by');
+    }
+  });
+  if (open && !wasOpen) {
+    const first = menu.querySelector('a, button');
+    if (first) first.focus();
+  }
 }
 (function () {
   const menu   = document.getElementById('mobileMenu');
@@ -319,6 +337,20 @@ function toggleMobile(force) {
   /* Escape closes it and hands focus back to the menu button. */
   document.addEventListener('keydown', function (e) {
     if (e.key === 'Escape' && menu.classList.contains('open')) { toggleMobile(false); toggle.focus(); }
+  });
+  /* Tab goes round the bar and the menu while the menu is open (the rest
+     of the page is inert, so without this it would leave the document). */
+  document.addEventListener('keydown', function (e) {
+    if (e.key !== 'Tab' || !menu.classList.contains('open')) return;
+    const nav = document.getElementById('nav');
+    const items = Array.from(document.querySelectorAll('#nav a[href], #nav button, #mobileMenu a[href], #mobileMenu button'))
+      .filter(function (el) { return !el.disabled && !el.closest('[hidden], [inert]') && el.getClientRects().length && getComputedStyle(el).visibility !== 'hidden'; });
+    if (!items.length) return;
+    const first = items[0], last = items[items.length - 1];
+    const at = document.activeElement;
+    if (!nav || !(nav.contains(at) || menu.contains(at))) { e.preventDefault(); first.focus(); }
+    else if (e.shiftKey && at === first) { e.preventDefault(); last.focus(); }
+    else if (!e.shiftKey && at === last) { e.preventDefault(); first.focus(); }
   });
   /* Close it when the screen grows past the phone layout (rotation),
      where the menu button is gone. Matches the 680px rule in global.css. */

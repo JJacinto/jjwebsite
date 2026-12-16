@@ -555,7 +555,7 @@
         '" tabindex="' + (i === 0 ? '0' : '-1') + '" data-idx="' + i + '" type="button" data-pt="' + INTENT_LABELS_PT[i] + '">' + INTENT_LABELS[i] + '</button>';
     }).join('');
     return (
-      '<div class="compose-backdrop" id="compose-backdrop" role="presentation" aria-hidden="true">' +
+      '<div class="compose-backdrop" id="compose-backdrop" role="presentation" aria-hidden="true" inert>' +
         '<div class="compose-modal" id="compose-modal" role="dialog" aria-modal="true"' +
           ' aria-labelledby="compose-heading" aria-describedby="compose-desc">' +
           '<div class="compose-modal-top">' +
@@ -671,17 +671,56 @@
     if (slider) { slider.value = '2'; slider.dispatchEvent(new Event('input', { bubbles: true })); }
   };
 
+  /* While the modal is open the rest of the page is inert (the browser
+     skips it for Tab, clicks and screen readers). The siblings of the
+     modal's container get the attribute, not its ancestors, so the modal
+     itself stays live. An element that was already inert is left alone
+     and not restored. */
+  var INERT_MARK = 'data-inert-by';
+  var setPageInert = function (on) {
+    var keep = document.getElementById('compose-root');
+    Array.prototype.forEach.call(document.body.children, function (el) {
+      if (el === keep || /^(SCRIPT|STYLE|LINK|TEMPLATE)$/.test(el.tagName)) return;
+      if (on) {
+        if (el.inert) return;
+        el.inert = true;
+        el.setAttribute(INERT_MARK, 'compose');
+      } else if (el.getAttribute(INERT_MARK) === 'compose') {
+        el.inert = false;
+        el.removeAttribute(INERT_MARK);
+      }
+    });
+  };
+  /* The control that opened the modal, so focus can go back to it. */
+  var openerEl = null;
+  var focusable = function (el) {
+    return !!(el && el.isConnected && !el.closest('[inert]') && el.getClientRects().length &&
+              getComputedStyle(el).visibility !== 'hidden');
+  };
+
   var closeModal = function () {
     var bd = document.getElementById('compose-backdrop');
-    if (!bd) return;
+    if (!bd || !bd.classList.contains('is-open')) return;
     bd.classList.remove('is-open');
     bd.setAttribute('aria-hidden', 'true');
+    bd.inert = true;
+    setPageInert(false);
     stopClock();
     document.body.style.overflow = '';
     document.dispatchEvent(new CustomEvent('jj:compose-closed'));
-    var opener = document.getElementById('compose-open');
-    if (opener) opener.focus();
+    /* Back to the opener; if that is gone or hidden (the mobile menu's
+       button), to the menu button, then the contact button. */
+    var back = [openerEl, document.getElementById('navToggle'), document.getElementById('compose-open')]
+      .filter(focusable)[0];
+    openerEl = null;
+    if (back) back.focus();
   };
+  /* Escape closes it from anywhere on the page. */
+  document.addEventListener('keydown', function (e) {
+    if (e.key !== 'Escape' || e.defaultPrevented) return;
+    var bd = document.getElementById('compose-backdrop');
+    if (bd && bd.classList.contains('is-open')) { e.preventDefault(); closeModal(); }
+  });
 
   var CONTACT_EMAIL = ['contact', '\x40', 'joaojacinto.com'].join('');
   var WEB3FORMS_KEY = '44df2be4-a63f-4af9-9de9-1eabe6739a60';
@@ -920,15 +959,23 @@
       });
     });
 
+    /* What Tab can reach inside the dialog, in order: shown, enabled,
+       not tabindex -1, and one radio per group (the checked one). */
     var getFocusable = function () {
       return Array.prototype.filter.call(
-        modal.querySelectorAll('button:not([disabled]):not([tabindex="-1"]), input, textarea, select'),
-        function (el) { return getComputedStyle(el).display !== 'none'; }
+        modal.querySelectorAll('a[href], button, input, textarea, select, [tabindex]'),
+        function (el) {
+          if (el.disabled || el.getAttribute('tabindex') === '-1' || el.type === 'hidden') return false;
+          if (el.tagName === 'DIV' && !el.hasAttribute('tabindex')) return false;
+          if (!el.getClientRects().length || getComputedStyle(el).visibility === 'hidden') return false;
+          if (el.type === 'radio' && !el.checked && el.name &&
+              modal.querySelector('input[type="radio"][name="' + el.name + '"]:checked')) return false;
+          return true;
+        }
       );
     };
 
     modal.addEventListener('keydown', function (e) {
-      if (e.key === 'Escape') { closeModal(); return; }
       if (e.key !== 'Tab') return;
       var focusable = getFocusable();
       if (!focusable.length) return;
@@ -952,7 +999,13 @@
     }
     var bd = document.getElementById('compose-backdrop');
     if (!bd) return;
+    if (!bd.classList.contains('is-open')) {
+      var ae = document.activeElement;
+      openerEl = ae && ae !== document.body ? ae : null;
+    }
     bd.removeAttribute('aria-hidden');
+    bd.inert = false;
+    setPageInert(true);
     resetToForm();
     startClock();
     /* Force a reflow so a freshly-mounted backdrop has a committed
