@@ -14,6 +14,15 @@ import WorkWall from '../components/home/WorkWall.astro';
   disablePageParticles={true}
 >
 
+  <Fragment slot="head">
+    {/* The three hero scripts start downloading with the page, not when the
+        parser reaches them: the intro cannot begin before they have run, and
+        the headline arrives about a second into it. */}
+    <link rel="preload" href={versioned('/scripts/hero-cut.js')} as="script">
+    <link rel="preload" href={versioned('/scripts/hero-face.js')} as="script">
+    <link rel="preload" href={versioned('/scripts/hero-space.js')} as="script">
+  </Fragment>
+
   <div class="home-wrap">
     <!-- X-ray grid: the 12-column grid of the 1140px container. Only
          visible while the X-ray switch is on. -->

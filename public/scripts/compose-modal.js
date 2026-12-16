@@ -1299,7 +1299,14 @@
       return v;
     }
 
-    function buildBackground(w, h, dprIn) {
+    /* The gradient is painted row by row in slices of about 8 ms, so a
+       tall wrap never holds the main thread for one long task. `done`
+       gets the finished canvas; a newer build (buildToken) cancels an
+       older one. Same pixels as a single pass. With `sync` it runs in
+       one go, for a wrap that is already on screen (no flat-colour flash). */
+    var buildToken = 0;
+    function buildBackground(w, h, dprIn, done, sync) {
+      var token = ++buildToken;
       var oc = document.createElement('canvas');
       var cw = Math.max(1, Math.floor(w * dprIn));
       var ch = Math.max(1, Math.floor(h * dprIn));
@@ -1320,27 +1327,35 @@
       var ABOVE = detectAboveColor();
       var dr = DARK[0] - ABOVE[0], dg = DARK[1] - ABOVE[1], db = DARK[2] - ABOVE[2];
       var noiseFadeEnd = 100 * dprIn;
-      for (var y = 0; y < ch; y++) {
-        var t  = Math.min(1, y / transition);
-        var tt = t * t * (3 - 2 * t);
-        var rb = ABOVE[0] + dr * tt;
-        var gb = ABOVE[1] + dg * tt;
-        var bb = ABOVE[2] + db * tt;
-        var nAtt = Math.min(1, y / noiseFadeEnd);
-        var nAtt2 = nAtt * nAtt * (3 - 2 * nAtt);
-        for (var x = 0; x < cw; x++) {
-          var n = (fbm2(x * nScale, y * nScale) - 0.45) * 3.2 * nAtt2;
-          var jitter = (Math.random() - 0.5) * 3.5 * nAtt2;
-          var off = n + jitter;
-          var idx = (y * cw + x) * 4;
-          data[idx]     = rb + off;
-          data[idx + 1] = gb + off;
-          data[idx + 2] = bb + off;
-          data[idx + 3] = 255;
+      var y = 0;
+      function slice() {
+        if (token !== buildToken) return;
+        var stop = sync ? Infinity : performance.now() + 8;
+        while (y < ch) {
+          var t  = Math.min(1, y / transition);
+          var tt = t * t * (3 - 2 * t);
+          var rb = ABOVE[0] + dr * tt;
+          var gb = ABOVE[1] + dg * tt;
+          var bb = ABOVE[2] + db * tt;
+          var nAtt = Math.min(1, y / noiseFadeEnd);
+          var nAtt2 = nAtt * nAtt * (3 - 2 * nAtt);
+          for (var x = 0; x < cw; x++) {
+            var n = (fbm2(x * nScale, y * nScale) - 0.45) * 3.2 * nAtt2;
+            var jitter = (Math.random() - 0.5) * 3.5 * nAtt2;
+            var off = n + jitter;
+            var idx = (y * cw + x) * 4;
+            data[idx]     = rb + off;
+            data[idx + 1] = gb + off;
+            data[idx + 2] = bb + off;
+            data[idx + 3] = 255;
+          }
+          y++;
+          if (performance.now() > stop) { setTimeout(slice, 0); return; }
         }
+        octx.putImageData(img, 0, 0);
+        done(oc);
       }
-      octx.putImageData(img, 0, 0);
-      return oc;
+      slice();
     }
 
     function measureButton(which) {
@@ -1455,7 +1470,7 @@
       }
     }
 
-    function resize() {
+    function resize(sync) {
       /* Re-read the palette so dark mode toggle picks up the new
          background colors before the offscreen canvas is rebuilt. */
       palette = readPalette();
@@ -1477,7 +1492,17 @@
          already shows its own CSS wash gradient. Leaving bgImage null
          makes frame() clearRect each tick so the canvas stays
          transparent over that gradient. */
-      bgImage = isHeroParticles ? null : buildBackground(w, h, dpr);
+      if (isHeroParticles) bgImage = null;
+      else {
+        buildBackground(w, h, dpr, function (oc) {
+          bgImage = oc;
+          if (firstPaintDone) {
+            if (raf) { cancelAnimationFrame(raf); raf = 0; }
+            frame();
+            loop();
+          }
+        }, sync);
+      }
       generate();
     }
 
@@ -2073,25 +2098,36 @@
        The IntersectionObserver below force-runs firstPaint synchronously
        in that case, so a fast scroll always sees a painted canvas. */
     var firstPaintDone = false;
-    var firstPaint = function () {
+    var firstPaint = function (sync) {
       if (firstPaintDone) return;
       firstPaintDone = true;
-      resize();
+      resize(sync === true);
       loop();
     };
     if (window.IntersectionObserver) {
       new IntersectionObserver(function (es) {
         inView = es[0].isIntersecting;
         if (inView) {
-          firstPaint(); // synchronously paint if the deferred call hasn't run yet
+          firstPaint(true); // on screen already: build and paint in one go
           loop();
         }
       }, { threshold: 0 }).observe(wrap);
     }
-    if (window.requestIdleCallback) {
-      window.requestIdleCallback(firstPaint, { timeout: 800 });
+    var idleFirstPaint = function () {
+      if (window.requestIdleCallback) window.requestIdleCallback(firstPaint, { timeout: 800 });
+      else setTimeout(firstPaint, 380);
+    };
+    if (window.IntersectionObserver) {
+      /* A wrap far below the fold (the footer band) is not painted at
+         load: it waits until it is within a screen of the viewport. */
+      var near = new IntersectionObserver(function (es) {
+        if (!es[0].isIntersecting) return;
+        near.disconnect();
+        idleFirstPaint();
+      }, { rootMargin: '100% 0px 100% 0px' });
+      near.observe(wrap);
     } else {
-      setTimeout(firstPaint, 380);
+      idleFirstPaint();
     }
   }
 })();
