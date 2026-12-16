@@ -435,9 +435,11 @@ const FLAGS: Record<string, string> = {
           and applied before paint by the settings script in <head>;
           the menu itself is wired in nav.js. */}
       <div class="settings" id="settings">
-        <button class="settings-btn" id="settingsBtn" type="button" aria-haspopup="dialog" aria-expanded="false" aria-controls="settingsPanel" aria-label="Settings: language and text size" data-pt-aria-label="Definições: idioma e tamanho do texto" data-umami-event="settings-open">
+        <button class="settings-btn" id="settingsBtn" type="button" aria-haspopup="dialog" aria-expanded="false" aria-controls="settingsPanel" aria-labelledby="settingsLang settingsLabel" data-umami-event="settings-open">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path class="settings-ico-track settings-ico-track--a" d="M4 8h16"/><path class="settings-ico-track settings-ico-track--b" d="M4 16h16"/><circle class="settings-ico-knob settings-ico-knob--a" cx="16" cy="8" r="2.5"/><circle class="settings-ico-knob settings-ico-knob--b" cx="8" cy="16" r="2.5"/></svg>
-          <span class="settings-btn-lang" aria-hidden="true" data-lang-short>EN</span>
+          <span class="settings-btn-lang" id="settingsLang" data-lang-short>EN</span>
+          {/* Part of the button's name, after the visible code, so the name starts with what is on screen. */}
+          <span id="settingsLabel" hidden data-pt="Definições: idioma e tamanho do texto">Settings: language and text size</span>
         </button>
         <div class="settings-panel" id="settingsPanel" role="dialog" aria-labelledby="settingsTitle" hidden>
           <div class="settings-head">
