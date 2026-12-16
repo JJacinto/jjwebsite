@@ -21,11 +21,8 @@ test.describe('next-case pager', () => {
     expect(page.url()).toContain(VISIBLE_CASE_SLUGS[0]);
   });
 
-  test('hidden case URL sends visitors to the case studies list', async ({ page }) => {
-    // Hidden cases are not built; their old URL is a stub page that redirects
-    // (src/pages/case-studies/reshaping-an-ai-training-platform.astro).
-    await page.goto(`/case-studies/${HIDDEN_CASE_SLUG}`);
-    await page.waitForURL('**/case-studies/');
-    await expect(page.locator('.next-case')).toHaveCount(0);
+  test('hidden case is not built (nginx sends its old URL to the list with a 301)', async ({ request }) => {
+    const res = await request.get(`/case-studies/${HIDDEN_CASE_SLUG}/`);
+    expect(res.status()).toBe(404);
   });
 });
