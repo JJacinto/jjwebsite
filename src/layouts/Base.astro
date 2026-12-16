@@ -193,6 +193,7 @@ const FLAGS: Record<string, string> = {
      files every page uses above the fold are fetched early. -->
 <link rel="preload" href="/fonts/dm-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/hanken-grotesk-900-latin.woff2" as="font" type="font/woff2" crossorigin>
+<slot name="head" />
 
 <script is:inline define:vars={{ jjLangs }}>window.jjLangs = jjLangs;</script>
 
