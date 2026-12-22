@@ -58,7 +58,10 @@
 
   var px = function (n) { return n.toFixed(1) + 'px'; };
 
+  /* Read every card's place first, then write: a write between two reads
+     makes the browser lay the page out again for each card. */
   var measure = function () {
+    var writes = [];
     groups.forEach(function (g) {
       var W = g.el.offsetWidth, H = g.el.offsetHeight;
       if (!W || !H) return;
@@ -69,14 +72,17 @@
       var bx = W / 2 - S / 2, by = H / 2 - S / 2;
       g.cards.forEach(function (card) {
         var o = offsetIn(card, g.el), x = bx - o[0], y = by - o[1], st = card.style;
-        st.setProperty('--cl-s', px(S));
-        st.setProperty('--cl-w', px(w));
-        st.setProperty('--cl-ax0', px(x - D * UX)); st.setProperty('--cl-ay0', px(y - D * UY));
-        st.setProperty('--cl-ax1', px(x + D * UX)); st.setProperty('--cl-ay1', px(y + D * UY));
-        st.setProperty('--cl-bx0', px(x + D * UX)); st.setProperty('--cl-by0', px(y - D * UY));
-        st.setProperty('--cl-bx1', px(x - D * UX)); st.setProperty('--cl-by1', px(y + D * UY));
+        writes.push(function () {
+          st.setProperty('--cl-s', px(S));
+          st.setProperty('--cl-w', px(w));
+          st.setProperty('--cl-ax0', px(x - D * UX)); st.setProperty('--cl-ay0', px(y - D * UY));
+          st.setProperty('--cl-ax1', px(x + D * UX)); st.setProperty('--cl-ay1', px(y + D * UY));
+          st.setProperty('--cl-bx0', px(x + D * UX)); st.setProperty('--cl-by0', px(y - D * UY));
+          st.setProperty('--cl-bx1', px(x - D * UX)); st.setProperty('--cl-by1', px(y + D * UY));
+        });
       });
     });
+    writes.forEach(function (write) { write(); });
   };
 
   var measureQueued = 0;
