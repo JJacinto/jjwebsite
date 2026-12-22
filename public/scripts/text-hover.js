@@ -36,8 +36,11 @@
       w.appendChild(c2);
       word.appendChild(w);
       /* Chinese and Japanese have no spaces: let a line break after any of
-         their characters. */
-      if (text[i] === ' ' || /[\u3000-\u9fff\uff00-\uffef]/.test(text[i])) word = null;
+         their characters, except where the next line would then start with
+         closing punctuation. */
+      if (text[i] === ' ' ||
+          (/[\u3000-\u9fff\uff00-\uffef]/.test(text[i]) &&
+           !/[\u3001\u3002\u300d\u300f\u30fc\uff01\uff09\uff0c\uff1a\uff1f]/.test(text[i + 1] || ''))) word = null;
     }
     /* The split letters are read out one by one ("H o m e"), so they are
        hidden from screen readers, which get the whole label instead. */
