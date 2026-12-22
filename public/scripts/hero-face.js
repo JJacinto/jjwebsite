@@ -55,6 +55,7 @@
     return motionMQ.matches || document.documentElement.getAttribute('data-motion') === 'reduce';
   }
   var calm = readCalm();
+  var narrow = matchMedia('(max-width: 767px)');
 
   function clamp(x, a, b) { return x < a ? a : x > b ? b : x; }
   function lerp(a, b, p) { return a + (b - a) * p; }
@@ -223,7 +224,9 @@
   }
 
   /* ---------- the reveal field ---------- */
+  var fieldLive = false;   // the reveal field may hold something: false lets a frame skip its step and mask
   function stamp(x, y, rad, dt) {
+    fieldLive = true;
     var gx = x / W * GW, gy = y / H * GH, rx = rad / W * GW, ry = rad / H * GH;
     var x0 = Math.max(0, Math.floor(gx - rx * 2)), x1 = Math.min(GW - 1, Math.ceil(gx + rx * 2));
     var y0 = Math.max(0, Math.floor(gy - ry * 2)), y1 = Math.min(GH - 1, Math.ceil(gy + ry * 2));
@@ -237,6 +240,7 @@
     }
   }
   function stepField(dt) {
+    if (!fieldLive) return 0;
     var decay = Math.exp(-dt / 1.15), mix = Math.min(0.5, dt * 9), energy = 0, i, j, k;
     for (j = 0; j < GH; j++) {
       for (i = 0; i < GW; i++) {
@@ -252,6 +256,7 @@
       }
     }
     var t = field; field = tmp; tmp = t;
+    if (energy === 0) fieldLive = false;
     return energy;
   }
   function fieldAt(x, y) {
@@ -266,6 +271,9 @@
   function frame(now) {
     raf = 0;
     if (mode !== 'live' || !N || !W) return;
+    // Phones draw every other frame (about 30 per second): the physics already
+    // runs on a time step, and the dots read the same.
+    if (last && narrow.matches && now - last < 28) { raf = requestAnimationFrame(frame); return; }
     var dt = last ? Math.min(0.034, (now - last) / 1000) : 0.016;
     last = now; clock += dt;
     appear = Math.min(1, appear + dt / 0.9);
@@ -437,7 +445,7 @@
       var tw = calm ? 1 : 1 + 0.22 * Math.sin(clock * (0.9 + u1[i] * 2.2) + u3[i] * TAU);
       var r = br[i] * unit * tw * (0.35 + 0.65 * expoOut(clamp(appear * 1.6 - u2[i] * 0.6, 0, 1))) * rShrink * eatShrink;
       if (r < 0.45) r = 0.45;
-      var fv = stray ? 0 : Math.max(fieldAt(X[i], Y[i]), whole);
+      var fv = stray ? 0 : Math.max(energy > 0 ? fieldAt(X[i], Y[i]) : 0, whole);
       fvp[i] = fv;
       if (fv > 0.02) { hot.push(i, r, fv); continue; }
       ctx.moveTo(X[i] + r, Y[i]);

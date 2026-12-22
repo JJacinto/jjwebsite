@@ -1,3 +1,5 @@
+> **Out of date.** This file describes the old single-file site in `joao-website/` (one `index.html`, no build step). The live site is the Astro app in `src/`, built by GitHub Actions and deployed to the NAS (see `README.md` and `docs/deploy.md`). Kept for history only: do not follow its tech-stack rules.
+
 # Project Instructions — João Jacinto Personal Website
 
 ## Who I am

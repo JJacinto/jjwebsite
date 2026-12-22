@@ -18,4 +18,12 @@ O token expira a 22 abr 2027: antes disso, **⋯ → Refresh token** (mantém as
 
 **"Túnel não chegou ao SSH do NAS"**: o token passou, mas o túnel `nas-home` não ligou ao SSH. Em Networking → Tunnels → `nas-home`: tem de estar Healthy e a rota `ssh.joaojacinto.com` tem de apontar para `ssh://host.docker.internal:22` (o `cloudflared` corre em Docker no NAS). Se estiver, confirma que o SSH do NAS está ligado (`/nas`).
 
+**"A chave SSH do NAS mudou"**: o NAS respondeu com uma chave de host diferente da que está em `deploy.yml`. É normal depois de reinstalar o NAS ou o SSH. Se foi isso, lê a chave nova no NAS (`cat /etc/ssh/ssh_host_ed25519_key.pub`, com `/nas`) e troca a linha `known_hosts` no passo "Configure SSH". Se não mudaste nada, não publiques e investiga: alguém pode estar no meio do caminho.
+
+**Versão do cloudflared**: está fixa em `deploy.yml` (versão e SHA-256), para um pacote alterado não correr com os secrets. Para atualizar: escolhe a versão em github.com/cloudflare/cloudflared/releases, calcula o SHA-256 do `cloudflared-linux-amd64.deb` e troca os dois valores. As actions (`checkout`, `setup-node`) estão fixas por SHA e o Dependabot abre um PR por semana, agrupado, para as atualizar: basta fazer merge.
+
+## Mudar o nginx
+
+A config que o NAS deve correr está em `joao-website/nginx.conf`. Cada PR verifica-a contra o site construído (passo "Check nginx config" em `ci.yml`). O deploy não a copia: depois de mudar o ficheiro, pede "/nas aplica o nginx do site" numa sessão no PC. Essa sessão copia o ficheiro para o lado da config viva, corre `nginx -t` no contentor e faz reload.
+
 Os outros secrets do workflow: `SSH_PRIVATE_KEY` (chave do utilizador `jjacinto8` no NAS), `CF_API_TOKEN` e `CF_ZONE_ID` (purge da cache).

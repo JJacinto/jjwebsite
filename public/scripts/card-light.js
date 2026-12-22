@@ -85,7 +85,7 @@
     measureQueued = requestAnimationFrame(function () { measureQueued = 0; measure(); });
   };
 
-  measure();
+  queueMeasure();
   window.addEventListener('resize', queueMeasure);
   window.addEventListener('load', queueMeasure);
   if (window.ResizeObserver) {

@@ -7,12 +7,21 @@ import WorkWall from '../components/home/WorkWall.astro';
 <Base
   activePage="home"
   title="João Jacinto — Senior Product Designer in Aveiro, Portugal"
-  description="João Jacinto, senior product designer in Aveiro, Portugal. I design the structure that holds products together, and I build it."
+  description="João Jacinto, Senior Product Designer in Aveiro, Portugal. I design the systems and rules that hold a product together, and I build them."
   titlePt="João Jacinto — Senior Product Designer em Aveiro, Portugal"
-  descriptionPt="João Jacinto, senior product designer em Aveiro, Portugal. Desenho a estrutura que mantém os produtos de pé, e construo-a."
+  descriptionPt="João Jacinto, Senior Product Designer em Aveiro, Portugal. Desenho os sistemas e as regras que mantêm um produto de pé, e construo-os."
   showCta={true}
   disablePageParticles={true}
 >
+
+  <Fragment slot="head">
+    {/* The three hero scripts start downloading with the page, not when the
+        parser reaches them: the intro cannot begin before they have run, and
+        the headline arrives about a second into it. */}
+    <link rel="preload" href={versioned('/scripts/hero-cut.js')} as="script">
+    <link rel="preload" href={versioned('/scripts/hero-face.js')} as="script">
+    <link rel="preload" href={versioned('/scripts/hero-space.js')} as="script">
+  </Fragment>
 
   <div class="home-wrap">
     <!-- X-ray grid: the 12-column grid of the 1140px container. Only

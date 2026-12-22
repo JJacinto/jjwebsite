@@ -555,7 +555,7 @@
         '" tabindex="' + (i === 0 ? '0' : '-1') + '" data-idx="' + i + '" type="button" data-pt="' + INTENT_LABELS_PT[i] + '">' + INTENT_LABELS[i] + '</button>';
     }).join('');
     return (
-      '<div class="compose-backdrop" id="compose-backdrop" role="presentation" aria-hidden="true">' +
+      '<div class="compose-backdrop" id="compose-backdrop" role="presentation" aria-hidden="true" inert>' +
         '<div class="compose-modal" id="compose-modal" role="dialog" aria-modal="true"' +
           ' aria-labelledby="compose-heading" aria-describedby="compose-desc">' +
           '<div class="compose-modal-top">' +
@@ -671,17 +671,56 @@
     if (slider) { slider.value = '2'; slider.dispatchEvent(new Event('input', { bubbles: true })); }
   };
 
+  /* While the modal is open the rest of the page is inert (the browser
+     skips it for Tab, clicks and screen readers). The siblings of the
+     modal's container get the attribute, not its ancestors, so the modal
+     itself stays live. An element that was already inert is left alone
+     and not restored. */
+  var INERT_MARK = 'data-inert-by';
+  var setPageInert = function (on) {
+    var keep = document.getElementById('compose-root');
+    Array.prototype.forEach.call(document.body.children, function (el) {
+      if (el === keep || /^(SCRIPT|STYLE|LINK|TEMPLATE)$/.test(el.tagName)) return;
+      if (on) {
+        if (el.inert) return;
+        el.inert = true;
+        el.setAttribute(INERT_MARK, 'compose');
+      } else if (el.getAttribute(INERT_MARK) === 'compose') {
+        el.inert = false;
+        el.removeAttribute(INERT_MARK);
+      }
+    });
+  };
+  /* The control that opened the modal, so focus can go back to it. */
+  var openerEl = null;
+  var focusable = function (el) {
+    return !!(el && el.isConnected && !el.closest('[inert]') && el.getClientRects().length &&
+              getComputedStyle(el).visibility !== 'hidden');
+  };
+
   var closeModal = function () {
     var bd = document.getElementById('compose-backdrop');
-    if (!bd) return;
+    if (!bd || !bd.classList.contains('is-open')) return;
     bd.classList.remove('is-open');
     bd.setAttribute('aria-hidden', 'true');
+    bd.inert = true;
+    setPageInert(false);
     stopClock();
     document.body.style.overflow = '';
     document.dispatchEvent(new CustomEvent('jj:compose-closed'));
-    var opener = document.getElementById('compose-open');
-    if (opener) opener.focus();
+    /* Back to the opener; if that is gone or hidden (the mobile menu's
+       button), to the menu button, then the contact button. */
+    var back = [openerEl, document.getElementById('navToggle'), document.getElementById('compose-open')]
+      .filter(focusable)[0];
+    openerEl = null;
+    if (back) back.focus();
   };
+  /* Escape closes it from anywhere on the page. */
+  document.addEventListener('keydown', function (e) {
+    if (e.key !== 'Escape' || e.defaultPrevented) return;
+    var bd = document.getElementById('compose-backdrop');
+    if (bd && bd.classList.contains('is-open')) { e.preventDefault(); closeModal(); }
+  });
 
   var CONTACT_EMAIL = ['contact', '\x40', 'joaojacinto.com'].join('');
   var WEB3FORMS_KEY = '44df2be4-a63f-4af9-9de9-1eabe6739a60';
@@ -920,15 +959,23 @@
       });
     });
 
+    /* What Tab can reach inside the dialog, in order: shown, enabled,
+       not tabindex -1, and one radio per group (the checked one). */
     var getFocusable = function () {
       return Array.prototype.filter.call(
-        modal.querySelectorAll('button:not([disabled]):not([tabindex="-1"]), input, textarea, select'),
-        function (el) { return getComputedStyle(el).display !== 'none'; }
+        modal.querySelectorAll('a[href], button, input, textarea, select, [tabindex]'),
+        function (el) {
+          if (el.disabled || el.getAttribute('tabindex') === '-1' || el.type === 'hidden') return false;
+          if (el.tagName === 'DIV' && !el.hasAttribute('tabindex')) return false;
+          if (!el.getClientRects().length || getComputedStyle(el).visibility === 'hidden') return false;
+          if (el.type === 'radio' && !el.checked && el.name &&
+              modal.querySelector('input[type="radio"][name="' + el.name + '"]:checked')) return false;
+          return true;
+        }
       );
     };
 
     modal.addEventListener('keydown', function (e) {
-      if (e.key === 'Escape') { closeModal(); return; }
       if (e.key !== 'Tab') return;
       var focusable = getFocusable();
       if (!focusable.length) return;
@@ -952,7 +999,13 @@
     }
     var bd = document.getElementById('compose-backdrop');
     if (!bd) return;
+    if (!bd.classList.contains('is-open')) {
+      var ae = document.activeElement;
+      openerEl = ae && ae !== document.body ? ae : null;
+    }
     bd.removeAttribute('aria-hidden');
+    bd.inert = false;
+    setPageInert(true);
     resetToForm();
     startClock();
     /* Force a reflow so a freshly-mounted backdrop has a committed
@@ -1246,7 +1299,14 @@
       return v;
     }
 
-    function buildBackground(w, h, dprIn) {
+    /* The gradient is painted row by row in slices of about 8 ms, so a
+       tall wrap never holds the main thread for one long task. `done`
+       gets the finished canvas; a newer build (buildToken) cancels an
+       older one. Same pixels as a single pass. With `sync` it runs in
+       one go, for a wrap that is already on screen (no flat-colour flash). */
+    var buildToken = 0;
+    function buildBackground(w, h, dprIn, done, sync) {
+      var token = ++buildToken;
       var oc = document.createElement('canvas');
       var cw = Math.max(1, Math.floor(w * dprIn));
       var ch = Math.max(1, Math.floor(h * dprIn));
@@ -1267,27 +1327,35 @@
       var ABOVE = detectAboveColor();
       var dr = DARK[0] - ABOVE[0], dg = DARK[1] - ABOVE[1], db = DARK[2] - ABOVE[2];
       var noiseFadeEnd = 100 * dprIn;
-      for (var y = 0; y < ch; y++) {
-        var t  = Math.min(1, y / transition);
-        var tt = t * t * (3 - 2 * t);
-        var rb = ABOVE[0] + dr * tt;
-        var gb = ABOVE[1] + dg * tt;
-        var bb = ABOVE[2] + db * tt;
-        var nAtt = Math.min(1, y / noiseFadeEnd);
-        var nAtt2 = nAtt * nAtt * (3 - 2 * nAtt);
-        for (var x = 0; x < cw; x++) {
-          var n = (fbm2(x * nScale, y * nScale) - 0.45) * 3.2 * nAtt2;
-          var jitter = (Math.random() - 0.5) * 3.5 * nAtt2;
-          var off = n + jitter;
-          var idx = (y * cw + x) * 4;
-          data[idx]     = rb + off;
-          data[idx + 1] = gb + off;
-          data[idx + 2] = bb + off;
-          data[idx + 3] = 255;
+      var y = 0;
+      function slice() {
+        if (token !== buildToken) return;
+        var stop = sync ? Infinity : performance.now() + 8;
+        while (y < ch) {
+          var t  = Math.min(1, y / transition);
+          var tt = t * t * (3 - 2 * t);
+          var rb = ABOVE[0] + dr * tt;
+          var gb = ABOVE[1] + dg * tt;
+          var bb = ABOVE[2] + db * tt;
+          var nAtt = Math.min(1, y / noiseFadeEnd);
+          var nAtt2 = nAtt * nAtt * (3 - 2 * nAtt);
+          for (var x = 0; x < cw; x++) {
+            var n = (fbm2(x * nScale, y * nScale) - 0.45) * 3.2 * nAtt2;
+            var jitter = (Math.random() - 0.5) * 3.5 * nAtt2;
+            var off = n + jitter;
+            var idx = (y * cw + x) * 4;
+            data[idx]     = rb + off;
+            data[idx + 1] = gb + off;
+            data[idx + 2] = bb + off;
+            data[idx + 3] = 255;
+          }
+          y++;
+          if (performance.now() > stop) { setTimeout(slice, 0); return; }
         }
+        octx.putImageData(img, 0, 0);
+        done(oc);
       }
-      octx.putImageData(img, 0, 0);
-      return oc;
+      slice();
     }
 
     function measureButton(which) {
@@ -1402,7 +1470,7 @@
       }
     }
 
-    function resize() {
+    function resize(sync) {
       /* Re-read the palette so dark mode toggle picks up the new
          background colors before the offscreen canvas is rebuilt. */
       palette = readPalette();
@@ -1424,7 +1492,17 @@
          already shows its own CSS wash gradient. Leaving bgImage null
          makes frame() clearRect each tick so the canvas stays
          transparent over that gradient. */
-      bgImage = isHeroParticles ? null : buildBackground(w, h, dpr);
+      if (isHeroParticles) bgImage = null;
+      else {
+        buildBackground(w, h, dpr, function (oc) {
+          bgImage = oc;
+          if (firstPaintDone) {
+            if (raf) { cancelAnimationFrame(raf); raf = 0; }
+            frame();
+            loop();
+          }
+        }, sync);
+      }
       generate();
     }
 
@@ -2020,25 +2098,36 @@
        The IntersectionObserver below force-runs firstPaint synchronously
        in that case, so a fast scroll always sees a painted canvas. */
     var firstPaintDone = false;
-    var firstPaint = function () {
+    var firstPaint = function (sync) {
       if (firstPaintDone) return;
       firstPaintDone = true;
-      resize();
+      resize(sync === true);
       loop();
     };
     if (window.IntersectionObserver) {
       new IntersectionObserver(function (es) {
         inView = es[0].isIntersecting;
         if (inView) {
-          firstPaint(); // synchronously paint if the deferred call hasn't run yet
+          firstPaint(true); // on screen already: build and paint in one go
           loop();
         }
       }, { threshold: 0 }).observe(wrap);
     }
-    if (window.requestIdleCallback) {
-      window.requestIdleCallback(firstPaint, { timeout: 800 });
+    var idleFirstPaint = function () {
+      if (window.requestIdleCallback) window.requestIdleCallback(firstPaint, { timeout: 800 });
+      else setTimeout(firstPaint, 380);
+    };
+    if (window.IntersectionObserver) {
+      /* A wrap far below the fold (the footer band) is not painted at
+         load: it waits until it is within a screen of the viewport. */
+      var near = new IntersectionObserver(function (es) {
+        if (!es[0].isIntersecting) return;
+        near.disconnect();
+        idleFirstPaint();
+      }, { rootMargin: '100% 0px 100% 0px' });
+      near.observe(wrap);
     } else {
-      setTimeout(firstPaint, 380);
+      idleFirstPaint();
     }
   }
 })();

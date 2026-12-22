@@ -1,0 +1,72 @@
+name: Checks
+
+# Runs on every pull request to main, so a broken build, a failing test
+# or a high/critical production advisory shows up before the merge, not
+# after the deploy. Nothing here has secrets: no deploy, no tunnel.
+on:
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+# Read-only token (security bar rule 5).
+permissions:
+  contents: read
+
+concurrency:
+  group: checks-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  checks:
+    # Pinned: Playwright 1.60 has no browser build for ubuntu-latest (26.04).
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Set up Node.js
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: '22'
+          cache: 'npm'
+
+      - name: Install dependencies
+        run: npm ci
+
+      # Security bar rule 6: fail on high/critical advisories in what ships.
+      - name: Audit production dependencies
+        run: npm audit --omit=dev --audit-level=high
+
+      - name: Install Playwright browser
+        run: npx playwright install --with-deps chromium
+
+      # The Playwright config builds the site and serves the preview itself.
+      - name: Build and test
+        run: npm test
+
+      # The nginx config the NAS should run (joao-website/nginx.conf), checked
+      # against the built site: syntax, error pages, the redirect, headers.
+      - name: Check nginx config
+        run: |
+          docker run -d --name web -p 8080:80 \
+            -v "$PWD/dist:/usr/share/nginx/html:ro" \
+            -v "$PWD/joao-website/nginx.conf:/etc/nginx/conf.d/default.conf:ro" \
+            nginx:alpine
+          sleep 2
+          docker exec web nginx -t
+          check() { # url, expected status
+            got=$(curl -s -o /dev/null -w '%{http_code}' "http://localhost:8080$1")
+            echo "$1 -> $got"; [ "$got" = "$2" ]
+          }
+          check / 200
+          check /no-such-page/ 404
+          check /.env 403
+          check /case-studies/reshaping-an-ai-training-platform/ 301
+          curl -s http://localhost:8080/.env | grep -qi '<html' || { echo "403 page not served"; exit 1; }
+          h=$(curl -sI http://localhost:8080/llms.txt)
+          echo "$h" | grep -qi 'content-type: text/plain; charset=utf-8'
+          echo "$h" | grep -qi 'permissions-policy'
+          echo "$h" | grep -qi 'content-security-policy-report-only'
