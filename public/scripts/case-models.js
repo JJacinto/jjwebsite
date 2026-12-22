@@ -3,6 +3,10 @@
    password gate and one in the article, so everything is looked up from the
    figure and never by id. */
 (function () {
+  /* The gate and the article each include this file; set up once. */
+  if (window.jjModels) return;
+  window.jjModels = true;
+
   var reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
   function t(en, pt) { return window.jjT ? window.jjT(en, pt) : en; }
 
@@ -51,6 +55,101 @@
       return { paint: paint, demo: function () {
         var yellow = fig.querySelector('input[value="#ffd60a"]');
         yellow.checked = true; hex = yellow.value; paint();
+      } };
+    },
+
+    /* A chat that is its own window gets buried; a widget stays. */
+    support: function (fig, say) {
+      var desk = fig.querySelector('.sp-desk');
+      var tabs = desk.querySelectorAll('.sp-tabs button');
+      var mode = 'window', page = 'domains', last = 'start', timer = 0;
+      function paint() {
+        desk.setAttribute('data-mode', mode);
+        desk.setAttribute('data-page', page);
+        desk.setAttribute('data-front', last === 'start' || last === 'mode' ? 'chat' : 'browser');
+        tabs.forEach(function (b) { b.setAttribute('aria-pressed', String(b.value === page)); });
+        if (last === 'page') {
+          say(mode === 'window'
+            ? t('You changed page. The chat is behind the browser.', 'Mudaste de página. O chat ficou atrás do browser.')
+            : t('You changed page. The chat came with you.', 'Mudaste de página. O chat veio contigo.'));
+        } else if (last === 'same') {
+          say(mode === 'window'
+            ? t('You clicked the browser. The chat is behind it.', 'Clicaste no browser. O chat ficou atrás dele.')
+            : t('You clicked the page. The chat is still there.', 'Clicaste na página. O chat continua lá.'));
+        } else {
+          say(mode === 'window'
+            ? t('The chat is open in its own window, over the browser.', 'O chat está aberto numa janela própria, por cima do browser.')
+            : t('The chat sits inside the page, unread message in view.', 'O chat está dentro da página, com a mensagem por ler à vista.'));
+        }
+      }
+      function visit(next) { last = next === page ? 'same' : 'page'; page = next; paint(); }
+      function choose(next) { mode = next; last = 'mode'; paint(); }
+      function halt() { clearTimeout(timer); }
+      fig.addEventListener('pointerdown', halt);
+      fig.addEventListener('focusin', halt);
+      tabs.forEach(function (b) { b.addEventListener('click', function () { halt(); visit(b.value); }); });
+      fig.addEventListener('change', function (e) { halt(); choose(e.target.value); });
+      return { paint: paint, demo: function () {
+        visit('hosting');
+        timer = setTimeout(function () {
+          fig.querySelector('input[value="widget"]').checked = true;
+          choose('widget');
+        }, 1600);
+      } };
+    },
+
+    /* Five drifted buttons into one, then one setting for the theme. */
+    system: function (fig, say) {
+      var board = fig.querySelector('.sm-board');
+      var buttons = Array.prototype.slice.call(board.querySelectorAll('.sm-btn'));
+      var theme = fig.querySelector('.sm-theme');
+      var run = 0;
+      /* How many different buttons are really on the stage right now. */
+      function styles() {
+        var seen = {};
+        buttons.forEach(function (b) {
+          var s = getComputedStyle(b);
+          seen[[s.width, s.height, s.borderTopLeftRadius, s.backgroundColor, s.color, s.fontWeight, s.textTransform, s.boxShadow].join('|')] = true;
+        });
+        return Object.keys(seen).length;
+      }
+      function report() {
+        var n = styles();
+        if (n > 1) say(t('{n} different styles for the same Save button.', '{n} estilos diferentes para o mesmo botão Guardar.').replace('{n}', n));
+        else if (board.getAttribute('data-theme') === 'dark') say(t('One button style, and all five panels are dark.', 'Um só estilo de botão, e os cinco painéis em modo escuro.'));
+        else say(t('One button style across all five teams.', 'Um só estilo de botão nas cinco equipas.'));
+      }
+      /* Count once the buttons have stopped moving. */
+      function paint() {
+        var mine = ++run, moving = [];
+        buttons.forEach(function (b) { if (b.getAnimations) moving = moving.concat(b.getAnimations()); });
+        if (!moving.length) return report();
+        Promise.all(moving.map(function (a) { return a.finished; })).then(
+          function () { if (mine === run) report(); },
+          function () { if (mine === run) paint(); }
+        );
+      }
+      function arrange(state) {
+        board.setAttribute('data-stagger', '');
+        board.setAttribute('data-state', state);
+        theme.disabled = state !== 'one';
+        if (state !== 'one') {
+          theme.querySelector('input[value="light"]').checked = true;
+          board.setAttribute('data-theme', 'light');
+        }
+        paint();
+      }
+      fig.addEventListener('change', function (e) {
+        var value = e.target.value;
+        if (value === 'light' || value === 'dark') {
+          board.removeAttribute('data-stagger');
+          board.setAttribute('data-theme', value);
+          paint();
+        } else arrange(value);
+      });
+      return { paint: paint, demo: function () {
+        fig.querySelector('input[value="one"]').checked = true;
+        arrange('one');
       } };
     }
   };

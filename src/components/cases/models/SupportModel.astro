@@ -1,0 +1,138 @@
+---
+/* Support chat: a separate window gets lost behind the browser, a widget
+   stays with the customer. The claim is the case's own "A widget, not a
+   window" decision. */
+import ModelFrame from './ModelFrame.astro';
+interface Props { uid: string; }
+const { uid } = Astro.props;
+const pages = [
+  { id: 'domains', en: 'Domains', pt: 'Domínios' },
+  { id: 'hosting', en: 'Hosting', pt: 'Alojamento' },
+  { id: 'checkout', en: 'Checkout', pt: 'Pagamento' },
+];
+const modes = [
+  { id: 'window', en: 'Separate window', pt: 'Janela separada' },
+  { id: 'widget', en: 'Widget in the page', pt: 'Widget na página' },
+];
+---
+<ModelFrame
+  kind="support"
+  title="Change page and see where the chat goes."
+  titlePt="Muda de página e vê para onde vai o chat."
+  note="Rebuilt for this page. The real widget is live on namecheap.com and spaceship.com."
+  notePt="Refeito para esta página. O widget verdadeiro está online em namecheap.com e spaceship.com."
+  xnote="// Kayako opened a separate OS window. Our chat is a floating widget that stays with the customer while they browse."
+  xnotePt="// O Kayako abria uma janela separada do sistema operativo. O nosso chat é um widget flutuante que acompanha o cliente enquanto navega."
+>
+  <div slot="stage" class="sp-desk" data-mode="window" data-page="domains" data-front="chat">
+    <div class="sp-browser">
+      <div class="sp-tabs" role="group" aria-label="Pages of the example site" data-pt-aria-label="Páginas do site de exemplo">
+        {pages.map((p, i) => (
+          <button type="button" value={p.id} aria-pressed={i === 0 ? 'true' : 'false'} data-pt={p.pt}>{p.en}</button>
+        ))}
+      </div>
+      <div class="sp-view" aria-hidden="true">
+        <div class="sp-content" data-for="domains">
+          <b data-pt="Domínios">Domains</b>
+          <span class="sp-search"><i></i><em></em></span>
+          <i class="sp-line"></i><i class="sp-line"></i><i class="sp-line"></i>
+        </div>
+        <div class="sp-content" data-for="hosting">
+          <b data-pt="Alojamento">Hosting</b>
+          <span class="sp-plans"><i></i><i></i><i></i></span>
+          <i class="sp-line"></i><i class="sp-line"></i>
+        </div>
+        <div class="sp-content" data-for="checkout">
+          <b data-pt="Pagamento">Checkout</b>
+          <i class="sp-row"></i><i class="sp-row"></i>
+          <em class="sp-pay"></em>
+        </div>
+      </div>
+    </div>
+    <div class="sp-chat" aria-hidden="true">
+      <div class="sp-chrome"><i></i><i></i><i></i></div>
+      <div class="sp-head"><span data-pt="Apoio">Support</span><em>1</em></div>
+      <div class="sp-msgs">
+        <p data-pt="Olá, como posso ajudar?">Hi, how can I help?</p>
+        <p class="sp-mine" data-pt="Tenho uma pergunta.">I have a question.</p>
+        <p data-pt="Claro, diz-me.">Sure, go ahead.</p>
+      </div>
+    </div>
+  </div>
+  <fieldset slot="control" class="model-seg">
+    <legend class="sr-only" data-pt="Tipo de chat">Chat type</legend>
+    {modes.map((m, i) => (
+      <label>
+        <input type="radio" name={`${uid}-support`} value={m.id} checked={i === 0} />
+        <span data-pt={m.pt}>{m.en}</span>
+      </label>
+    ))}
+  </fieldset>
+</ModelFrame>
+
+<style is:global>
+  /* The desktop is a little larger than the browser, so a window behind the
+     browser still shows one edge. */
+  .sp-desk {
+    position: relative; isolation: isolate; height: 300px; overflow: hidden;
+    background: #b9c0cd; color: #171513; font-family: var(--font-family-body);
+  }
+  .sp-browser {
+    position: absolute; z-index: 2; inset: 0 16px 16px 0; display: flex; flex-direction: column;
+    overflow: hidden; border-radius: 0 0 var(--dimension-radius-sm) 0; background: #fff;
+    box-shadow: 0 4px 14px rgba(0,0,0,0.18);
+  }
+  .sp-tabs { display: flex; gap: 2px; padding: 4px 4px 0; background: #dde1e9; }
+  .sp-tabs button {
+    flex: 1 1 0; min-width: 0; min-height: var(--dimension-size-44); padding: 0 var(--dimension-space-4);
+    border: 0; border-radius: 8px 8px 0 0; background: transparent; cursor: pointer;
+    font: inherit; font-size: var(--font-size-sm); color: #454b57;
+  }
+  .sp-tabs button:hover { background: #eceef3; }
+  .sp-tabs button[aria-pressed="true"] { background: #fff; color: #171513; font-weight: var(--font-weight-bold); }
+  .sp-tabs button:focus-visible { outline: 2px solid #2b3bb5; outline-offset: -3px; }
+  .sp-view { flex: 1; padding: var(--dimension-space-12); }
+  .sp-content { display: none; gap: var(--dimension-space-10); animation: sp-in var(--duration-base) var(--easing-emphasized); }
+  .sp-desk[data-page="domains"] [data-for="domains"],
+  .sp-desk[data-page="hosting"] [data-for="hosting"],
+  .sp-desk[data-page="checkout"] [data-for="checkout"] { display: grid; }
+  @keyframes sp-in { from { opacity: 0; transform: translateY(6px); } }
+  .sp-content b { font-size: var(--font-size-lg); line-height: 1.2; }
+  .sp-content i, .sp-content em { display: block; border-radius: 4px; background: #e3e6ec; }
+  .sp-search { display: flex; gap: var(--dimension-space-6); }
+  .sp-search i { flex: 1; height: 32px; }
+  .sp-content .sp-search em { width: 56px; background: #e8753a; }
+  .sp-line { height: 10px; width: 80%; }
+  .sp-line:nth-of-type(2) { width: 64%; }
+  .sp-line:nth-of-type(3) { width: 72%; }
+  .sp-plans { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--dimension-space-6); }
+  .sp-content .sp-plans i { height: 76px; background: #dfe6f7; border-top: 6px solid #5573c4; }
+  .sp-row { height: 34px; }
+  .sp-content .sp-pay { height: 36px; width: 46%; background: #2f8f5b; }
+
+  /* One chat, three places. Only transform (and stacking) changes. */
+  .sp-chat {
+    position: absolute; z-index: 3; right: 0; bottom: 0; width: min(56%, 216px);
+    overflow: hidden; border-radius: var(--dimension-radius-sm); background: #fff;
+    box-shadow: 0 10px 28px rgba(0,0,0,0.38), inset 0 0 0 1px rgba(0,0,0,0.12);
+    transform-origin: 100% 100%; transform: translate(0, -34px);
+    transition: transform var(--duration-slower) var(--easing-emphasized);
+  }
+  .sp-desk[data-front="browser"][data-mode="window"] .sp-chat {
+    z-index: 1; transform: translate(0, 0) scale(0.96);
+    transition: transform var(--duration-slower) var(--easing-emphasized), z-index 0s linear var(--duration-fast);
+  }
+  .sp-desk[data-mode="widget"] .sp-chat { transform: translate(-24px, -24px); box-shadow: 0 6px 18px rgba(0,0,0,0.24), inset 0 0 0 1px rgba(0,0,0,0.12); }
+  .sp-chrome { display: flex; gap: 5px; padding: 6px 8px; background: #6d7482; }
+  .sp-chrome i { width: 8px; height: 8px; border-radius: 50%; background: #e4e7ec; }
+  .sp-desk[data-mode="widget"] .sp-chrome { display: none; }
+  .sp-head { display: flex; align-items: center; gap: var(--dimension-space-8); padding: 6px 10px; background: #24324a; color: #fff; font-size: var(--font-size-sm); font-weight: var(--font-weight-bold); }
+  .sp-head em { display: grid; place-items: center; width: 18px; height: 18px; border-radius: 50%; background: #d9480f; font-style: normal; font-size: 11px; }
+  .sp-msgs { display: grid; justify-items: start; gap: 5px; padding: 8px; }
+  .model .sp-msgs p { margin: 0; padding: 5px 8px; border-radius: 10px; background: #eceef3; color: #171513; font-size: 12px; line-height: 1.3; }
+  .model .sp-msgs p.sp-mine { justify-self: end; background: #2b59c3; color: #fff; }
+  @media (max-width: 480px) {
+    .sp-desk { height: 288px; }
+    .sp-view { padding: var(--dimension-space-10); }
+  }
+</style>
