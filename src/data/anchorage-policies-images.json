@@ -1,0 +1,78 @@
+{
+  "hero": {
+    "width": 1200,
+    "height": 900
+  },
+  "drift": {
+    "width": 1920,
+    "height": 460
+  },
+  "rule-to-policy": {
+    "width": 1920,
+    "height": 1568
+  },
+  "one-policy-many-vaults": {
+    "width": 1920,
+    "height": 784
+  },
+  "roles": {
+    "width": 1920,
+    "height": 1580
+  },
+  "rule-anatomy": {
+    "width": 1920,
+    "height": 360
+  },
+  "first-match": {
+    "width": 1920,
+    "height": 696
+  },
+  "long-list": {
+    "width": 1920,
+    "height": 870
+  },
+  "migration": {
+    "width": 1920,
+    "height": 1040
+  },
+  "one-change": {
+    "width": 1920,
+    "height": 942
+  },
+  "drift-phone": {
+    "width": 1170,
+    "height": 1494
+  },
+  "rule-to-policy-phone": {
+    "width": 1170,
+    "height": 3132
+  },
+  "one-policy-many-vaults-phone": {
+    "width": 1170,
+    "height": 2004
+  },
+  "roles-phone": {
+    "width": 1170,
+    "height": 4005
+  },
+  "rule-anatomy-phone": {
+    "width": 1170,
+    "height": 996
+  },
+  "first-match-phone": {
+    "width": 1170,
+    "height": 1620
+  },
+  "long-list-phone": {
+    "width": 1170,
+    "height": 1239
+  },
+  "migration-phone": {
+    "width": 1170,
+    "height": 2160
+  },
+  "one-change-phone": {
+    "width": 1170,
+    "height": 2247
+  }
+}

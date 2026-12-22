@@ -68,7 +68,7 @@ export const CASES: Case[] = [
     cat: 'Design · Anchorage Digital',
     title: 'Shared Policies',
     subtitle: 'Adding one person to every vault used to take one client more than 40 separate operations. Now it takes one.',
-    img: '/assets/images/case-anchorage.avif', imgW: 1600, imgH: 900, /* image does not exist yet */
+    img: '/assets/images/case-anchorage.avif', imgW: 1600, imgH: 900,
     year: '2025', role: 'Senior Product Designer, Core Experience', company: 'Anchorage Digital', duration: 'Shipped November 2025',
     keywords: ['Permissions', 'Policy design', 'Enterprise admin', 'Information architecture', 'Crypto infrastructure'],
     achievements: [],

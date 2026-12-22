@@ -1,11 +1,12 @@
 ---
 /* Body for the Anchorage "Shared Policies" case. Not built while the case is
    hidden in src/data/cases.ts. What is still open before it goes live is in
-   docs/cases/anchorage-policies-permissions.md. The hero [TODO] makes
-   tests/case-guards.spec.ts fail if the case is unhidden without an image.
+   docs/cases/anchorage-policies-permissions.md. The screens are redrawn with
+   sample data: see scripts/anchorage-case-images.
    English only: add data-pt once the English is final. */
 import CaseBodyLightbox from './CaseBodyLightbox.astro';
 import CaseReadBar from './CaseReadBar.astro';
+import PolicyScreen from './PolicyScreen.astro';
 ---
 
 <div class="rwc-body">
@@ -40,7 +41,10 @@ import CaseReadBar from './CaseReadBar.astro';
     </div>
 
     <div class="rwc-hero-right">
-      <div class="case-img-ph rwc-hero-img" data-ratio="4-3">[TODO: hero image]</div>
+      <div class="case-img-ph rwc-hero-img is-filled" data-ratio="4-3">
+        <img src="/assets/images/cases/anchorage-policies/hero.webp" width="1200" height="900" alt="The Treasury policy on the web and on a phone, with its rules, users and assigned vaults" loading="eager" decoding="async" />
+      </div>
+      <p class="rwc-caption">The screens in this case are redrawn with sample data.</p>
     </div>
   </section>
 
@@ -63,6 +67,7 @@ import CaseReadBar from './CaseReadBar.astro';
       default one. Copies drifted: four vaults could ask for 3 of 5 approvers
       while a fifth still asked for 2 of 4.
     </p>
+    <PolicyScreen name="drift" alt="Five vaults with their own copy of the policy. Four ask for 3 of 5 approvers and Vault 4 has drifted to 2 of 4" />
     <p>
       More than 15 clients had asked for something better since 2022. They
       wanted approvers to carry over to new vaults, and a way to see every vault
@@ -93,7 +98,9 @@ import CaseReadBar from './CaseReadBar.astro';
       sets it up, then picks the vaults it covers. Edit the policy once and
       every vault on it follows.
     </p>
+    <PolicyScreen name="rule-to-policy" alt="The old withdrawal policy on Vault 3 becomes one rule inside the Treasury policy, next to the people and the vaults it covers" />
     <p>A vault that needs its own rules can still have its own policy.</p>
+    <PolicyScreen name="one-policy-many-vaults" alt="The Treasury policy covers Vault 1 and Vault 2 with the same people and rules. Vault 3 has its own Sensitive policy" />
   </section>
 
   {/* DECISION 2 */}
@@ -112,6 +119,7 @@ import CaseReadBar from './CaseReadBar.astro';
       more vault policies, and in each one they can either start operations, or
       start and approve them.
     </p>
+    <PolicyScreen name="roles" alt="An administrator in the admin policy, and an operator who can approve in the Treasury policy but only initiate in the Trading policy" />
     <p>
       This had a cost, and the engineers pushed back on it. It meant changing
       how things were structured in the backend. I pitched the idea to our head
@@ -143,17 +151,20 @@ import CaseReadBar from './CaseReadBar.astro';
       condition, and an outcome. The outcome is either a set of approvals or a
       block. The interface builds the sentence from those parts.
     </p>
+    <PolicyScreen name="rule-anatomy" alt="A withdrawal rule split into its operation, its condition and its outcome" />
     <p>
       Each part is a tag, so a rule is quick to build and easy to scan. Long
       lists collapse into a summary, such as “1 of 12 trusted addresses”, that
       opens the full list. The sentence looks the same on the web, on iOS and in
       our back office.
     </p>
+    <PolicyScreen name="long-list" alt="A rule with the tag 1 of 12 trusted addresses, opened to show the list of addresses" />
     <p>
       Rules are checked from top to bottom and the first match applies. Anything
       no rule matches falls to a default at the end, so every operation has an
       answer.
     </p>
+    <PolicyScreen name="first-match" alt="A withdrawal checked against three rules. The staking rule doesn't match, the withdrawal rule applies, and the default is never reached" />
     <p>
       The framework also says how to add new operations and conditions, so the
       next rule type doesn't need a new screen. The rule engine now runs across
@@ -172,6 +183,7 @@ import CaseReadBar from './CaseReadBar.astro';
       policies automatically. A client who wanted a vault on its own policy
       could detach it afterwards.
     </p>
+    <PolicyScreen name="migration" alt="Four vault policies with the same rules and users merge into one Treasury policy. Vault 5 is set up differently and keeps its own" />
     <p>
       The migration has removed more than 2,500 policies. Most of them came from
       around 200 larger clients.
@@ -204,6 +216,7 @@ import CaseReadBar from './CaseReadBar.astro';
       under 10 minutes, without counting the wait between approvers. They went
       from more than 40 policies to one.
     </p>
+    <PolicyScreen name="one-change" alt="One operation adds Ken A to the Treasury policy, and the change reaches every vault on it" />
     <p>
       In January 2026 I received Anchorage's Impact Award for this project and
       the conditional rules that followed it.
