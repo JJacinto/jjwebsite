@@ -899,7 +899,8 @@ html.menu-open, html.menu-open body { overflow: hidden; }
 .hero-line { display: block; }
 
 .hero-replay {
-  margin-top: var(--dimension-space-12);
+  min-height: 24px; /* smallest comfortable tap target (WCAG 2.5.8) */
+  margin-top: var(--dimension-space-8);
   padding: 0;
   font-family: var(--font-family-mono);
   font-size: var(--font-size-xs);
@@ -1436,6 +1437,11 @@ html[data-motion="reduce"] {
 .sc-wrap { display: inline-block; overflow: hidden; position: relative; vertical-align: top; }
 /* One word and the space after it: keeps a line from breaking mid-word. */
 .sc-word { display: inline-block; white-space: nowrap; vertical-align: top; }
+/* The whole label for screen readers; the split letters are aria-hidden. */
+.sc-label {
+  position: absolute; width: 1px; height: 1px; margin: -1px;
+  overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap;
+}
 .sc-c1, .sc-c2 {
   display: inline-block;
   transition: transform 300ms var(--motion-easing-standard);
@@ -1918,6 +1924,8 @@ html { overflow-x: clip; }
   background: var(--color-neutral-20);
   transform: translateX(calc(var(--xw) - var(--xk) - 8px));
 }
+/* A link reached by keyboard stops above the floating switch, not under it. */
+@media (max-width: 720px) { html { scroll-padding-bottom: 80px; } }
 .xray-switch--float {
   --xw: 44px; --xh: 22px; --xk: 14px;
   position: fixed;
