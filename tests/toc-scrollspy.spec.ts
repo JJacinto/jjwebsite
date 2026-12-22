@@ -49,4 +49,22 @@ test.describe('side TOC scroll-spy', () => {
       await expect(page.locator('.case-toc a.is-active')).toHaveCount(1);
     }
   });
+
+  test('shows only where it clears the case text', async ({ page }) => {
+    await page.goto(CASE_URL);
+    const rail = page.locator('.case-toc-rail');
+    for (const width of [1100, 1280, 1360, 1440, 1600]) {
+      await page.setViewportSize({ width, height: 800 });
+      await expect.poll(() => page.evaluate(() => {
+        const railEl = document.querySelector('.case-toc-rail')!;
+        const column = document.querySelector('.case-wrap .container')!;
+        const textEnd = column.getBoundingClientRect().right - parseFloat(getComputedStyle(column).paddingRight);
+        const clears = railEl.getBoundingClientRect().left >= textEnd;
+        return clears === (getComputedStyle(railEl).visibility === 'visible');
+      }), `rail at ${width}px`).toBe(true);
+    }
+    await expect(rail).toBeVisible();
+    await page.setViewportSize({ width: 1280, height: 800 });
+    await expect(rail).toBeHidden();
+  });
 });
