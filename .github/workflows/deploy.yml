@@ -19,18 +19,17 @@ concurrency:
   group: deploy-nas
   cancel-in-progress: false
 
-# The deploy only reads the repo. Secrets reach it through env, not the token.
+# Two jobs on separate machines: "build" installs packages and builds the site,
+# "deploy" receives the finished files and is the only one given secrets.
+# Keep npm, npx and repo scripts out of "deploy".
 permissions:
   contents: read
 
 jobs:
-  deploy:
+  build:
     # Same image as ci.yml, so a green PR check means the same build here.
     runs-on: ubuntu-24.04
-    # A healthy deploy takes ~2 min. Never sit for hours waiting on a login.
     timeout-minutes: 10
-    # The tunnel token is given only to the steps that open the tunnel, so
-    # npm install and the build (third-party code) never see it.
     steps:
       - name: Checkout code
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -59,6 +58,39 @@ jobs:
           PUBLIC_UMAMI_SCRIPT_URL: https://umami-lemon-five.vercel.app/script.js
           PUBLIC_UMAMI_WEBSITE_ID: c3f64c99-b061-4c87-a56e-dc6d519dcf5a
         run: npm run build
+
+      - name: Hand the site to the deploy job
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: site
+          path: dist
+          include-hidden-files: true
+          if-no-files-found: error
+          # So "Re-run all jobs" can replace it, and "Re-run failed jobs"
+          # still finds it a few days later.
+          overwrite: true
+          retention-days: 7
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-24.04
+    # A healthy deploy takes ~1 min. Never sit for hours waiting on a login.
+    timeout-minutes: 10
+    # Doesn't read the repo, so its token gets no access at all.
+    permissions: {}
+    steps:
+      - name: Get the built site
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: site
+          path: dist
+
+      # Runs before any secret is used: a site is plain files and folders.
+      - name: Check the built site
+        run: |
+          test -s dist/index.html || { echo "::error::dist/index.html is missing or empty"; exit 1; }
+          odd=$(find dist ! -type f ! -type d)
+          [ -z "$odd" ] || { echo "::error::dist has something that is not a plain file or folder"; exit 1; }
 
       - name: Install cloudflared
         # Pinned version and checksum: a changed or tampered package stops the

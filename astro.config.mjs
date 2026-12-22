@@ -25,7 +25,7 @@ export default defineConfig({
   /* Astro 7 defaults to 'jsx', which drops whitespace between inline
      elements. Keep the Astro 6 behaviour so copy spacing doesn't change. */
   compressHTML: true,
-  /* The one stylesheet (about 45 KB) is inlined into each page: it was a
+  /* The one stylesheet (about 45 KB gzipped) is inlined into each page: it was a
      render-blocking request ahead of the first paint and of the hero intro. */
   build: { inlineStylesheets: 'always' },
   vite: {
@@ -38,8 +38,8 @@ export default defineConfig({
   },
   redirects: {
     '/en/':              '/',
-    '/en/about':         '/about',
-    '/en/case-studies':  '/case-studies',
-    '/en/contact':       '/contact',
+    '/en/about':         '/about/',
+    '/en/case-studies':  '/case-studies/',
+    '/en/contact':       '/contact/',
   },
 });

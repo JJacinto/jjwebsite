@@ -1271,8 +1271,11 @@
     }
 
     function hash2(ix, iy) {
-      var s = Math.sin(ix * 127.1 + iy * 311.7) * 43758.5453;
-      return s - Math.floor(s);
+      /* Whole-number hash: this runs for every pixel, and Math.sin here was
+         the longest script task on the pages that paint this background. */
+      var n = (Math.imul(ix, 374761393) + Math.imul(iy, 668265263)) | 0;
+      n = Math.imul(n ^ (n >>> 13), 1274126177);
+      return ((n ^ (n >>> 16)) >>> 0) / 4294967296;
     }
     function vnoise2(x, y) {
       var ix = Math.floor(x), iy = Math.floor(y);

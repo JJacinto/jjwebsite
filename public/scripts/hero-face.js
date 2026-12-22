@@ -137,6 +137,7 @@
     try { img = c.getImageData(0, 0, w, h); } catch (e) { return; }
     var d = img.data, g = [0, 0, 0];
     for (var i = 0; i < d.length; i += 4) {
+      if (!d[i + 3]) continue;                   // see-through: its colour never shows
       var l = clamp(((0.2126 * d[i] + 0.7152 * d[i + 1] + 0.0722 * d[i + 2]) / 255 - 0.03) / 0.72, 0, 1);
       grade(Math.pow(l, 0.9), g, 0);
       d[i] = lerp(Math.min(255, d[i] * 1.3), g[0], 0.55); d[i + 1] = lerp(Math.min(255, d[i + 1] * 1.3), g[1], 0.55); d[i + 2] = lerp(Math.min(255, d[i + 2] * 1.3), g[2], 0.55);
