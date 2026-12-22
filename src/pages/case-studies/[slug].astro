@@ -464,7 +464,8 @@ function togglePwReveal() {
    - paintCentering(): the TOC starts vertically centered on the
      viewport at scroll=0; once scrolled past the centering offset
      it sticks (CSS handles that — we just keep the centering
-     margin-top in sync with the TOC's measured half-height). */
+     margin-top in sync with the TOC's measured half-height).
+   - syncFit(): hides the TOC where it would sit on top of the case. */
 (function () {
   var rail  = document.querySelector('.case-toc-rail');
   var toc   = document.querySelector('.case-toc');
@@ -487,6 +488,20 @@ function togglePwReveal() {
        beneath the nav and stays there. */
     var h = toc.offsetHeight;
     rail.style.setProperty('--case-toc-half-h', (h / 2) + 'px');
+  }
+
+  /* Show the TOC only where it clears the case text. How wide it is
+     depends on the case and the language, so measure, don't guess a
+     breakpoint. visibility keeps the box measurable while hidden. */
+  var column = wrap.querySelector('.container');
+  function syncFit() {
+    var pad = parseFloat(getComputedStyle(column).paddingRight) || 0;
+    var textEnd = column.getBoundingClientRect().right - pad;
+    rail.style.visibility = rail.getBoundingClientRect().left >= textEnd ? '' : 'hidden';
+  }
+  function syncLayout() {
+    syncCentering();
+    syncFit();
   }
 
   function paintActive() {
@@ -525,15 +540,15 @@ function togglePwReveal() {
     paintFade();
   }
 
-  syncCentering();
+  syncLayout();
   paint();
   window.addEventListener('scroll', paint, { passive: true });
   window.addEventListener('resize', function () {
-    syncCentering();
+    syncLayout();
     paint();
   }, { passive: true });
   /* TOC item count can change between unlock states or fonts loading;
-     observe its size so the centering offset stays correct. */
-  if (window.ResizeObserver) new ResizeObserver(syncCentering).observe(toc);
+     observe its size so the centering offset and the fit stay correct. */
+  if (window.ResizeObserver) new ResizeObserver(syncLayout).observe(toc);
 })();
 </script>
