@@ -730,14 +730,32 @@ const loop = [
      size of the SVG path, so it spills past the stage. */
   const dust = (function () {
     const cv = $('.st-dust'), ctx = cv && cv.getContext && cv.getContext('2d');
-    if (!ctx || !tangle.getTotalLength) return { start() {}, split() {}, stop() {} };
+    if (!ctx) return { start() {}, split() {}, stop() {} };
     const PAD = 0.35, N = 420, LUT = 520, GROW = 1.5;
     const FLY_IN = 0.25, TRACE = 1.55, FLY_OUT = 0.3;   /* seconds */
     const clamp01 = (x) => Math.max(0, Math.min(1, x));
-    const len = tangle.getTotalLength(), lut = [];
-    for (let i = 0; i <= LUT; i++) {
-      const p = tangle.getPointAtLength(len * i / LUT);
-      lut.push(C[0] + (p.x - 242) * GROW, C[1] + 2 + (p.y - 186) * GROW);
+    /* LUT + 1 points evenly spaced along the tangle. getPointAtLength() gives
+       the same points but measures the whole path on every call, which held a
+       phone up for over half a second. The path is one M and then only
+       absolute C curves, so walk those in short straight pieces instead. */
+    const lut = [], d = tangle.getAttribute('d').match(/-?[\d.]+/g).map(Number);
+    const walk = [[d[0], d[1], 0]];               /* x, y, distance so far */
+    for (let i = 2; i < d.length; i += 6) {
+      const x0 = d[i - 2], y0 = d[i - 1];
+      for (let s = 1; s <= 64; s++) {
+        const t = s / 64, m = 1 - t, b0 = m * m * m, b1 = 3 * m * m * t, b2 = 3 * m * t * t, b3 = t * t * t;
+        const x = b0 * x0 + b1 * d[i] + b2 * d[i + 2] + b3 * d[i + 4];
+        const y = b0 * y0 + b1 * d[i + 1] + b2 * d[i + 3] + b3 * d[i + 5];
+        const last = walk[walk.length - 1];
+        walk.push([x, y, last[2] + Math.hypot(x - last[0], y - last[1])]);
+      }
+    }
+    const len = walk[walk.length - 1][2];
+    for (let i = 0, j = 1; i <= LUT; i++) {
+      const want = len * i / LUT;
+      while (j < walk.length - 1 && walk[j][2] < want) j++;
+      const p = walk[j - 1], q = walk[j], f = (want - p[2]) / (q[2] - p[2]);
+      lut.push(C[0] + (p[0] + (q[0] - p[0]) * f - 242) * GROW, C[1] + 2 + (p[1] + (q[1] - p[1]) * f - 186) * GROW);
     }
     const at = (u) => {
       u = clamp01(u) * LUT;
