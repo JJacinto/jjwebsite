@@ -16,6 +16,7 @@
       if (!word) {
         word = document.createElement('span');
         word.className = 'sc-word';
+        word.setAttribute('aria-hidden', 'true');
         el.appendChild(word);
       }
       /* Replace regular spaces with non-breaking spaces — a plain space
@@ -34,8 +35,19 @@
       w.appendChild(c1);
       w.appendChild(c2);
       word.appendChild(w);
-      if (text[i] === ' ') word = null;
+      /* Chinese and Japanese have no spaces: let a line break after any of
+         their characters, except where the next line would then start with
+         closing punctuation. */
+      if (text[i] === ' ' ||
+          (/[\u3000-\u9fff\uff00-\uffef]/.test(text[i]) &&
+           !/[\u3001\u3002\u300d\u300f\u30fc\uff01\uff09\uff0c\uff1a\uff1f]/.test(text[i + 1] || ''))) word = null;
     }
+    /* The split letters are read out one by one ("H o m e"), so they are
+       hidden from screen readers, which get the whole label instead. */
+    var label = document.createElement('span');
+    label.className = 'sc-label';
+    label.textContent = text;
+    el.appendChild(label);
   }
 
   /* Used by the language switch to redo the split after it swaps a label. */

@@ -104,7 +104,7 @@ const steps = Array.from({ length: 40 }, (_, i) => ({ i, s: 24 + (i % 4) * 2, dy
 
 <div class="wall" id="wall" role="list" aria-label="Selected work" data-pt-aria-label="Trabalho selecionado">
   {tiles.map((t) => (
-    <article class={`tile ${t.lead ? 'tile--lead' : 'tile--more'}`} role="listitem" data-cat={t.cat} tabindex="0" aria-label={`${t.company}, ${t.title}`} data-pt-aria-label={`${t.company}, ${t.titlePt ?? t.title}`}>
+    <div class={`tile ${t.lead ? 'tile--lead' : 'tile--more'}`} role="listitem" data-cat={t.cat} tabindex="0" aria-label={`${t.company}, ${t.title}`} data-pt-aria-label={`${t.company}, ${t.titlePt ?? t.title}`}>
       <div class="media" aria-hidden="true">
         {t.id === 'a' && (
           <div class="mock a">
@@ -212,7 +212,7 @@ const steps = Array.from({ length: 40 }, (_, i) => ({ i, s: 24 + (i % 4) * 2, dy
           </a>
         )}
       </div>
-    </article>
+    </div>
   ))}
 </div>
 
