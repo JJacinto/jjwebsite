@@ -10,12 +10,13 @@
 import CaseBodyLightbox from './CaseBodyLightbox.astro';
 import CaseDetail from './CaseDetail.astro';
 import CaseReadBar from './CaseReadBar.astro';
+import CaseModel from './models/CaseModel.astro';
 ---
 
 <div class="rwc-body">
 
   {/* HERO */}
-  <section class="rwc-hero" id="case-context">
+  <section class="rwc-hero rwc-hero--model" id="case-context">
     <div class="rwc-hero-left">
       <div class="case-cat" data-pt={'Caso de estudo · Campos de registo personalizados'}>Case study · Custom registration fields</div>
       <h1 class="case-title" data-pt={'Redefinir a personalização de webinars'}>Redefining webinar customization</h1>
@@ -44,9 +45,7 @@ import CaseReadBar from './CaseReadBar.astro';
     </div>
 
     <div class="rwc-hero-right">
-      <div class="case-img-ph rwc-hero-img is-filled" data-ratio="4-3">
-        <img src="/assets/images/cases/sy-webinar/1.webp" alt="A branded StreamYard On-Air webinar registration page and its registration card." data-pt-alt={'Uma página de registo de um webinar On-Air do StreamYard, com a marca do cliente, e o respetivo cartão de registo.'} loading="eager" fetchpriority="high" />
-      </div>
+      <CaseModel slug="redefining-webinar-customization" uid="article" />
     </div>
   </section>
 

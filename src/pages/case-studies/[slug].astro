@@ -5,6 +5,7 @@ import RedefiningWebinarBody from '../../components/cases/RedefiningWebinarBody.
 import UnderstandingWebinarOrganizersBody from '../../components/cases/UnderstandingWebinarOrganizersBody.astro';
 import LeadingDesignSystemBody from '../../components/cases/LeadingDesignSystemBody.astro';
 import DesigningSupportChatBody from '../../components/cases/DesigningSupportChatBody.astro';
+import CaseModel from '../../components/cases/models/CaseModel.astro';
 import CaseSummary from '../../components/cases/CaseSummary.astro';
 
 /* Hidden cases are not built: no page, no sitemap entry (see cases.ts). */
@@ -266,6 +267,8 @@ const tocItems = c.slug === 'redefining-webinar-customization'
           <p class="case-title" role="heading" aria-level="1" data-pt={c.titlePt}>{c.title}</p>
           <p class="case-subtitle" data-pt={c.subtitlePt}>{c.subtitle}</p>
         </header>
+
+        <CaseModel slug={c.slug} uid="gate" />
 
         <CaseSummary c={c} anchor={false} />
 
