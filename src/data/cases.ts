@@ -60,37 +60,35 @@ export interface Case {
 
 export const CASES: Case[] = [
   {
-    /* DRAFT, not built. Skeleton for the Anchorage case: every field marked
-       [TODO: João to confirm] still needs João's real facts. Nothing here is
-       invented beyond what the site already says (40 steps to 1, Shared
-       Policies, the 2026 Impact Award). Flip hidden to false only after the
-       TODOs are gone and João has checked what Anchorage allows in public. */
+    /* Hidden, not built. What is left before it goes live is in
+       docs/cases/anchorage-policies-permissions.md. */
     hidden: true,
     slug: 'policies-and-permissions',
     legacyId: 'case-anchorage',
     cat: 'Design · Anchorage Digital',
-    title: 'Policies and permissions',
-    subtitle: 'Redesigning how institutions set who can approve what at Anchorage Digital. A 40-step admin flow became one configuration step.',
-    img: '/assets/images/case-anchorage.avif', imgW: 1600, imgH: 900, /* [TODO: João to confirm] image does not exist yet */
-    year: '[TODO: João to confirm]', role: 'Senior Product Designer, Core Experience', company: 'Anchorage Digital', duration: '[TODO: João to confirm]',
+    title: 'Shared Policies',
+    subtitle: 'Adding one person to every vault used to take one client more than 40 separate operations. Now it takes one.',
+    img: '/assets/images/case-anchorage.avif', imgW: 1600, imgH: 900, /* image does not exist yet */
+    year: '2025', role: 'Senior Product Designer, Core Experience', company: 'Anchorage Digital', duration: 'Shipped November 2025',
     keywords: ['Permissions', 'Policy design', 'Enterprise admin', 'Information architecture', 'Crypto infrastructure'],
     achievements: [],
     outcomes: [
-      { n: '40 → 1', title: 'Admin steps', desc: 'to set up a policy, before and after the redesign [TODO: João to confirm how this was counted]' },
-      { n: '[TODO]', title: '[TODO: João to confirm]', desc: '[TODO: a second measured outcome, e.g. setup time, support tickets or errors]' },
+      { n: '40+ → 1', title: 'Operations', desc: 'to add one person to every vault, for a client with more than 40 vaults' },
+      { n: '2,500+', title: 'Policies removed', desc: 'by merging matching ones in the migration' },
+      { n: '1,400+', title: 'Client organisations', desc: 'on shared policies' },
     ],
     sections: [],
     quote: '',
-    intro: '[TODO: João to confirm] One paragraph for search engines: Anchorage Digital, my role, when, how, and the outcome (40 admin steps down to one).',
-    problem: 'Setting who could approve what took an admin through about 40 steps. [TODO: João to confirm: who the admins were and what went wrong because of it]',
-    cut: '[TODO: João to confirm] What we chose not to build, and why.',
-    shipped: 'One configuration step for policies and permissions. [TODO: João to confirm what that step looks like]',
-    result: 'A 40-step admin flow became one configuration step. [TODO: João to confirm a second result and the 2026 Impact Award link]',
-    cardNum: '40 → 1', cardLabel: 'admin steps',
+    intro: 'Shared Policies was one of my first projects as a product designer at Anchorage Digital, and it shipped in November 2025. Every vault kept its own approval rules, so one change in a client\'s team had to be repeated vault by vault. I did the discovery, proposed the roles and policies model, and designed the framework for building rules. One policy now covers as many vaults as the client chooses. For a client with more than 40 vaults, more than 40 operations became one.',
+    problem: "Every vault kept its own copy of the approval rules, so one change in a client's team had to be repeated vault by vault.",
+    cut: 'Rules with conditions, such as where the money goes. They waited until the foundation was built, and became the follow-up project.',
+    shipped: 'One policy that applies to as many vaults as the client chooses, built on a rule engine shared by Anchorage Digital and Porto.',
+    result: 'For a client with more than 40 vaults, more than 40 operations became one. The migration has removed more than 2,500 policies.',
+    cardNum: '40+ → 1', cardLabel: 'operations to add one person',
     decisions: [
-      { title: '[TODO: Decision 1]', body: '[TODO: João to confirm]' },
-      { title: '[TODO: Decision 2]', body: '[TODO: João to confirm]' },
-      { title: '[TODO: Decision 3]', body: '[TODO: João to confirm]' },
+      { title: 'Make the policy a template', body: 'A policy used to belong to a single vault. Now it holds the rules, the people and their permissions, and an admin picks the vaults it covers.' },
+      { title: 'Connect roles to policies', body: 'The role sets the baseline, and policies say what each operator can do in each vault. It meant restructuring the backend, and the engineers pushed back on that.' },
+      { title: 'Write rules as sentences', body: 'Every rule names an operation and an outcome, with room for the conditions that came later. It reads as the same sentence on the web, on iOS and in the back office.' },
     ],
   },
   {

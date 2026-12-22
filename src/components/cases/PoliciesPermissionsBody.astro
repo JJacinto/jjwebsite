@@ -1,13 +1,10 @@
 ---
-/* DRAFT body for the Anchorage "Policies and permissions" case.
-   Not built: the case is hidden in src/data/cases.ts until João fills
-   every [TODO: João to confirm] and checks what Anchorage allows in
-   public. Same shape as the other cases: context, three decisions,
-   the result, depth behind CaseDetail. Outline and questions live in
-   docs/cases/anchorage-policies-permissions.md.
-   No Portuguese yet: add data-pt once the English is final. */
+/* Body for the Anchorage "Shared Policies" case. Not built while the case is
+   hidden in src/data/cases.ts. What is still open before it goes live is in
+   docs/cases/anchorage-policies-permissions.md. The hero [TODO] makes
+   tests/case-guards.spec.ts fail if the case is unhidden without an image.
+   English only: add data-pt once the English is final. */
 import CaseBodyLightbox from './CaseBodyLightbox.astro';
-import CaseDetail from './CaseDetail.astro';
 import CaseReadBar from './CaseReadBar.astro';
 ---
 
@@ -17,10 +14,10 @@ import CaseReadBar from './CaseReadBar.astro';
   <section class="rwc-hero" id="case-context">
     <div class="rwc-hero-left">
       <div class="case-cat">Case study · Anchorage Digital</div>
-      <h1 class="case-title">Policies and permissions</h1>
+      <h1 class="case-title">Shared Policies</h1>
       <p class="case-subtitle">
-        Redesigning how institutions set who can approve what at Anchorage
-        Digital. A 40-step admin flow became one configuration step.
+        Adding one person to every vault used to take one client more than 40
+        separate operations. Now it takes one.
       </p>
       <dl class="rwc-aside rwc-facts">
         <div>
@@ -29,112 +26,187 @@ import CaseReadBar from './CaseReadBar.astro';
         </div>
         <div>
           <dt>Responsibilities</dt>
-          <dd>[TODO: João to confirm, e.g. research, flows, the policy model, specs, front-end review]</dd>
+          <dd>Discovery, the roles and policies model, the rule framework</dd>
         </div>
         <div>
           <dt>Team</dt>
-          <dd>[TODO: João to confirm: designers, engineers, PM, compliance or security partners]</dd>
+          <dd>My product lead and engineering lead, in a team of 18</dd>
         </div>
         <div>
-          <dt>Duration</dt>
-          <dd>[TODO: João to confirm]</dd>
+          <dt>Shipped</dt>
+          <dd>November 2025</dd>
         </div>
       </dl>
     </div>
 
     <div class="rwc-hero-right">
-      <div class="case-img-ph rwc-hero-img" data-ratio="4-3">
-        {/* [TODO: João to confirm] A hero image Anchorage allows in public:
-            a redrawn, anonymised version of the one-step screen works if the
-            real UI can't be shown. */}
-      </div>
+      <div class="case-img-ph rwc-hero-img" data-ratio="4-3">[TODO: hero image]</div>
     </div>
   </section>
 
   <slot />
 
-  <CaseReadBar minutes={3} />
+  <CaseReadBar minutes={4} />
 
   {/* CONTEXT */}
   <section class="rwc-section" id="case-challenge">
     <div class="eyebrow">Context</div>
-    <h2 class="rwc-h2">[TODO: one-line headline for the problem]</h2>
+    <h2 class="rwc-h2">One person leaves, forty vaults to update</h2>
     <p>
-      Anchorage Digital is crypto infrastructure for institutions. Before a
-      client's team can move assets, someone sets the rules: who can start a
-      transaction, who has to approve it, and how many approvals it needs.
-      [TODO: João to confirm this framing.]
+      Institutions keep their crypto at Anchorage Digital in vaults. Each vault
+      has a policy that says who can start an operation, who has to approve it,
+      and how many approvals it needs.
     </p>
     <p>
-      Setting those rules took an admin through about 40 steps.
-      [TODO: João to confirm: who did this (client admins, internal ops, both),
-      how often, and what went wrong because of the 40 steps: mistakes, support
-      tickets, onboarding time, deals delayed.]
+      Those policies couldn't be copied or reused. Every new vault meant setting
+      the same people and the same rules again, with up to three rules plus a
+      default one. Copies drifted: four vaults could ask for 3 of 5 approvers
+      while a fifth still asked for 2 of 4.
     </p>
     <p>
-      [TODO: João to confirm: why it mattered now. What triggered the project,
-      and who asked for it.]
+      More than 15 clients had asked for something better since 2022. They
+      wanted approvers to carry over to new vaults, and a way to see every vault
+      a person was in before removing them.
+    </p>
+    <p>
+      The cost showed up when a team changed. One client had more than 40
+      vaults. Adding one person to all of them meant a separate operation for
+      each vault, and every operation needed at least two approvals. That is
+      more than 80 approvals for one new colleague, and removing someone meant
+      the same round again.
     </p>
   </section>
 
   {/* DECISION 1 */}
   <section class="rwc-section" id="case-decision-1">
     <div class="eyebrow">Decision 1</div>
-    <h2 class="rwc-h2">[TODO: Decision 1 headline]</h2>
+    <h2 class="rwc-h2">Make the policy a template</h2>
     <p>
-      [TODO: João to confirm. Suggested angle, from the About page story
-      ("break it into its parts, find what orbits what"): mapping the 40 steps
-      and finding the few concepts they were all repeating. What the map
-      showed, and the model you settled on.]
+      I started with the system behind the screens: which roles existed, what
+      each one could do, and what a policy controlled. Most of the repeated work
+      came from one constraint. A policy belonged to a single vault.
     </p>
-    <CaseDetail label="The 40 steps, mapped" labelPt="Os 40 passos, mapeados">
-      <p>[TODO: the before map or a redrawn version of it, if it can be public.]</p>
-    </CaseDetail>
+    <p>
+      I proposed turning that around. What we used to call a policy became a
+      rule, one part of something bigger. A policy now holds the rules, the
+      people and their permissions, under a name the client chooses. An admin
+      sets it up, then picks the vaults it covers. Edit the policy once and
+      every vault on it follows.
+    </p>
+    <p>A vault that needs its own rules can still have its own policy.</p>
   </section>
 
   {/* DECISION 2 */}
   <section class="rwc-section" id="case-decision-2">
     <div class="eyebrow">Decision 2</div>
-    <h2 class="rwc-h2">[TODO: Decision 2 headline]</h2>
+    <h2 class="rwc-h2">Connect roles to policies</h2>
     <p>
-      [TODO: João to confirm. Suggested angle ("clear the orbit of what nobody
-      would miss"): what you cut or merged to get to one step, the trade-off
-      it cost, and who had to agree. Compliance and security sign-off belong
-      here if they shaped it.]
+      Roles and policies had grown up as two separate systems. Your role said
+      one thing about your access, and the policies you appeared in could say
+      another.
+    </p>
+    <p>
+      I proposed a hybrid of role-based and attribute-based access, and worked
+      it through with my product lead and engineering lead. The role sets the
+      baseline. Admins belong to the admin policy. Operators belong to one or
+      more vault policies, and in each one they can either start operations, or
+      start and approve them.
+    </p>
+    <p>
+      This had a cost, and the engineers pushed back on it. It meant changing
+      how things were structured in the backend. I pitched the idea to our head
+      of product, who was convinced, and we went ahead.
+    </p>
+    <p>
+      We also held something back. Clients wanted finer rules, with conditions
+      on them. Those had to wait until we had settled how a rule would be built
+      and evaluated. Conditional rules came next, as a project of their own on
+      top of this one.
     </p>
   </section>
 
   {/* DECISION 3 */}
   <section class="rwc-section" id="case-decision-3">
     <div class="eyebrow">Decision 3</div>
-    <h2 class="rwc-h2">[TODO: Decision 3 headline]</h2>
+    <h2 class="rwc-h2">Write rules as sentences</h2>
     <p>
-      [TODO: João to confirm. Suggested angle: how the team built it. The
-      Shared Policies kudos says you shaped how the development team approached
-      the project: what you gave them (a spec, a state model, a prototype, code
-      review) and how you rolled it out.]
+      Engineering got a plan, a model, and a framework for building rules. Every
+      rule reads as a sentence. This one has a condition, the part that came
+      with the follow-up project:
+    </p>
+    <p>
+      <strong>For withdrawals, if the destination is any trusted address, then
+      2 of 3 approvers must approve.</strong>
+    </p>
+    <p>
+      Each sentence has the same three parts: an operation, an optional
+      condition, and an outcome. The outcome is either a set of approvals or a
+      block. The interface builds the sentence from those parts.
+    </p>
+    <p>
+      Each part is a tag, so a rule is quick to build and easy to scan. Long
+      lists collapse into a summary, such as “1 of 12 trusted addresses”, that
+      opens the full list. The sentence looks the same on the web, on iOS and in
+      our back office.
+    </p>
+    <p>
+      Rules are checked from top to bottom and the first match applies. Anything
+      no rule matches falls to a default at the end, so every operation has an
+      answer.
+    </p>
+    <p>
+      The framework also says how to add new operations and conditions, so the
+      next rule type doesn't need a new screen. The rule engine now runs across
+      the platform, in both the Anchorage Digital and Porto apps.
+    </p>
+  </section>
+
+  {/* MIGRATION */}
+  <section class="rwc-section" id="case-migration">
+    <div class="eyebrow">Rollout</div>
+    <h2 class="rwc-h2">Moving clients across</h2>
+    <p>
+      A better model for new vaults would have left existing clients with the
+      old mess. So we did the tidying for them. We looked for vaults with the
+      same configuration, sent the clients a heads-up, and merged the matching
+      policies automatically. A client who wanted a vault on its own policy
+      could detach it afterwards.
+    </p>
+    <p>
+      The migration has removed more than 2,500 policies. Most of them came from
+      around 200 larger clients.
     </p>
   </section>
 
   {/* RESULT */}
   <section class="rwc-section" id="case-impact">
     <div class="eyebrow">Result</div>
-    <h2 class="rwc-h2">[TODO: result headline]</h2>
+    <h2 class="rwc-h2">One change, every vault</h2>
 
     <div class="rwc-stats">
       <div class="rwc-stat">
-        <div class="rwc-stat-n">40 → 1</div>
-        <div class="rwc-stat-desc">Admin steps to set up a policy. [TODO: João to confirm how they were counted.]</div>
+        <div class="rwc-stat-n">40+ → 1</div>
+        <div class="rwc-stat-desc">operations to add one person to every vault, for a client with more than 40 vaults</div>
       </div>
       <div class="rwc-stat">
-        <div class="rwc-stat-n">[TODO]</div>
-        <div class="rwc-stat-desc">[TODO: a second measured outcome, if one exists and can be public.]</div>
+        <div class="rwc-stat-n">2,500+</div>
+        <div class="rwc-stat-desc">policies removed by the migration</div>
+      </div>
+      <div class="rwc-stat">
+        <div class="rwc-stat-n">1,400+</div>
+        <div class="rwc-stat-desc">client organisations on shared policies</div>
       </div>
     </div>
 
     <p>
-      [TODO: João to confirm: what changed for clients and for the team, and
-      whether the 2026 Impact Award was for this project.]
+      For that client, the same change went from more than 80 approvals to a
+      minimum of two. We estimate the hands-on time fell from about 5 hours to
+      under 10 minutes, without counting the wait between approvers. They went
+      from more than 40 policies to one.
+    </p>
+    <p>
+      In January 2026 I received Anchorage's Impact Award for this project and
+      the conditional rules that followed it.
     </p>
   </section>
 

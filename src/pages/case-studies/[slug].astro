@@ -52,6 +52,8 @@ const TOC_PT: Record<string, string> = {
   'Visible progress': 'Progresso visível', 'Tokens first': 'Primeiro os tokens',
   'Agents first': 'Primeiro os agentes', 'Widget, not window': 'Widget, não janela',
   'White-label': 'White-label', 'Hindsight': 'Em retrospetiva',
+  'Policy as template': 'Política como modelo', 'Roles and policies': 'Papéis e políticas',
+  'Rules as sentences': 'Regras em frases', 'Moving clients': 'Migrar os clientes',
 };
 
 /* Side-TOC items.
@@ -96,6 +98,16 @@ const tocItems = c.slug === 'redefining-webinar-customization'
       { id: 'case-design-system',       label: 'White-label' },
       { id: 'case-impact',              label: 'Result' },
       { id: 'case-retrospective',       label: 'Hindsight' },
+    ]
+  : c.slug === 'policies-and-permissions'
+  ? [
+      { id: 'case-summary',    label: 'Summary' },
+      { id: 'case-challenge',  label: 'Context' },
+      { id: 'case-decision-1', label: 'Policy as template' },
+      { id: 'case-decision-2', label: 'Roles and policies' },
+      { id: 'case-decision-3', label: 'Rules as sentences' },
+      { id: 'case-migration',  label: 'Moving clients' },
+      { id: 'case-impact',     label: 'Result' },
     ]
   : [
       { id: 'case-context', label: 'Context' },
