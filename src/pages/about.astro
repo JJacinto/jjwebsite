@@ -132,7 +132,7 @@ const loop = [
 
             <rect class="st-pill" x="180" y="142" width="120" height="56" rx="28"/>
             <circle class="st-ball" r="20"/>
-            <text class="st-result" x="240" y="250" text-anchor="middle" data-pt="40 passos → 1">40 steps → 1</text>
+            <text class="st-result" x="240" y="250" text-anchor="middle" data-pt="40+ operações → 1">40+ operations → 1</text>
           </svg>
           <!-- The particles that gather into the tangle and then collapse
                into the pieces. Larger than the stage, so they arrive from
@@ -1022,7 +1022,7 @@ const loop = [
     /* Switch on: the sketch flips to the finished state in one frame. */
     stage.classList.remove('is-paper');
     a(ball, [{ transform: T(OFF, 1) }, { transform: T(ON, 1) }], { duration: 280, easing: SPRING });
-    /* The "40 steps → 1" label is hidden by .is-playing and fades in
+    /* The "40+ operations → 1" label is hidden by .is-playing and fades in
        via CSS when settle() removes that class. A WAAPI fill on SVG
        text left its opacity stale after cancel() in Chromium. */
     await wait(600); if (!live()) return;

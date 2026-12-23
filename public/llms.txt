@@ -13,6 +13,7 @@ This site is hand-coded (Astro, static) and available in English, Portuguese, Sp
 
 ## Case studies
 
+- [Shared Policies](https://joaojacinto.com/case-studies/policies-and-permissions/): one approval policy for many vaults at Anchorage Digital. For a client with more than 40 vaults, adding one person went from more than 40 operations to one.
 - [Redefining webinar customisation](https://joaojacinto.com/case-studies/redefining-webinar-customization/): custom registration fields and branding for StreamYard On-Air webinars. Within four months, one in three webinars used them.
 - [Understanding webinar organisers](https://joaojacinto.com/case-studies/understanding-webinar-organizers/): StreamYard's first major study of webinar organisers, with interviews with 11 experienced organisers, concept tests, and a journey map the whole company used.
 - [Leading and managing a design system](https://joaojacinto.com/case-studies/leading-and-managing-a-design-system/): leading a design system across six StreamYard product teams to bring Figma and code back in line, until the company's sale halted the project.
