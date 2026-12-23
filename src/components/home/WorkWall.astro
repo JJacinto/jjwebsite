@@ -21,12 +21,12 @@ type Tile = {
 };
 
 const tiles: Tile[] = [
-  { id: 'h', lead: true, cat: 'ft', company: 'Anchorage', title: '40 steps → 1',
-    decision: 'A 40-step admin flow for policies and permissions became one configuration step.',
-    resultLabel: 'Status', result: 'Case study in progress.',
-    titlePt: '40 passos → 1',
-    decisionPt: 'Um fluxo de administração de 40 passos, para políticas e permissões, passou a um único passo de configuração.',
-    resultLabelPt: 'Estado', resultPt: 'Caso de estudo em curso.' },
+  { id: 'h', lead: true, cat: 'ft', company: 'Anchorage', title: '40+ operations → 1', href: slugOf('policies-and-permissions'),
+    decision: 'Adding one person to every vault took one client more than 40 operations. I made the policy a template that covers many vaults, so now it takes one.',
+    resultLabel: 'Result', result: 'The migration has removed more than 2,500 policies.',
+    titlePt: '40+ operações → 1',
+    decisionPt: 'Juntar uma pessoa a todos os cofres obrigava um cliente a mais de 40 operações. Fiz da política um modelo que abrange vários cofres, e agora basta uma.',
+    resultLabelPt: 'Resultado', resultPt: 'A migração já removeu mais de 2500 políticas.' },
   { id: 'b', lead: true, cat: 'ui', company: 'StreamYard', title: 'Custom registration fields', href: slugOf('redefining-webinar-customization'),
     decision: 'Registration only collected a name and an email. I shipped a settings page with five custom registration fields.',
     resultLabel: 'Result', result: '32.9% of webinars used custom fields within four months.',
@@ -184,7 +184,7 @@ const steps = Array.from({ length: 40 }, (_, i) => ({ i, s: 24 + (i % 4) * 2, dy
                 <div class={`hr r ${s.k ? 'k' : ''}`} style={`--i:${s.i};--s:${s.s};--w:24;--dy:${s.dy}`}><i></i><b style={`width:${s.w}%`}></b></div>
               ))}
             </div>
-            <div class="hcard cd r" style="--s:44;--w:14"><strong data-pt="Configurar política">Configure policy</strong><span class="sk" style="width:90%"></span><span class="sk" style="width:62%"></span><span class="tag" style="justify-self:start" data-pt="1 passo">1 step</span></div>
+            <div class="hcard cd r" style="--s:44;--w:14"><strong data-pt="Configurar política">Configure policy</strong><span class="sk" style="width:90%"></span><span class="sk" style="width:62%"></span><span class="tag" style="justify-self:start" data-pt="1 operação">1 operation</span></div>
           </div>
         )}
       </div>

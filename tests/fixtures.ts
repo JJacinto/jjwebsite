@@ -20,6 +20,7 @@ export const lockedTest = base;
 export { expect } from '@playwright/test';
 
 export const VISIBLE_CASE_SLUGS = [
+  'policies-and-permissions',
   'redefining-webinar-customization',
   'understanding-webinar-organizers',
   'leading-and-managing-a-design-system',
