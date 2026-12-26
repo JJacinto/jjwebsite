@@ -2,12 +2,12 @@
    Every pixel and every inline style is a pure function of time inside seek(t):
    no CSS animations, no timers, nothing carried from one frame to the next.
    The one event is the bang, fired once when playback crosses BANG.
-     0.00-0.55  a plain dark page, one dot at the centre fades in
-     0.55-0.90  gravity: a thin ring shrinks into the dot, which grows and brightens
-     0.90       BANG: HeroSpace.bang() makes the real star field fly out from the dot
+     0.00-0.10  a plain dark page, one dot at the centre fades in
+     0.10-0.35  gravity: a thin ring shrinks into the dot, which grows and brightens
+     0.35       BANG: HeroSpace.bang() makes the real star field fly out from the dot
                 (it draws its own shock ring); the dot fades; the portrait's dots
                 fly from the centre to the portrait (HeroFace.intro)
-     0.90-2.4   text arrives as the wave reaches it, the nav slides down last
+     0.35-1.7   text arrives as the wave reaches it, the nav slides down last
    The canvas is transparent: it draws only the dot, the ring and the portrait dots.
 
    Markup contract (all inside or near section.hero):
@@ -22,13 +22,13 @@
 (function () {
   'use strict';
 
-  var DOT_IN = 0.25;             // the dot fades in
-  var GATHER = 0.55, GATHER_DUR = 0.35;
-  var BANG = 0.9;
-  var SHORT_FROM = 0.55;         // return visits start with the ring gathering
+  var DOT_IN = 0.1;              // the dot fades in
+  var GATHER = 0.1, GATHER_DUR = 0.25;
+  var BANG = 0.35;
+  var SHORT_FROM = 0.1;          // return visits start with the ring gathering
   var WAVE_DUR = 1.3, WAVE_REACH = 0.9;   // wavefront: expoOut over WAVE_DUR to 0.9 * the long side
-  var LATEST = 0.75;             // no element arrives later than BANG + this
-  var STAGGER = 0.06, ARRIVE_DUR = 0.55, RISE_PX = 14;
+  var LATEST = 0.3;              // no element arrives later than BANG + this
+  var STAGGER = 0.04, ARRIVE_DUR = 0.45, RISE_PX = 14;
   var NAV_AT = BANG + 0.55, NAV_DUR = 0.5;
   var FACE_DONE = BANG + 1.35;   // the last portrait dot has landed
   // The stage is drawn once per frame at device resolution (up to 2x, capped at
