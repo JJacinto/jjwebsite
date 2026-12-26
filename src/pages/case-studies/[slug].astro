@@ -1,12 +1,12 @@
 ---
 import Base from '../../layouts/Base.astro';
 import { CASES } from '../../data/cases';
-import RedefiningWebinarBody from '../../components/cases/RedefiningWebinarBody.astro';
+import WebinarStory from '../../components/cases/stories/WebinarStory.astro';
 import UnderstandingWebinarOrganizersBody from '../../components/cases/UnderstandingWebinarOrganizersBody.astro';
-import LeadingDesignSystemBody from '../../components/cases/LeadingDesignSystemBody.astro';
+import SystemStory from '../../components/cases/stories/SystemStory.astro';
 import DesigningSupportChatBody from '../../components/cases/DesigningSupportChatBody.astro';
 import CaseModel from '../../components/cases/models/CaseModel.astro';
-import PoliciesPermissionsBody from '../../components/cases/PoliciesPermissionsBody.astro';
+import PoliciesStory from '../../components/cases/stories/PoliciesStory.astro';
 import CaseSummary from '../../components/cases/CaseSummary.astro';
 
 /* Hidden cases are not built: no page, no sitemap entry (see cases.ts). */
@@ -24,15 +24,22 @@ const nextIdx = visIdx === -1 ? 0 : (visIdx + 1) % visibleCases.length;
 const next = visibleCases[nextIdx];
 const outcomesClass = c.outcomes.length === 2 ? 'cols-2' : 'cols-3';
 
+/* These cases are told as self-playing, full-screen stories, ahead of the
+   summary so that a case opens on the problem. Their older written bodies
+   stay in components/cases/, unused, so the text can be recovered. */
+const STORIES = {
+  'redefining-webinar-customization': WebinarStory,
+  'policies-and-permissions': PoliciesStory,
+  'leading-and-managing-a-design-system': SystemStory,
+};
+const Story = STORIES[c.slug as keyof typeof STORIES];
+
 /* Some cases have a hand-built body component (richer layout than
    the default template). Detect them here and skip the templated
    header/sections/outcomes chain when one is present. */
 const customBodySlugs = new Set([
-  'redefining-webinar-customization',
   'understanding-webinar-organizers',
-  'leading-and-managing-a-design-system',
   'designing-a-support-chat-experience',
-  'policies-and-permissions',
 ]);
 const hasCustomBody = customBodySlugs.has(c.slug);
 
@@ -53,8 +60,11 @@ const TOC_PT: Record<string, string> = {
   'Visible progress': 'Progresso visível', 'Tokens first': 'Primeiro os tokens',
   'Agents first': 'Primeiro os agentes', 'Widget, not window': 'Widget, não janela',
   'White-label': 'White-label', 'Hindsight': 'Em retrospetiva',
-  'Policy as template': 'Política como modelo', 'Roles and policies': 'Papéis e políticas',
-  'Rules as sentences': 'Regras em frases', 'Moving clients': 'Migrar os clientes',
+  'The problem': 'O problema', 'The copies': 'As cópias', 'The cause': 'A causa',
+  'The conflict': 'O conflito', 'The rules': 'As regras', 'The old mess': 'A confusão antiga',
+  'Ken again': 'O Ken outra vez', 'The easy answer': 'A resposta fácil', 'Colour': 'Cor',
+  'Questions': 'Perguntas', 'What changed': 'O que mudou', 'No team': 'Sem equipa',
+  'The numbers': 'Os números', 'Adoption': 'Adoção', 'The sale': 'A venda',
 };
 
 /* Side-TOC items.
@@ -65,12 +75,12 @@ const TOC_PT: Record<string, string> = {
      anchors defined inside the body component. */
 const tocItems = c.slug === 'redefining-webinar-customization'
   ? [
-      { id: 'case-summary',  label: 'Summary' },
-      { id: 'case-problem',  label: 'Context' },
-      { id: 'case-step-1',   label: 'Templates first' },
-      { id: 'case-palette',  label: 'One colour' },
-      { id: 'case-step-2',   label: 'Settings page' },
-      { id: 'case-impact',   label: 'Result' },
+      { id: 'problem', label: 'The problem' },
+      { id: 'easy-answer', label: 'The easy answer' },
+      { id: 'colour', label: 'Colour' },
+      { id: 'questions', label: 'Questions' },
+      { id: 'what-changed', label: 'What changed' },
+      { id: 'case-summary', label: 'Summary' },
     ]
   : c.slug === 'understanding-webinar-organizers'
   ? [
@@ -83,12 +93,12 @@ const tocItems = c.slug === 'redefining-webinar-customization'
     ]
   : c.slug === 'leading-and-managing-a-design-system'
   ? [
-      { id: 'case-summary',         label: 'Summary' },
-      { id: 'case-challenge',       label: 'Context' },
-      { id: 'case-organizing',      label: 'Contribution model' },
-      { id: 'case-weekly-practice', label: 'Visible progress' },
-      { id: 'case-design',          label: 'Tokens first' },
-      { id: 'case-impact',          label: 'Result' },
+      { id: 'problem', label: 'The problem' },
+      { id: 'no-team', label: 'No team' },
+      { id: 'numbers', label: 'The numbers' },
+      { id: 'adoption', label: 'Adoption' },
+      { id: 'sale', label: 'The sale' },
+      { id: 'case-summary', label: 'Summary' },
     ]
   : c.slug === 'designing-a-support-chat-experience'
   ? [
@@ -102,13 +112,14 @@ const tocItems = c.slug === 'redefining-webinar-customization'
     ]
   : c.slug === 'policies-and-permissions'
   ? [
-      { id: 'case-summary',    label: 'Summary' },
-      { id: 'case-challenge',  label: 'Context' },
-      { id: 'case-decision-1', label: 'Policy as template' },
-      { id: 'case-decision-2', label: 'Roles and policies' },
-      { id: 'case-decision-3', label: 'Rules as sentences' },
-      { id: 'case-migration',  label: 'Moving clients' },
-      { id: 'case-impact',     label: 'Result' },
+      { id: 'problem', label: 'The problem' },
+      { id: 'copies', label: 'The copies' },
+      { id: 'cause', label: 'The cause' },
+      { id: 'conflict', label: 'The conflict' },
+      { id: 'rules', label: 'The rules' },
+      { id: 'old-mess', label: 'The old mess' },
+      { id: 'ken-again', label: 'Ken again' },
+      { id: 'case-summary', label: 'Summary' },
     ]
   : [
       { id: 'case-context', label: 'Context' },
@@ -175,27 +186,15 @@ const tocItems = c.slug === 'redefining-webinar-customization'
     <div class="container">
       <a class="back-link" data-umami-event="case-detail-back" href="/case-studies" data-pt="← Voltar aos casos de estudo">← Back to case studies</a>
 
-      {hasCustomBody ? (
+      {Story ? null : hasCustomBody ? (
         c.slug === 'understanding-webinar-organizers' ? (
           <UnderstandingWebinarOrganizersBody>
             <CaseSummary c={c} />
           </UnderstandingWebinarOrganizersBody>
-        ) : c.slug === 'leading-and-managing-a-design-system' ? (
-          <LeadingDesignSystemBody>
-            <CaseSummary c={c} />
-          </LeadingDesignSystemBody>
-        ) : c.slug === 'designing-a-support-chat-experience' ? (
+        ) : (
           <DesigningSupportChatBody>
             <CaseSummary c={c} />
           </DesigningSupportChatBody>
-        ) : c.slug === 'policies-and-permissions' ? (
-          <PoliciesPermissionsBody>
-            <CaseSummary c={c} />
-          </PoliciesPermissionsBody>
-        ) : (
-          <RedefiningWebinarBody>
-            <CaseSummary c={c} />
-          </RedefiningWebinarBody>
         )
       ) : (
         <>
@@ -251,6 +250,13 @@ const tocItems = c.slug === 'redefining-webinar-customization'
           {c.quote && <blockquote class="pull-quote reveal" data-pt={c.quotePt ? `"${c.quotePt}"` : undefined}>"{c.quote}"</blockquote>}
         </>
       )}
+
+    </div>
+
+    {Story && <Story />}
+
+    <div class="container">
+      {Story && <CaseSummary c={c} />}
 
       <div class="next-case-wrap">
         <span class="eyebrow" data-pt="Próximo caso de estudo">Next case study</span>
@@ -373,8 +379,8 @@ function buildChapters() {
   if (!list) return;
   list.innerHTML = '';
   var n = 0;
-  document.querySelectorAll('#case-content .container h2').forEach(function (h) {
-    if (n >= 6 || h.closest('.case-summary, .case-decisions, .next-case-wrap')) return;
+  document.querySelectorAll('#case-content .story [data-chapter], #case-content .container h2').forEach(function (h) {
+    if (n >= 7 || h.closest('.case-summary, .case-decisions, .next-case-wrap')) return;
     /* A heading may carry a short data-chapter label for long statements. */
     var ch = h.getAttribute('data-chapter');
     var t = (ch ? jjT2(ch, h.getAttribute('data-chapter-pt') || undefined) : h.textContent).trim();
@@ -514,10 +520,20 @@ function togglePwReveal() {
   /* Show the TOC only where it clears the case text. How wide it is
      depends on the case and the language, so measure, don't guess a
      breakpoint. visibility keeps the box measurable while hidden. */
-  var column = wrap.querySelector('.container');
+  var column = wrap.querySelector('.story ~ .container') || wrap.querySelector('.container');
+  /* A story's scenes are wider than the column: while one is level with
+     the TOC, it has to clear that scene too. */
+  var scenes = wrap.querySelectorAll('.story .scene');
+  function contentEnd(el) {
+    return el.getBoundingClientRect().right - (parseFloat(getComputedStyle(el).paddingRight) || 0);
+  }
   function syncFit() {
-    var pad = parseFloat(getComputedStyle(column).paddingRight) || 0;
-    var textEnd = column.getBoundingClientRect().right - pad;
+    var textEnd = contentEnd(column);
+    var tr = toc.getBoundingClientRect();
+    scenes.forEach(function (s) {
+      var r = s.getBoundingClientRect();
+      if (r.top < tr.bottom && r.bottom > tr.top) textEnd = Math.max(textEnd, contentEnd(s));
+    });
     rail.style.visibility = rail.getBoundingClientRect().left >= textEnd ? '' : 'hidden';
   }
   function syncLayout() {
@@ -557,6 +573,7 @@ function togglePwReveal() {
   }
 
   function paint() {
+    if (scenes.length) syncFit();
     paintActive();
     paintFade();
   }
