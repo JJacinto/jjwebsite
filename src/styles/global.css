@@ -899,7 +899,8 @@ html.menu-open, html.menu-open body { overflow: hidden; }
 .hero-line { display: block; }
 
 .hero-replay {
-  margin-top: var(--dimension-space-12);
+  min-height: 24px; /* smallest comfortable tap target (WCAG 2.5.8) */
+  margin-top: var(--dimension-space-8);
   padding: 0;
   font-family: var(--font-family-mono);
   font-size: var(--font-size-xs);
@@ -1436,6 +1437,11 @@ html[data-motion="reduce"] {
 .sc-wrap { display: inline-block; overflow: hidden; position: relative; vertical-align: top; }
 /* One word and the space after it: keeps a line from breaking mid-word. */
 .sc-word { display: inline-block; white-space: nowrap; vertical-align: top; }
+/* The whole label for screen readers; the split letters are aria-hidden. */
+.sc-label {
+  position: absolute; width: 1px; height: 1px; margin: -1px;
+  overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap;
+}
 .sc-c1, .sc-c2 {
   display: inline-block;
   transition: transform 300ms var(--motion-easing-standard);
@@ -1630,18 +1636,12 @@ html[data-motion="reduce"] {
 }
 .work-card-num { font-family: var(--font-family-display); font-weight: var(--font-weight-black); font-size: 2.4rem; line-height: 1; letter-spacing: var(--font-letter-spacing-tighter); color: var(--text-primary); flex: none; }
 .work-card-label { font-size: var(--font-size-sm); color: var(--text-secondary); line-height: var(--font-line-height-snug); }
-.work-next {
-  display: flex; align-items: center; justify-content: space-between; gap: var(--dimension-space-32);
-  padding: var(--dimension-space-32);
-  border: var(--dimension-border-width-1) dashed color-mix(in srgb, var(--text-primary) 25%, transparent);
-  border-radius: var(--dimension-radius-xl);
-  background: transparent;
-  margin-bottom: var(--dimension-space-32);
+/* With an odd number of cases the first card takes a whole row, image beside
+   text, so the last row has no gap. */
+@media (min-width: 769px) {
+  .work-card:first-of-type:nth-last-of-type(odd) { grid-column: 1 / -1; flex-direction: row; }
+  .work-card:first-of-type:nth-last-of-type(odd) .work-card-media { flex: 0 0 55%; }
 }
-.work-next .eyebrow { display: block; margin-bottom: var(--dimension-space-10); }
-.work-next-title { font-family: var(--font-family-display); font-weight: var(--font-weight-black); font-size: var(--font-size-xl); letter-spacing: var(--font-letter-spacing-snug); line-height: var(--font-line-height-snug); color: var(--text-primary); margin: 0 0 var(--dimension-space-8); }
-.work-next-body { font-size: var(--font-size-sm); color: var(--text-secondary); line-height: var(--font-line-height-snug); max-width: 52ch; margin: 0; }
-.work-next-stat { display: flex; flex-direction: column; align-items: flex-end; gap: var(--dimension-space-4); text-align: right; flex: none; }
 .work-access { font-size: var(--font-size-sm); color: var(--text-secondary); text-align: center; margin: 0; }
 .work-ask {
   background: none; border: 0; padding: 0; cursor: pointer;
@@ -1655,8 +1655,6 @@ html[data-motion="reduce"] {
 body:has(.work-wrap) .global-cta-section { padding-top: clamp(var(--dimension-space-80), 12vw, 160px); }
 @media (max-width: 768px) {
   .work-grid { grid-template-columns: 1fr; }
-  .work-next { flex-direction: column; align-items: flex-start; }
-  .work-next-stat { align-items: flex-start; text-align: left; }
 }
 html[data-motion="reduce"] {
   .work-card-media img { transition: none; }
@@ -1918,6 +1916,8 @@ html { overflow-x: clip; }
   background: var(--color-neutral-20);
   transform: translateX(calc(var(--xw) - var(--xk) - 8px));
 }
+/* A link reached by keyboard stops above the floating switch, not under it. */
+@media (max-width: 720px) { html { scroll-padding-bottom: 80px; } }
 .xray-switch--float {
   --xw: 44px; --xh: 22px; --xk: 14px;
   position: fixed;
@@ -3005,7 +3005,7 @@ a.journey-co:hover { text-decoration-color: currentColor; }
 /* Anchorage: forty steps fold into one */
 .j-steps{height:140px}
 .j-cnt{position:absolute;left:50%;top:0;transform:translateX(-50%);--n:round(down,calc(40 - 39*var(--eo)),1);counter-reset:n var(--n)}
-.j-cnt::after{content:"steps " counter(n)}
+.j-cnt::after{content:"operations " counter(n)}
 .j-dots{position:absolute;left:20px;top:40px;display:grid;grid-template-columns:repeat(10,22px);grid-auto-rows:22px;place-items:center}
 .j-dots i{width:8px;height:8px;border-radius:50%;background:var(--j-mut);transform:translate(calc(var(--eo)*var(--dx)*1px),calc(var(--eo)*var(--dy)*1px)) scale(calc(1 - .5*var(--eo)));opacity:calc(1 - clamp(0,calc((var(--eo) - .55)*2.5),1))}
 .j-dots i.k{background:var(--text-brand)}
@@ -5734,17 +5734,18 @@ html[data-motion="reduce"] {
   grid-template-columns: minmax(0, 1fr);
   gap: var(--dimension-space-20);
 }
+/* 12 columns, every row full width: lead tiles on top, smaller tiles below.
+   Two leads to a row on tablets, one row of each on desktop. WorkWall.astro
+   sets the spans from the number of tiles. */
 @media (min-width: 700px) {
-  .wall { grid-template-columns: repeat(6, minmax(0, 1fr)); }
-  .wall .tile--lead { grid-column: span 3; }
-  .wall .tile--lead:first-child { grid-column: span 6; }
-  .wall .tile--more { grid-column: span 3; }
-}
-/* 12 columns: three lead tiles (4 each) on top, four smaller tiles (3 each) below, both rows full width. */
-@media (min-width: 1080px) {
   .wall { grid-template-columns: repeat(12, minmax(0, 1fr)); }
-  .wall .tile--lead, .wall .tile--lead:first-child { grid-column: span 4; }
-  .wall .tile--more { grid-column: span 3; }
+  .wall .tile--lead { grid-column: span 6; }
+  .wall .tile--lead:first-child { grid-column: span var(--first-lead-span-tablet); }
+  .wall .tile--more { grid-column: span var(--more-span-tablet); }
+}
+@media (min-width: 1080px) {
+  .wall .tile--lead, .wall .tile--lead:first-child { grid-column: span var(--lead-span); }
+  .wall .tile--more { grid-column: span var(--more-span); }
 }
 
 .wall .tile {
@@ -5978,7 +5979,7 @@ html.jj-lang-swap::view-transition-new(root) { animation-duration: 180ms; animat
 .wall .hcard{position:absolute;left:50%;top:138px;width:176px;padding:14px;display:grid;gap:9px;opacity:var(--eo);transform:translate(-50%,-50%) scale(calc(.9 + .1*var(--eo)));box-shadow:0 6px 20px var(--w-shadow-14)}
 .wall .hcard strong{font-weight:500;font-size:14px;line-height:1}
 .wall .hc{position:absolute;left:40px;top:0;--n:round(down,calc(40 - 39*var(--eo)),1);counter-reset:n var(--n)}
-.wall .hc:after{content:"steps " counter(n)}
+.wall .hc:after{content:"operations " counter(n)}
 
 .wall .fm .pg .hero-ph { height: 56px; border-radius: 8px; background: var(--w-wash); display: grid; align-content: center; gap: 7px; padding: 0 12px; }
 /* Lead loops start at different points so the three never move in step. */
@@ -6094,37 +6095,37 @@ body:has(.work-wrap) .page-particles .hero-space { display: none; }
    Translated versions of labels generated in CSS (the language
    switch sets <html lang>; see the language script in Base.astro)
    ============================================================ */
-:lang(pt) .j-cnt::after { content: "passos " counter(n); }
+:lang(pt) .j-cnt::after { content: "operações " counter(n); }
 :lang(pt) .j-go::after { content: "Entrar em direto"; }
 :lang(pt) .j-pct::after { content: "a imprimir " counter(n) "%"; }
 :lang(pt) .wall .vc:after { content: "variantes ×" counter(n); }
-:lang(pt) .wall .hc:after { content: "passos " counter(n); }
+:lang(pt) .wall .hc:after { content: "operações " counter(n); }
 /* The same five labels in the other languages. */
-:lang(es) .j-cnt::after { content: "pasos " counter(n); }
+:lang(es) .j-cnt::after { content: "operaciones " counter(n); }
 :lang(es) .j-go::after { content: "Salir en vivo"; }
 :lang(es) .j-pct::after { content: "imprimiendo " counter(n) "%"; }
 :lang(es) .wall .vc:after { content: "variantes ×" counter(n); }
-:lang(es) .wall .hc:after { content: "pasos " counter(n); }
-:lang(fr) .j-cnt::after { content: "étapes " counter(n); }
+:lang(es) .wall .hc:after { content: "operaciones " counter(n); }
+:lang(fr) .j-cnt::after { content: "opérations " counter(n); }
 :lang(fr) .j-go::after { content: "Passer en direct"; }
 :lang(fr) .j-pct::after { content: "impression " counter(n) "%"; }
 :lang(fr) .wall .vc:after { content: "variantes ×" counter(n); }
-:lang(fr) .wall .hc:after { content: "étapes " counter(n); }
-:lang(de) .j-cnt::after { content: "Schritte " counter(n); }
+:lang(fr) .wall .hc:after { content: "opérations " counter(n); }
+:lang(de) .j-cnt::after { content: "Operationen " counter(n); }
 :lang(de) .j-go::after { content: "Live gehen"; }
 :lang(de) .j-pct::after { content: "Druck " counter(n) "%"; }
 :lang(de) .wall .vc:after { content: "Varianten ×" counter(n); }
-:lang(de) .wall .hc:after { content: "Schritte " counter(n); }
-:lang(zh) .j-cnt::after { content: "步骤 " counter(n); }
+:lang(de) .wall .hc:after { content: "Operationen " counter(n); }
+:lang(zh) .j-cnt::after { content: "操作 " counter(n); }
 :lang(zh) .j-go::after { content: "上线"; }
 :lang(zh) .j-pct::after { content: "打印 " counter(n) "%"; }
 :lang(zh) .wall .vc:after { content: "变体 ×" counter(n); }
-:lang(zh) .wall .hc:after { content: "步骤 " counter(n); }
-:lang(ja) .j-cnt::after { content: "ステップ " counter(n); }
+:lang(zh) .wall .hc:after { content: "操作 " counter(n); }
+:lang(ja) .j-cnt::after { content: "操作 " counter(n); }
 :lang(ja) .j-go::after { content: "公開する"; }
 :lang(ja) .j-pct::after { content: "印刷 " counter(n) "%"; }
 :lang(ja) .wall .vc:after { content: "バリエーション ×" counter(n); }
-:lang(ja) .wall .hc:after { content: "ステップ " counter(n); }
+:lang(ja) .wall .hc:after { content: "操作 " counter(n); }
 
 /* ============================================================
    SETTINGS MENU (nav)

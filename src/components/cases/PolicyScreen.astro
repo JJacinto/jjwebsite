@@ -1,0 +1,22 @@
+---
+/* One redrawn screen in the Shared Policies case, with a stacked version for
+   phones. Both files, and the sizes read here, come from
+   scripts/anchorage-case-images/render.mjs. The lightbox shows the alt text
+   as a caption. */
+import sizes from '../../data/anchorage-policies-images.json';
+
+interface Props { name: 'drift' | 'rule-to-policy' | 'one-policy-many-vaults' | 'roles' | 'rule-anatomy' | 'long-list' | 'first-match' | 'migration' | 'one-change'; alt: string; altPt: string }
+const { name, alt, altPt } = Astro.props;
+const dir = '/assets/images/cases/anchorage-policies';
+---
+
+<div class="case-img-ph is-filled is-whole policy-screen">
+  <picture>
+    <source media="(max-width: 600px)" srcset={`${dir}/${name}-phone.webp`} {...sizes[`${name}-phone`]} />
+    <img src={`${dir}/${name}.webp`} {...sizes[name]} alt={alt} data-pt-alt={altPt} loading="lazy" decoding="async" />
+  </picture>
+</div>
+
+<style>
+  .policy-screen { margin-block: var(--dimension-space-32) var(--dimension-space-40); }
+</style>

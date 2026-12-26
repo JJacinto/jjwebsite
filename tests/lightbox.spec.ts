@@ -1,13 +1,13 @@
 import { test, expect } from './fixtures';
 
-const CASE_URL = '/case-studies/designing-a-support-chat-experience';
+const CASE_URL = '/case-studies/redefining-webinar-customization';
 const OVERLAY = '#caseLightbox';
 
 async function htmlOverflow(page: import('@playwright/test').Page) {
   return page.evaluate(() => document.documentElement.style.overflow);
 }
 
-test.describe('image lightbox (DSC case)', () => {
+test.describe('image lightbox (webinar case)', () => {
   test.beforeEach(async ({ page }) => {
     await page.goto(CASE_URL);
     // First clickable body image (skip the lightbox img itself).

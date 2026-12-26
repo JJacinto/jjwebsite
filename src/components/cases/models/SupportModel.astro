@@ -113,7 +113,8 @@ window.jjModelKinds.support = function (fig, say, t) {
 };
 </script>
 
-<style is:global>
+{/* Inline, like the script above: a bundled style ships on every case page, even while this case is hidden. */}
+<style is:inline>
   /* The desktop is a little larger than the browser, so a window behind the
      browser still shows one edge. */
   .sp-desk {

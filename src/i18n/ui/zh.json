@@ -75,5 +75,10 @@
   "I'm done for the day, so expect a reply tomorrow.": "我今天已下班，预计明天回复。",
   "We're on the same clock, and I'm at my desk from 09:00 to 18:00.": "我们的工作时间一致，我的办公时间是 09:00 到 18:00。",
   "Our days overlap from {start} to {end} your time.": "我们的工作时间在您当地时间的 {start} 到 {end} 有重叠。",
-  "Our days barely overlap, so a message works better than a call.": "我们的工作时间重叠很少，发消息比打电话更方便。"
+  "Our days barely overlap, so a message works better than a call.": "我们的工作时间重叠很少，发消息比打电话更方便。",
+  "White text would only reach {a}:1 on this colour, so the rules use dark text at {b}:1.": "白色文字在这个颜色上只能达到 {a}:1，因此规则改用深色文字，达到 {b}:1。",
+  "White text reaches {a}:1 on this colour, so it stays white.": "白色文字在这个颜色上达到 {a}:1，因此保持白色。",
+  "{n} different styles for the same Save button.": "同一个“保存”按钮有 {n} 种样式。",
+  "One button style, and all five panels are dark.": "一种按钮样式，五个面板全部切换为深色。",
+  "One button style across all five teams.": "五个团队使用同一种按钮样式。"
 }

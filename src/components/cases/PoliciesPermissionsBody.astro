@@ -1,0 +1,225 @@
+---
+/* Body for the Anchorage "Shared Policies" case. The screens are redrawn with
+   sample data: see scripts/anchorage-case-images. */
+import CaseBodyLightbox from './CaseBodyLightbox.astro';
+import CaseReadBar from './CaseReadBar.astro';
+import PolicyScreen from './PolicyScreen.astro';
+---
+
+<div class="rwc-body">
+
+  {/* HERO */}
+  <section class="rwc-hero" id="case-context">
+    <div class="rwc-hero-left">
+      <div class="case-cat" data-pt={'Caso de estudo · Anchorage Digital'}>Case study · Anchorage Digital</div>
+      <h1 class="case-title" data-pt={'Políticas partilhadas'}>Shared Policies</h1>
+      <p class="case-subtitle" data-pt={'Juntar uma pessoa a todos os cofres obrigava um cliente a mais de 40 operações separadas. Agora basta uma.'}>
+        Adding one person to every vault used to take one client more than 40
+        separate operations. Now it takes one.
+      </p>
+      <dl class="rwc-aside rwc-facts">
+        <div>
+          <dt data-pt={'Função'}>Role</dt>
+          <dd>Senior Product Designer, Core Experience</dd>
+        </div>
+        <div>
+          <dt data-pt={'Responsabilidades'}>Responsibilities</dt>
+          <dd data-pt={'Discovery, o modelo de papéis e políticas, a estrutura das regras'}>Discovery, the roles and policies model, the rule framework</dd>
+        </div>
+        <div>
+          <dt data-pt={'Equipa'}>Team</dt>
+          <dd data-pt={'O meu product lead e o meu engineering lead, numa equipa de 18'}>My product lead and engineering lead, in a team of 18</dd>
+        </div>
+        <div>
+          <dt data-pt={'Lançado'}>Shipped</dt>
+          <dd data-pt={'Novembro de 2025'}>November 2025</dd>
+        </div>
+      </dl>
+    </div>
+
+    <div class="rwc-hero-right">
+      <div class="case-img-ph rwc-hero-img is-filled" data-ratio="4-3">
+        <img src="/assets/images/cases/anchorage-policies/hero.webp" width="1200" height="900" alt="The Treasury policy on the web and on a phone, with its rules, users and assigned vaults" data-pt-alt={'A política Treasury na web e no telemóvel, com as suas regras, utilizadores e cofres associados'} loading="eager" decoding="async" />
+      </div>
+      <p class="rwc-caption" data-pt={'Os ecrãs deste caso foram redesenhados com dados de exemplo.'}>The screens in this case are redrawn with sample data.</p>
+    </div>
+  </section>
+
+  <slot />
+
+  <CaseReadBar minutes={4} />
+
+  {/* CONTEXT */}
+  <section class="rwc-section" id="case-challenge">
+    <div class="eyebrow" data-pt={'Contexto'}>Context</div>
+    <h2 class="rwc-h2" data-pt={'Sai uma pessoa, há quarenta cofres para atualizar'}>One person leaves, forty vaults to update</h2>
+    <p data-pt={'As instituições guardam as suas criptomoedas na Anchorage Digital, em cofres. Cada cofre tem uma política que diz quem pode iniciar uma operação, quem tem de a aprovar e de quantas aprovações precisa.'}>
+      Institutions keep their crypto at Anchorage Digital in vaults. Each vault
+      has a policy that says who can start an operation, who has to approve it,
+      and how many approvals it needs.
+    </p>
+    <p data-pt={'Essas políticas não podiam ser copiadas nem reutilizadas. Cada cofre novo obrigava a configurar outra vez as mesmas pessoas e as mesmas regras, com até três regras mais uma predefinida. As cópias iam divergindo: quatro cofres podiam pedir 3 de 5 aprovadores enquanto um quinto ainda pedia 2 de 4.'}>
+      Those policies couldn't be copied or reused. Every new vault meant setting
+      the same people and the same rules again, with up to three rules plus a
+      default one. Copies drifted: four vaults could ask for 3 of 5 approvers
+      while a fifth still asked for 2 of 4.
+    </p>
+    <PolicyScreen name="drift" alt="Five vaults with their own copy of the policy. Four ask for 3 of 5 approvers and Vault 4 has drifted to 2 of 4" altPt={'Cinco cofres com a sua própria cópia da política. Quatro pedem 3 de 5 aprovadores e o Vault 4 divergiu para 2 de 4'} />
+    <p data-pt={'Desde 2022, mais de 15 clientes tinham pedido algo melhor. Queriam que os aprovadores passassem para os cofres novos, e uma forma de ver todos os cofres em que uma pessoa estava antes de a remover.'}>
+      More than 15 clients had asked for something better since 2022. They
+      wanted approvers to carry over to new vaults, and a way to see every vault
+      a person was in before removing them.
+    </p>
+    <p data-pt={'O custo aparecia quando uma equipa mudava. Um cliente tinha mais de 40 cofres. Juntar uma pessoa a todos significava uma operação separada por cofre, e cada operação precisava de pelo menos duas aprovações. São mais de 80 aprovações por um colega novo, e remover alguém obrigava a repetir tudo.'}>
+      The cost showed up when a team changed. One client had more than 40
+      vaults. Adding one person to all of them meant a separate operation for
+      each vault, and every operation needed at least two approvals. That is
+      more than 80 approvals for one new colleague, and removing someone meant
+      the same round again.
+    </p>
+  </section>
+
+  {/* DECISION 1 */}
+  <section class="rwc-section" id="case-decision-1">
+    <div class="eyebrow" data-pt={'Decisão 1'}>Decision 1</div>
+    <h2 class="rwc-h2" data-pt={'Fazer da política um modelo'}>Make the policy a template</h2>
+    <p data-pt={'Comecei pelo sistema por trás dos ecrãs: que papéis existiam, o que cada um podia fazer e o que uma política controlava. Quase todo o trabalho repetido vinha de uma limitação. Uma política pertencia a um só cofre.'}>
+      I started with the system behind the screens: which roles existed, what
+      each one could do, and what a policy controlled. Most of the repeated work
+      came from one constraint. A policy belonged to a single vault.
+    </p>
+    <p data-pt={'Propus inverter isso. Aquilo a que chamávamos política passou a ser uma regra, uma parte de algo maior. Uma política reúne agora as regras, as pessoas e as suas permissões, com um nome escolhido pelo cliente. Um administrador configura-a e depois escolhe os cofres que ela abrange. Edita-se a política uma vez e todos os cofres associados acompanham.'}>
+      I proposed turning that around. What we used to call a policy became a
+      rule, one part of something bigger. A policy now holds the rules, the
+      people and their permissions, under a name the client chooses. An admin
+      sets it up, then picks the vaults it covers. Edit the policy once and
+      every vault on it follows.
+    </p>
+    <PolicyScreen name="rule-to-policy" alt="The old withdrawal policy on Vault 3 becomes one rule inside the Treasury policy, next to the people and the vaults it covers" altPt={'A antiga política de levantamentos do Vault 3 passa a ser uma regra dentro da política Treasury, ao lado das pessoas e dos cofres que ela abrange'} />
+    <p data-pt={'Um cofre que precise de regras próprias pode continuar a ter a sua política.'}>A vault that needs its own rules can still have its own policy.</p>
+    <PolicyScreen name="one-policy-many-vaults" alt="The Treasury policy covers Vault 1 and Vault 2 with the same people and rules. Vault 3 has its own Sensitive policy" altPt={'A política Treasury abrange o Vault 1 e o Vault 2 com as mesmas pessoas e regras. O Vault 3 tem a sua própria política, Sensitive'} />
+  </section>
+
+  {/* DECISION 2 */}
+  <section class="rwc-section" id="case-decision-2">
+    <div class="eyebrow" data-pt={'Decisão 2'}>Decision 2</div>
+    <h2 class="rwc-h2" data-pt={'Ligar os papéis às políticas'}>Connect roles to policies</h2>
+    <p data-pt={'Os papéis e as políticas tinham crescido como dois sistemas separados. O teu papel dizia uma coisa sobre o teu acesso, e as políticas em que aparecias podiam dizer outra.'}>
+      Roles and policies had grown up as two separate systems. Your role said
+      one thing about your access, and the policies you appeared in could say
+      another.
+    </p>
+    <p data-pt={'Propus um híbrido de acesso baseado em papéis e em atributos, e trabalhei-o com o meu product lead e o meu engineering lead. O papel define a base. Os administradores pertencem à política de administração. Os operadores pertencem a uma ou mais políticas de cofre e, em cada uma, podem só iniciar operações, ou iniciá-las e aprová-las.'}>
+      I proposed a hybrid of role-based and attribute-based access, and worked
+      it through with my product lead and engineering lead. The role sets the
+      baseline. Admins belong to the admin policy. Operators belong to one or
+      more vault policies, and in each one they can either start operations, or
+      start and approve them.
+    </p>
+    <PolicyScreen name="roles" alt="An administrator in the admin policy, and an operator who can approve in the Treasury policy but only initiate in the Trading policy" altPt={'Um administrador na política de administração, e um operador que pode aprovar na política Treasury mas só iniciar na política Trading'} />
+    <p data-pt={'Isto tinha um custo, e os engenheiros resistiram. Obrigava a mudar a forma como as coisas estavam estruturadas no backend. Apresentei a ideia ao nosso head of product, que ficou convencido, e avançámos.'}>
+      This had a cost, and the engineers pushed back on it. It meant changing
+      how things were structured in the backend. I pitched the idea to our head
+      of product, who was convinced, and we went ahead.
+    </p>
+    <p data-pt={'Também deixámos uma coisa para depois. Os clientes queriam regras mais finas, com condições. Tiveram de esperar até decidirmos como se construía e avaliava uma regra. As regras condicionais vieram a seguir, como um projeto próprio em cima deste.'}>
+      We also held something back. Clients wanted finer rules, with conditions
+      on them. Those had to wait until we had settled how a rule would be built
+      and evaluated. Conditional rules came next, as a project of their own on
+      top of this one.
+    </p>
+  </section>
+
+  {/* DECISION 3 */}
+  <section class="rwc-section" id="case-decision-3">
+    <div class="eyebrow" data-pt={'Decisão 3'}>Decision 3</div>
+    <h2 class="rwc-h2" data-pt={'Escrever as regras como frases'}>Write rules as sentences</h2>
+    <p data-pt={'A engenharia recebeu um plano, um modelo e uma estrutura para construir regras. Cada regra lê-se como uma frase. Esta tem uma condição, a parte que chegou com o projeto seguinte:'}>
+      Engineering got a plan, a model, and a framework for building rules. Every
+      rule reads as a sentence. This one has a condition, the part that came
+      with the follow-up project:
+    </p>
+    <p>
+      <strong data-pt={'Para levantamentos, se o destino for qualquer endereço de confiança, então 2 de 3 aprovadores têm de aprovar.'}>For withdrawals, if the destination is any trusted address, then
+      2 of 3 approvers must approve.</strong>
+    </p>
+    <p data-pt={'Cada frase tem as mesmas três partes: uma operação, uma condição opcional e um resultado. O resultado é um conjunto de aprovações ou um bloqueio. A interface constrói a frase a partir dessas partes.'}>
+      Each sentence has the same three parts: an operation, an optional
+      condition, and an outcome. The outcome is either a set of approvals or a
+      block. The interface builds the sentence from those parts.
+    </p>
+    <PolicyScreen name="rule-anatomy" alt="A withdrawal rule split into its operation, its condition and its outcome" altPt={'Uma regra de levantamento dividida em operação, condição e resultado'} />
+    <p data-pt={'Cada parte é uma etiqueta, por isso uma regra constrói-se depressa e lê-se num relance. As listas longas encolhem para um resumo, como “1 of 12 trusted addresses” (1 de 12 endereços de confiança), que abre a lista completa. A frase tem o mesmo aspeto na web, no iOS e no nosso back office.'}>
+      Each part is a tag, so a rule is quick to build and easy to scan. Long
+      lists collapse into a summary, such as “1 of 12 trusted addresses”, that
+      opens the full list. The sentence looks the same on the web, on iOS and in
+      our back office.
+    </p>
+    <PolicyScreen name="long-list" alt="A rule with the tag 1 of 12 trusted addresses, opened to show the list of addresses" altPt={'Uma regra com a etiqueta 1 of 12 trusted addresses, aberta para mostrar a lista de endereços'} />
+    <p data-pt={'As regras são verificadas de cima para baixo e aplica-se a primeira que corresponder. O que não corresponder a nenhuma cai numa regra predefinida no fim, por isso todas as operações têm resposta.'}>
+      Rules are checked from top to bottom and the first match applies. Anything
+      no rule matches falls to a default at the end, so every operation has an
+      answer.
+    </p>
+    <PolicyScreen name="first-match" alt="A withdrawal checked against three rules. The staking rule doesn't match, the withdrawal rule applies, and the default is never reached" altPt={'Um levantamento verificado contra três regras. A regra de staking não corresponde, a de levantamentos aplica-se e a predefinida nunca chega a ser usada'} />
+    <p data-pt={'A estrutura também diz como acrescentar novas operações e condições, para que o próximo tipo de regra não precise de um ecrã novo. O motor de regras corre agora em toda a plataforma, nas aplicações da Anchorage Digital e da Porto.'}>
+      The framework also says how to add new operations and conditions, so the
+      next rule type doesn't need a new screen. The rule engine now runs across
+      the platform, in both the Anchorage Digital and Porto apps.
+    </p>
+  </section>
+
+  {/* MIGRATION */}
+  <section class="rwc-section" id="case-migration">
+    <div class="eyebrow" data-pt={'Lançamento'}>Rollout</div>
+    <h2 class="rwc-h2" data-pt={'Migrar os clientes'}>Moving clients across</h2>
+    <p data-pt={'Um modelo melhor só para cofres novos deixaria os clientes existentes com a confusão antiga. Por isso arrumámos nós a casa. Procurámos cofres com a mesma configuração, avisámos os clientes e juntámos automaticamente as políticas iguais. Quem quisesse um cofre com política própria podia separá-lo depois.'}>
+      A better model for new vaults would have left existing clients with the
+      old mess. So we did the tidying for them. We looked for vaults with the
+      same configuration, sent the clients a heads-up, and merged the matching
+      policies automatically. A client who wanted a vault on its own policy
+      could detach it afterwards.
+    </p>
+    <PolicyScreen name="migration" alt="Four vault policies with the same rules and users merge into one Treasury policy. Vault 5 is set up differently and keeps its own" altPt={'Quatro políticas de cofre com as mesmas regras e utilizadores juntam-se numa só política Treasury. O Vault 5 está configurado de outra forma e mantém a sua'} />
+    <p data-pt={'A migração já removeu mais de 2500 políticas. A maior parte veio de cerca de 200 clientes maiores.'}>
+      The migration has removed more than 2,500 policies. Most of them came from
+      around 200 larger clients.
+    </p>
+  </section>
+
+  {/* RESULT */}
+  <section class="rwc-section" id="case-impact">
+    <div class="eyebrow" data-pt={'Resultado'}>Result</div>
+    <h2 class="rwc-h2" data-pt={'Uma alteração, todos os cofres'}>One change, every vault</h2>
+
+    <div class="rwc-stats">
+      <div class="rwc-stat">
+        <div class="rwc-stat-n">40+ → 1</div>
+        <div class="rwc-stat-desc" data-pt={'operações para juntar uma pessoa a todos os cofres, num cliente com mais de 40 cofres'}>operations to add one person to every vault, for a client with more than 40 vaults</div>
+      </div>
+      <div class="rwc-stat">
+        <div class="rwc-stat-n" data-pt={'2500+'}>2,500+</div>
+        <div class="rwc-stat-desc" data-pt={'políticas removidas pela migração'}>policies removed by the migration</div>
+      </div>
+      <div class="rwc-stat">
+        <div class="rwc-stat-n" data-pt={'1400+'}>1,400+</div>
+        <div class="rwc-stat-desc" data-pt={'organizações clientes com políticas partilhadas'}>client organisations on shared policies</div>
+      </div>
+    </div>
+
+    <p data-pt={'Para esse cliente, a mesma alteração passou de mais de 80 aprovações para um mínimo de duas. Estimamos que o tempo de trabalho tenha descido de cerca de 5 horas para menos de 10 minutos, sem contar a espera entre aprovadores. Passaram de mais de 40 políticas para uma.'}>
+      For that client, the same change went from more than 80 approvals to a
+      minimum of two. We estimate the hands-on time fell from about 5 hours to
+      under 10 minutes, without counting the wait between approvers. They went
+      from more than 40 policies to one.
+    </p>
+    <PolicyScreen name="one-change" alt="One operation adds Ken A to the Treasury policy, and the change reaches every vault on it" altPt={'Uma operação junta Ken A à política Treasury, e a alteração chega a todos os cofres associados'} />
+    <p data-pt={'Em janeiro de 2026 recebi o Impact Award da Anchorage por este projeto e pelas regras condicionais que se seguiram.'}>
+      In January 2026 I received Anchorage's Impact Award for this project and
+      the conditional rules that followed it.
+    </p>
+  </section>
+
+</div>
+
+<CaseBodyLightbox />

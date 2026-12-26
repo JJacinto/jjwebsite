@@ -75,5 +75,10 @@
   "I'm done for the day, so expect a reply tomorrow.": "He terminado por hoy, así que espera una respuesta mañana.",
   "We're on the same clock, and I'm at my desk from 09:00 to 18:00.": "Estamos en la misma zona horaria y estoy en mi escritorio de 09:00 a 18:00.",
   "Our days overlap from {start} to {end} your time.": "Nuestros horarios coinciden de {start} a {end} en tu zona horaria.",
-  "Our days barely overlap, so a message works better than a call.": "Nuestros horarios apenas coinciden, así que un mensaje funciona mejor que una llamada."
+  "Our days barely overlap, so a message works better than a call.": "Nuestros horarios apenas coinciden, así que un mensaje funciona mejor que una llamada.",
+  "White text would only reach {a}:1 on this colour, so the rules use dark text at {b}:1.": "El texto blanco solo llegaría a {a}:1 sobre este color, así que las reglas usan texto oscuro a {b}:1.",
+  "White text reaches {a}:1 on this colour, so it stays white.": "El texto blanco llega a {a}:1 sobre este color, así que se queda blanco.",
+  "{n} different styles for the same Save button.": "{n} estilos distintos para el mismo botón Guardar.",
+  "One button style, and all five panels are dark.": "Un solo estilo de botón, y los cinco paneles en oscuro.",
+  "One button style across all five teams.": "Un solo estilo de botón en los cinco equipos."
 }

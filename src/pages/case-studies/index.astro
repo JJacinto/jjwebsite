@@ -10,9 +10,9 @@ const visible = CASES.filter(c => !c.hidden);
   activePage="cases"
   breadcrumb={[{ name: 'Case studies', namePt: 'Casos de estudo', path: '/case-studies/' }]}
   title="Work — João Jacinto"
-  description="Product design case studies by João Jacinto — webinar UX, research ops, design systems, AI platforms, and support tools."
+  description="Product design case studies by João Jacinto — permissions for crypto custody, webinar UX and design systems."
   titlePt="Trabalho — João Jacinto"
-  descriptionPt="Casos de estudo de product design de João Jacinto — UX de webinars, research ops, design systems, plataformas de IA e ferramentas de suporte."
+  descriptionPt="Casos de estudo de product design de João Jacinto — permissões em custódia cripto, UX de webinars e design systems."
 >
 
   <div class="work-wrap">
@@ -27,14 +27,14 @@ const visible = CASES.filter(c => !c.hidden);
         <!-- Empty box: says where the case stars sit. -->
         <div class="work-lens-anchor" data-work-lens-anchor aria-hidden="true"></div>
         <span class="eyebrow" data-pt="Trabalho">Work</span>
-        <h1 data-pt="Quatro problemas, postos em foco.">Four problems, brought into focus.</h1>
-        <p class="work-intro" data-pt="Cada um chegou distorcido: um componente em cinco versões, agentes de suporte a reconstruir um cliente entre separadores, webinars que não tinham a cara de quem os organizava. Aqui fica o que cortei e o que foi lançado.">Each one arrived distorted: one component in five versions, support agents piecing one customer together across tabs, webinars that didn't look like their hosts. Here's what I cut, and what shipped.</p>
+        <h1 data-pt="Três problemas, postos em foco.">Three problems, brought into focus.</h1>
+        <p class="work-intro" data-pt="Cada um chegou distorcido: uma mudança de permissões repetida em mais de 40 cofres, um componente em cinco versões, webinars que não tinham a cara de quem os organizava. Aqui fica o que cortei e o que foi lançado.">Each one arrived distorted: one permission change repeated across more than 40 vaults, one component in five versions, webinars that didn't look like their hosts. Here's what I cut, and what shipped.</p>
         <!-- Last in the header: absolute on wide screens, in flow under the intro on narrow ones. -->
-        <aside class="xray-note" data-xray-note data-pt="Um caso de estudo julga-se melhor pelo problema do que pelos ecrãs. Por isso a página abre com quatro problemas, e as estrelas mostram-no: distorcidas por uma lente, depois em foco. A seguir, a lente é o teu cursor.">A case study is easier to judge by its problem than by its screens. So the page leads with four problems, and the stars act it out: smeared by a lens, then in focus. After that, your pointer is the lens.</aside>
+        <aside class="xray-note" data-xray-note data-pt="Um caso de estudo julga-se melhor pelo problema do que pelos ecrãs. Por isso a página abre com três problemas, e as estrelas mostram-no: distorcidas por uma lente, depois em foco. A seguir, a lente é o teu cursor.">A case study is easier to judge by its problem than by its screens. So the page leads with three problems, and the stars act it out: smeared by a lens, then in focus. After that, your pointer is the lens.</aside>
       </header>
 
       <div class="work-list" data-xray>
-      <aside class="xray-note" data-xray-note data-pt="Todos os cartões têm as mesmas partes pela mesma ordem: o problema, depois um número. Os casos estão fechados, por isso o cartão tem de dizer o suficiente para decidires se pedes a palavra-passe. O tracejado ainda está a ser escrito.">Every card has the same parts in the same order: the problem, then one number. The cases are locked, so a card has to say enough for you to decide whether to ask for the password. The dashed one is still being written.</aside>
+      <aside class="xray-note" data-xray-note data-pt="Todos os cartões têm as mesmas partes pela mesma ordem: o problema, depois um número. Os casos estão fechados, por isso o cartão tem de dizer o suficiente para decidires se pedes a palavra-passe.">Every card has the same parts in the same order: the problem, then one number. The cases are locked, so a card has to say enough for you to decide whether to ask for the password.</aside>
       <div class="work-grid">
         {visible.map((c, i) => (
           <a class={`case-card work-card reveal reveal-d${(i % 2) + 1}`} href={`/case-studies/${c.slug}`} data-umami-event={i < 2 ? 'case-card-index-featured' : 'case-card-index'} data-umami-event-slug={c.slug}>
@@ -62,18 +62,6 @@ const visible = CASES.filter(c => !c.hidden);
           </a>
         ))}
       </div>
-
-      <article class="work-next reveal">
-        <div class="work-next-text">
-          <span class="eyebrow" data-pt="Anchorage Digital · A escrever o caso">Anchorage Digital · Writing it up</span>
-          <h2 class="work-next-title" data-pt="Políticas e permissões">Policies and permissions</h2>
-          <p class="work-next-body" data-pt="O redesenho que transformou um fluxo de administração de 40 passos num único passo de configuração. O caso de estudo está a ser escrito.">The redesign that turned a 40-step admin flow into one configuration step. The case study is in progress.</p>
-        </div>
-        <div class="work-next-stat">
-          <span class="work-card-num">40 → 1</span>
-          <span class="work-card-label" data-pt="passos de administração">admin steps</span>
-        </div>
-      </article>
 
       <p class="work-access"><span data-pt="Todos os casos de estudo são privados.">All case studies are private.</span> <button type="button" class="work-ask" data-umami-event="work-ask-access" data-pt="Pede-me acesso" onclick="jjComposeWith(window.jjT ? window.jjT('Hi João, could you send me the password for the case studies?', 'Olá João, podes enviar-me a palavra-passe dos casos de estudo?') : 'Hi João, could you send me the password for the case studies?')">Ask me for access</button> <span data-pt="e eu envio a palavra-passe.">and I'll send the password.</span></p>
       </div>
