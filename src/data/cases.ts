@@ -53,17 +53,60 @@ export interface Case {
   /* Three decisions, shown under the summary. */
   decisions: CaseDecision[];
   /* Hidden cases are not built at all: no page, no sitemap entry, no
-     index card, no next-case link. Flip to false (or remove) to surface
-     again once the data is real. */
+     index card, no home tile, no next-case link. Their old addresses redirect
+     to the case list and their images go out empty
+     (integrations/hidden-cases.mjs). Remove the flag to bring one back. */
   hidden?: boolean;
+  /* Folder in public/ with the images only this case uses. */
+  assetDir?: string;
 }
 
 export const CASES: Case[] = [
   {
+    slug: 'policies-and-permissions',
+    legacyId: 'case-anchorage',
+    cat: 'Design · Anchorage Digital',
+    title: 'Shared Policies',
+    catPt: 'Design · Anchorage Digital',
+    titlePt: 'Políticas partilhadas',
+    subtitle: 'Adding one person to every vault used to take one client more than 40 separate operations. Now it takes one.',
+    subtitlePt: 'Juntar uma pessoa a todos os cofres obrigava um cliente a mais de 40 operações separadas. Agora basta uma.',
+    img: '/assets/images/case-anchorage.avif', imgW: 1600, imgH: 900,
+    year: '2025', role: 'Senior Product Designer, Core Experience', company: 'Anchorage Digital', duration: 'Shipped November 2025',
+    rolePt: 'Senior Product Designer, Core Experience', durationPt: 'Lançado em novembro de 2025',
+    keywords: ['Permissions', 'Policy design', 'Enterprise admin', 'Information architecture', 'Crypto infrastructure'],
+    keywordsPt: ['Permissões', 'Design de políticas', 'Administração empresarial', 'Arquitetura de informação', 'Infraestrutura cripto'],
+    achievements: [],
+    outcomes: [
+      { n: '40+ → 1', title: 'Operations', titlePt: 'Operações', desc: 'to add one person to every vault, for a client with more than 40 vaults', descPt: 'para juntar uma pessoa a todos os cofres, num cliente com mais de 40 cofres' },
+      { n: '2,500+', nPt: '2500+', title: 'Policies removed', titlePt: 'Políticas removidas', desc: 'by merging matching ones in the migration', descPt: 'ao juntar as que eram iguais na migração' },
+      { n: '1,400+', nPt: '1400+', title: 'Client organisations', titlePt: 'Organizações clientes', desc: 'on shared policies', descPt: 'com políticas partilhadas' },
+    ],
+    sections: [],
+    quote: '',
+    intro: 'Shared Policies was one of my first projects as a product designer at Anchorage Digital, and it shipped in November 2025. Every vault kept its own approval rules, so one change in a client\'s team had to be repeated vault by vault. I did the discovery, proposed the roles and policies model, and designed the framework for building rules. One policy now covers as many vaults as the client chooses. For a client with more than 40 vaults, more than 40 operations became one.',
+    introPt: 'As políticas partilhadas foram um dos meus primeiros projetos como product designer na Anchorage Digital, lançado em novembro de 2025. Cada cofre tinha as suas próprias regras de aprovação, por isso uma alteração na equipa de um cliente tinha de ser repetida cofre a cofre. Fiz o discovery, propus o modelo de papéis e políticas e desenhei a estrutura para construir regras. Uma política abrange agora os cofres que o cliente escolher. Num cliente com mais de 40 cofres, mais de 40 operações passaram a uma.',
+    problem: "Every vault kept its own copy of the approval rules, so one change in a client's team had to be repeated vault by vault.",
+    problemPt: 'Cada cofre tinha a sua própria cópia das regras de aprovação, por isso uma alteração na equipa de um cliente tinha de ser repetida cofre a cofre.',
+    cut: 'Rules with conditions, such as where the money goes. They waited until the foundation was built, and became the follow-up project.',
+    cutPt: 'Regras com condições, como o destino do dinheiro. Esperaram até a base estar construída e tornaram-se o projeto seguinte.',
+    shipped: 'One policy that applies to as many vaults as the client chooses, built on a rule engine shared by Anchorage Digital and Porto.',
+    shippedPt: 'Uma política que se aplica aos cofres que o cliente escolher, sobre um motor de regras partilhado pela Anchorage Digital e pela Porto.',
+    result: 'For a client with more than 40 vaults, more than 40 operations became one. The migration has removed more than 2,500 policies.',
+    resultPt: 'Num cliente com mais de 40 cofres, mais de 40 operações passaram a uma. A migração já removeu mais de 2500 políticas.',
+    cardNum: '40+ → 1', cardLabel: 'operations to add one person',
+    cardLabelPt: 'operações para juntar uma pessoa',
+    decisions: [
+      { title: 'Make the policy a template', titlePt: 'Fazer da política um modelo', body: 'A policy used to belong to a single vault. Now it holds the rules, the people and their permissions, and an admin picks the vaults it covers.', bodyPt: 'Uma política pertencia a um só cofre. Agora reúne as regras, as pessoas e as suas permissões, e um administrador escolhe os cofres que ela abrange.' },
+      { title: 'Connect roles to policies', titlePt: 'Ligar os papéis às políticas', body: 'The role sets the baseline, and policies say what each operator can do in each vault. It meant restructuring the backend, and the engineers pushed back on that.', bodyPt: 'O papel define a base, e as políticas dizem o que cada operador pode fazer em cada cofre. Obrigou a reestruturar o backend, e os engenheiros resistiram a isso.' },
+      { title: 'Write rules as sentences', titlePt: 'Escrever as regras como frases', body: 'Every rule names an operation and an outcome, with room for the conditions that came later. It reads as the same sentence on the web, on iOS and in the back office.', bodyPt: 'Cada regra indica uma operação e um resultado, com espaço para as condições que vieram depois. Lê-se como a mesma frase na web, no iOS e no back office.' },
+    ],
+  },
+  {
     slug: 'redefining-webinar-customization',
     legacyId: 'case-webinar',
     cat: 'Design · StreamYard',
-    title: 'Redefining webinar customization',
+    title: 'Redefining webinar customisation',
     catPt: 'Design · StreamYard',
     titlePt: 'Redefinir a personalização de webinars',
     subtitle: 'Custom registration fields and branding for StreamYard On-Air webinars. Within four months, one in three webinars used them.',
@@ -71,7 +114,7 @@ export const CASES: Case[] = [
     img: '/assets/images/case-namecheap.avif', imgW: 1600, imgH: 775,
     year: '2023', role: 'Senior / Staff Product Designer', company: 'StreamYard', duration: '4 months',
     rolePt: 'Senior / Staff Product Designer', durationPt: '4 meses',
-    keywords: ['Webinar UX', 'Customization', 'Design Systems', 'User Research', 'Figma'],
+    keywords: ['Webinar UX', 'Customisation', 'Design Systems', 'User Research', 'Figma'],
     keywordsPt: ['UX de webinars', 'Personalização', 'Design systems', 'Pesquisa com utilizadores', 'Figma'],
     achievements: [],
     outcomes: [
@@ -81,7 +124,7 @@ export const CASES: Case[] = [
     ],
     sections: [],
     quote: '',
-    intro: 'In 2023 I spent four months at StreamYard as the product designer on webinar customization. Hosts wanted their On-Air webinars to look like their own brand, and they wanted to ask attendees more than a name and an email. I designed the branding controls with small live previews and a settings page with five custom registration fields. Four months after launch, one in three webinars used custom fields, and weekly webinars had grown from about 200 to about 600.',
+    intro: 'In 2023 I spent four months at StreamYard as the product designer on webinar customisation. Hosts wanted their On-Air webinars to look like their own brand, and they wanted to ask attendees more than a name and an email. I designed the branding controls with small live previews and a settings page with five custom registration fields. Four months after launch, one in three webinars used custom fields, and weekly webinars had grown from about 200 to about 600.',
     introPt: 'Em 2023 passei quatro meses na StreamYard como product designer da personalização de webinars. Os organizadores queriam que os webinars On-Air tivessem a cara da marca deles, e queriam pedir aos participantes mais do que um nome e um email. Desenhei os controlos de marca com pequenas pré-visualizações em direto e uma página de definições com cinco campos de registo personalizados. Quatro meses depois do lançamento, um em cada três webinars usava campos personalizados, e os webinars semanais tinham passado de cerca de 200 para cerca de 600.',
     problem: "Hosts couldn't make their webinars look on-brand, and registration only collected a name and an email.",
     problemPt: 'Os organizadores não conseguiam pôr os webinars com a cara da marca, e o registo só recolhia um nome e um email.',
@@ -102,8 +145,10 @@ export const CASES: Case[] = [
   {
     slug: 'understanding-webinar-organizers',
     legacyId: 'case-research',
+    hidden: true,
+    assetDir: '/assets/images/cases/sy-research/',
     cat: 'Research Ops · StreamYard',
-    title: 'Understanding webinar organizers',
+    title: 'Understanding webinar organisers',
     catPt: 'Research Ops · StreamYard',
     titlePt: 'Perceber quem organiza webinars',
     subtitle: "StreamYard's first major study of webinar organisers: interviews with 11 experienced organisers, concept tests, and a journey map the whole company used.",
@@ -191,7 +236,7 @@ export const CASES: Case[] = [
     catPt: 'Design · Talkdesk',
     titlePt: 'Redesenhar uma plataforma de treino de IA',
     subtitlePt: 'Redesenho da interface dos treinadores para a plataforma de IA da Talkdesk.',
-    img: '/assets/images/case-talkdesk.avif', imgW: 778, imgH: 516,
+    img: '/assets/images/case-webinar.avif', imgW: 1230, imgH: 1056,
     year: '2021', role: 'Senior Product Designer', company: 'Talkdesk', duration: '9 months',
     rolePt: 'Senior Product Designer', durationPt: '9 meses',
     keywords: ['AI/ML UX', 'Enterprise SaaS', 'Information Architecture', 'Complex Workflows', 'B2B'],
@@ -207,13 +252,15 @@ export const CASES: Case[] = [
   {
     slug: 'designing-a-support-chat-experience',
     legacyId: 'case-namecheap',
+    hidden: true,
+    assetDir: '/assets/images/cases/namecheap/',
     cat: 'Design · Namecheap',
     title: 'Designing a support chat experience',
     catPt: 'Design · Namecheap',
     titlePt: 'Desenhar uma experiência de chat de suporte',
     subtitle: 'An in-house support chat and agent app for Namecheap, designed from scratch with its own design system. 97.4% positive feedback four months after launch.',
     subtitlePt: 'Um chat de suporte e uma app para agentes feitos de raiz para a Namecheap, com um design system próprio. 97,4% de feedback positivo quatro meses após o lançamento.',
-    img: '/assets/images/case-webinar.avif', imgW: 1230, imgH: 1056,
+    img: '/assets/images/case-talkdesk.avif', imgW: 778, imgH: 516,
     year: '2019–2020', role: 'Lead product designer', company: 'Namecheap', duration: '10 months',
     rolePt: 'Lead product designer', durationPt: '10 meses',
     keywords: ['Customer Support', 'Internal Tools', 'Chat UX', 'Engineering Platform', 'B2B2C'],

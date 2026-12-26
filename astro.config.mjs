@@ -2,6 +2,7 @@ import { defineConfig } from 'astro/config';
 import sitemap from '@astrojs/sitemap';
 import react from '@astrojs/react';
 import i18nPages from './integrations/i18n-pages.mjs';
+import hiddenCases from './integrations/hidden-cases.mjs';
 
 /* React is only needed in dev to mount the Retune visual-editing
    overlay. Skip the integration in prod so the production bundle
@@ -20,12 +21,15 @@ export default defineConfig({
        needs to switch language in place. Must stay after sitemap(): it edits
        the sitemap file that sitemap() writes. */
     i18nPages(),
+    /* Last: checks the finished pages, then overwrites the old addresses and
+       images of hidden cases. */
+    hiddenCases(),
   ],
   outDir: './dist',
   /* Astro 7 defaults to 'jsx', which drops whitespace between inline
      elements. Keep the Astro 6 behaviour so copy spacing doesn't change. */
   compressHTML: true,
-  /* The one stylesheet (about 45 KB) is inlined into each page: it was a
+  /* The one stylesheet (about 45 KB gzipped) is inlined into each page: it was a
      render-blocking request ahead of the first paint and of the hero intro. */
   build: { inlineStylesheets: 'always' },
   vite: {
@@ -38,8 +42,8 @@ export default defineConfig({
   },
   redirects: {
     '/en/':              '/',
-    '/en/about':         '/about',
-    '/en/case-studies':  '/case-studies',
-    '/en/contact':       '/contact',
+    '/en/about':         '/about/',
+    '/en/case-studies':  '/case-studies/',
+    '/en/contact':       '/contact/',
   },
 });

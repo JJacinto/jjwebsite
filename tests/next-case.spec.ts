@@ -1,5 +1,5 @@
 import { test, expect } from './fixtures';
-import { VISIBLE_CASE_SLUGS, HIDDEN_CASE_SLUG } from './fixtures';
+import { VISIBLE_CASE_SLUGS, HIDDEN_CASE_SLUGS } from './fixtures';
 
 test.describe('next-case pager', () => {
   test('cycles through visible cases and skips hidden ones', async ({ page }) => {
@@ -10,7 +10,7 @@ test.describe('next-case pager', () => {
 
       const nextLink = page.locator('.next-case');
       await expect(nextLink).toHaveAttribute("href", `/case-studies/${expectedNext}/`);
-      expect(page.url()).not.toContain(HIDDEN_CASE_SLUG);
+      for (const hidden of HIDDEN_CASE_SLUGS) expect(page.url()).not.toContain(hidden);
 
       await nextLink.scrollIntoViewIfNeeded();
       await nextLink.click();
@@ -19,10 +19,5 @@ test.describe('next-case pager', () => {
 
     // After full rotation we're back at the first slug.
     expect(page.url()).toContain(VISIBLE_CASE_SLUGS[0]);
-  });
-
-  test('hidden case is not built (nginx sends its old URL to the list with a 301)', async ({ request }) => {
-    const res = await request.get(`/case-studies/${HIDDEN_CASE_SLUG}/`);
-    expect(res.status()).toBe(404);
   });
 });

@@ -6,7 +6,7 @@
    Story   The page opens with the mass sitting in front of the case stars
            (one per case study, in the accent colour): they read as a broken
            ring of smears. Then the mass lets go and they settle into sharp,
-           numbered points. "Four problems, brought into focus."
+           numbered points. "Three problems, brought into focus."
    Pointer After that the pointer is the mass: move it over the field and the
            stars around it bend (mouse and pen, not touch).
    Cards   Hovering or focusing a .work-card lights its star.

@@ -5,6 +5,7 @@ import RedefiningWebinarBody from '../../components/cases/RedefiningWebinarBody.
 import UnderstandingWebinarOrganizersBody from '../../components/cases/UnderstandingWebinarOrganizersBody.astro';
 import LeadingDesignSystemBody from '../../components/cases/LeadingDesignSystemBody.astro';
 import DesigningSupportChatBody from '../../components/cases/DesigningSupportChatBody.astro';
+import PoliciesPermissionsBody from '../../components/cases/PoliciesPermissionsBody.astro';
 import CaseSummary from '../../components/cases/CaseSummary.astro';
 
 /* Hidden cases are not built: no page, no sitemap entry (see cases.ts). */
@@ -30,6 +31,7 @@ const customBodySlugs = new Set([
   'understanding-webinar-organizers',
   'leading-and-managing-a-design-system',
   'designing-a-support-chat-experience',
+  'policies-and-permissions',
 ]);
 const hasCustomBody = customBodySlugs.has(c.slug);
 
@@ -50,6 +52,8 @@ const TOC_PT: Record<string, string> = {
   'Visible progress': 'Progresso visível', 'Tokens first': 'Primeiro os tokens',
   'Agents first': 'Primeiro os agentes', 'Widget, not window': 'Widget, não janela',
   'White-label': 'White-label', 'Hindsight': 'Em retrospetiva',
+  'Policy as template': 'Política como modelo', 'Roles and policies': 'Papéis e políticas',
+  'Rules as sentences': 'Regras em frases', 'Moving clients': 'Migrar os clientes',
 };
 
 /* Side-TOC items.
@@ -94,6 +98,16 @@ const tocItems = c.slug === 'redefining-webinar-customization'
       { id: 'case-design-system',       label: 'White-label' },
       { id: 'case-impact',              label: 'Result' },
       { id: 'case-retrospective',       label: 'Hindsight' },
+    ]
+  : c.slug === 'policies-and-permissions'
+  ? [
+      { id: 'case-summary',    label: 'Summary' },
+      { id: 'case-challenge',  label: 'Context' },
+      { id: 'case-decision-1', label: 'Policy as template' },
+      { id: 'case-decision-2', label: 'Roles and policies' },
+      { id: 'case-decision-3', label: 'Rules as sentences' },
+      { id: 'case-migration',  label: 'Moving clients' },
+      { id: 'case-impact',     label: 'Result' },
     ]
   : [
       { id: 'case-context', label: 'Context' },
@@ -173,6 +187,10 @@ const tocItems = c.slug === 'redefining-webinar-customization'
           <DesigningSupportChatBody>
             <CaseSummary c={c} />
           </DesigningSupportChatBody>
+        ) : c.slug === 'policies-and-permissions' ? (
+          <PoliciesPermissionsBody>
+            <CaseSummary c={c} />
+          </PoliciesPermissionsBody>
         ) : (
           <RedefiningWebinarBody>
             <CaseSummary c={c} />
@@ -464,7 +482,8 @@ function togglePwReveal() {
    - paintCentering(): the TOC starts vertically centered on the
      viewport at scroll=0; once scrolled past the centering offset
      it sticks (CSS handles that — we just keep the centering
-     margin-top in sync with the TOC's measured half-height). */
+     margin-top in sync with the TOC's measured half-height).
+   - syncFit(): hides the TOC where it would sit on top of the case. */
 (function () {
   var rail  = document.querySelector('.case-toc-rail');
   var toc   = document.querySelector('.case-toc');
@@ -487,6 +506,20 @@ function togglePwReveal() {
        beneath the nav and stays there. */
     var h = toc.offsetHeight;
     rail.style.setProperty('--case-toc-half-h', (h / 2) + 'px');
+  }
+
+  /* Show the TOC only where it clears the case text. How wide it is
+     depends on the case and the language, so measure, don't guess a
+     breakpoint. visibility keeps the box measurable while hidden. */
+  var column = wrap.querySelector('.container');
+  function syncFit() {
+    var pad = parseFloat(getComputedStyle(column).paddingRight) || 0;
+    var textEnd = column.getBoundingClientRect().right - pad;
+    rail.style.visibility = rail.getBoundingClientRect().left >= textEnd ? '' : 'hidden';
+  }
+  function syncLayout() {
+    syncCentering();
+    syncFit();
   }
 
   function paintActive() {
@@ -525,15 +558,15 @@ function togglePwReveal() {
     paintFade();
   }
 
-  syncCentering();
+  syncLayout();
   paint();
   window.addEventListener('scroll', paint, { passive: true });
   window.addEventListener('resize', function () {
-    syncCentering();
+    syncLayout();
     paint();
   }, { passive: true });
   /* TOC item count can change between unlock states or fonts loading;
-     observe its size so the centering offset stays correct. */
-  if (window.ResizeObserver) new ResizeObserver(syncCentering).observe(toc);
+     observe its size so the centering offset and the fit stay correct. */
+  if (window.ResizeObserver) new ResizeObserver(syncLayout).observe(toc);
 })();
 </script>
