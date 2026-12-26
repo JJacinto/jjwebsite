@@ -58,46 +58,6 @@
       } };
     },
 
-    /* A chat that is its own window gets buried; a widget stays. */
-    support: function (fig, say) {
-      var desk = fig.querySelector('.sp-desk');
-      var tabs = desk.querySelectorAll('.sp-tabs button');
-      var mode = 'window', page = 'domains', last = 'start', timer = 0;
-      function paint() {
-        desk.setAttribute('data-mode', mode);
-        desk.setAttribute('data-page', page);
-        desk.setAttribute('data-front', last === 'start' || last === 'mode' ? 'chat' : 'browser');
-        tabs.forEach(function (b) { b.setAttribute('aria-pressed', String(b.value === page)); });
-        if (last === 'page') {
-          say(mode === 'window'
-            ? t('You changed page. The chat is behind the browser.', 'Mudaste de página. O chat ficou atrás do browser.')
-            : t('You changed page. The chat came with you.', 'Mudaste de página. O chat veio contigo.'));
-        } else if (last === 'same') {
-          say(mode === 'window'
-            ? t('You clicked the browser. The chat is behind it.', 'Clicaste no browser. O chat ficou atrás dele.')
-            : t('You clicked the page. The chat is still there.', 'Clicaste na página. O chat continua lá.'));
-        } else {
-          say(mode === 'window'
-            ? t('The chat is open in its own window, over the browser.', 'O chat está aberto numa janela própria, por cima do browser.')
-            : t('The chat sits inside the page, unread message in view.', 'O chat está dentro da página, com a mensagem por ler à vista.'));
-        }
-      }
-      function visit(next) { last = next === page ? 'same' : 'page'; page = next; paint(); }
-      function choose(next) { mode = next; last = 'mode'; paint(); }
-      function halt() { clearTimeout(timer); }
-      fig.addEventListener('pointerdown', halt);
-      fig.addEventListener('focusin', halt);
-      tabs.forEach(function (b) { b.addEventListener('click', function () { halt(); visit(b.value); }); });
-      fig.addEventListener('change', function (e) { halt(); choose(e.target.value); });
-      return { paint: paint, demo: function () {
-        visit('hosting');
-        timer = setTimeout(function () {
-          fig.querySelector('input[value="widget"]').checked = true;
-          choose('widget');
-        }, 1600);
-      } };
-    },
-
     /* Five drifted buttons into one, then one setting for the theme. */
     system: function (fig, say) {
       var board = fig.querySelector('.sm-board');
@@ -154,11 +114,15 @@
     }
   };
 
+  /* A model can bring its own behaviour (SupportModel.astro does), so a hidden
+     case leaves nothing in this file. */
+  Object.assign(models, window.jjModelKinds);
+
   document.querySelectorAll('.model').forEach(function (fig) {
     var make = models[fig.getAttribute('data-model')];
     if (!make) return;
     var out = fig.querySelector('.model-readout');
-    var m = make(fig, function (text) { out.textContent = text; });
+    var m = make(fig, function (text) { out.textContent = text; }, t);
     m.paint();
     document.addEventListener('jj:langchange', m.paint);
 
