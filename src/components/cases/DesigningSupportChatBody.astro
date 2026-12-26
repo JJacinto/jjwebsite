@@ -9,12 +9,13 @@
 import CaseBodyLightbox from './CaseBodyLightbox.astro';
 import CaseDetail from './CaseDetail.astro';
 import CaseReadBar from './CaseReadBar.astro';
+import CaseModel from './models/CaseModel.astro';
 ---
 
 <div class="rwc-body">
 
   {/* HERO */}
-  <section class="rwc-hero" id="case-context">
+  <section class="rwc-hero rwc-hero--model" id="case-context">
     <div class="rwc-hero-left">
       <div class="case-cat" data-pt={'Caso de estudo · Plataforma de suporte ao cliente da Namecheap'}>Case study · Platform for Namecheap's customer support</div>
       <h1 class="case-title" data-pt={'Desenhar uma experiência de chat de suporte'}>Designing a support chat experience</h1>
@@ -44,11 +45,7 @@ import CaseReadBar from './CaseReadBar.astro';
     </div>
 
     <div class="rwc-hero-right">
-      <img class="rwc-hero-mark" src="/assets/images/cases/namecheap/hero-mark.svg" alt="Namecheap mark" data-pt-alt="Logótipo da Namecheap" loading="eager" />
-      <div class="case-img-ph rwc-hero-img is-filled" data-ratio="4-3">
-        <img width="1600" height="679" src="/assets/images/cases/namecheap/hero.webp" alt="Namecheap branding — Building a better online world together" data-pt-alt="Marca da Namecheap — Building a better online world together" loading="eager" fetchpriority="high" />
-      </div>
-      <p class="case-img-caption" data-pt={'Imagem da Namecheap, via namecheap.com'}>Image by Namecheap via namecheap.com</p>
+      <CaseModel slug="designing-a-support-chat-experience" uid="article" />
     </div>
   </section>
 
@@ -416,28 +413,6 @@ import CaseReadBar from './CaseReadBar.astro';
   /* Slightly tighter caption rhythm and a contrasted body-link color. */
   .rwc-body a { color: var(--text-brand); }
   .rwc-caption { margin-top: var(--dimension-space-8); }
-
-  /* Hero right column shrinks to its content — the banner sits at
-     its natural size and the Namecheap mark above acts as a small
-     fixed badge instead of stretching to the row. */
-  .rwc-hero-right {
-    align-self: start;
-    height: fit-content;
-  }
-  .rwc-hero-right .case-img-ph.rwc-hero-img.is-filled {
-    width: auto;
-    min-height: 0;
-  }
-  .rwc-hero-right .rwc-hero-img img {
-    height: auto;
-    align-self: flex-start;
-  }
-  .rwc-hero-mark {
-    display: block;
-    width: var(--dimension-space-80, 80px);
-    height: var(--dimension-size-44, 44px);
-    margin: 0 auto var(--dimension-space-32);
-  }
 
   /* Context / Decision 1: 2-col text+image. */
   .rwc-challenge {

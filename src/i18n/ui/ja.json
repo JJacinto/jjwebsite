@@ -75,5 +75,10 @@
   "I'm done for the day, so expect a reply tomorrow.": "本日の業務は終了しました。明日中に返信します。",
   "We're on the same clock, and I'm at my desk from 09:00 to 18:00.": "同じ時間帯に活動しています。デスクにいる時間は09:00から18:00です。",
   "Our days overlap from {start} to {end} your time.": "あなたの時間の {start} から {end} の間、お互いの活動時間が重なっています。",
-  "Our days barely overlap, so a message works better than a call.": "活動時間がほとんど重ならないため、電話よりもメッセージの方がスムーズです。"
+  "Our days barely overlap, so a message works better than a call.": "活動時間がほとんど重ならないため、電話よりもメッセージの方がスムーズです。",
+  "White text would only reach {a}:1 on this colour, so the rules use dark text at {b}:1.": "この色では白い文字のコントラスト比が{a}:1にしかならないため、ルールは{b}:1の暗い文字を使います。",
+  "White text reaches {a}:1 on this colour, so it stays white.": "この色では白い文字が{a}:1になるため、白のままです。",
+  "{n} different styles for the same Save button.": "同じ「保存」ボタンに{n}種類のスタイル。",
+  "One button style, and all five panels are dark.": "ボタンのスタイルは1つで、5つのパネルすべてがダークになりました。",
+  "One button style across all five teams.": "5つのチームすべてで、ボタンのスタイルは1つです。"
 }

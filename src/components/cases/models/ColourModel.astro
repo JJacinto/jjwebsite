@@ -1,0 +1,99 @@
+---
+/* Webinar customization: one brand colour generates the page.
+   The rules are the ones on the case's own "Color calc. rules" board
+   (public/assets/images/cases/sy-webinar/5a.webp). */
+import ModelFrame from './ModelFrame.astro';
+interface Props { uid: string; }
+const { uid } = Astro.props;
+const colours = [
+  { hex: '#1463f3', en: 'Blue', pt: 'Azul' },
+  { hex: '#ffd60a', en: 'Yellow', pt: 'Amarelo' },
+  { hex: '#e23b24', en: 'Red', pt: 'Vermelho' },
+  { hex: '#a8f0dc', en: 'Mint', pt: 'Menta' },
+  { hex: '#17803d', en: 'Green', pt: 'Verde' },
+];
+---
+<ModelFrame
+  kind="colour"
+  title="Pick a brand colour. The rules do the rest."
+  titlePt="Escolhe a cor da marca. As regras tratam do resto."
+  note="Rebuilt for this page with the colour rules we wrote for StreamYard."
+  notePt="Refeito para esta página com as regras de cor que escrevemos para a StreamYard."
+  xnote="// If white on the colour is under 3:1, the button gets an outline and text at 70% black over the colour. The page keeps the hue, saturation capped at 64, lightness 91."
+  xnotePt="// Se o branco sobre a cor fica abaixo de 3:1, o botão ganha contorno e texto com 70% de preto sobre a cor. A página mantém o matiz, com saturação até 64 e luminosidade 91."
+>
+  <div slot="stage" class="cm-page" aria-hidden="true">
+    <div class="cm-main">
+      <div class="cm-cover"><i></i><i></i><i></i></div>
+      <b data-pt="O teu webinar">Your webinar</b>
+      <small data-pt="Quinta-feira, 15:00">Thursday, 15:00</small>
+    </div>
+    <div class="cm-card">
+      <span data-pt="Email">Email</span><i class="cm-field"></i>
+      <span data-pt="Nome">Name</span><i class="cm-field"></i>
+      <em class="cm-btn" data-pt="Inscrever">Register</em>
+    </div>
+  </div>
+  <fieldset slot="control" class="cm-swatches">
+    <legend class="sr-only" data-pt="Cor da marca">Brand colour</legend>
+    {colours.map((c, i) => (
+      <label style={`--c:${c.hex}`}>
+        <input type="radio" name={`${uid}-colour`} value={c.hex} checked={i === 0} aria-label={c.en} data-pt-aria-label={c.pt} />
+        <span></span>
+      </label>
+    ))}
+    <label class="cm-own">
+      <input type="color" value="#7c3aed" aria-label="Your own colour" data-pt-aria-label="A tua cor" />
+      <span data-pt="A tua">Yours</span>
+    </label>
+  </fieldset>
+</ModelFrame>
+
+<style is:global>
+  /* The picked colour reaches the button first, then the page, then the light
+     that falls out of the panel, so the order of cause and effect is visible. */
+  .model[data-model="colour"] { --pick: #1463f3; }
+  .model[data-model="colour"]::before {
+    content: ''; position: absolute; inset: -18%; z-index: -1; pointer-events: none;
+    background: radial-gradient(closest-side, var(--pick), transparent);
+    opacity: 0.2; transition: --pick var(--duration-slowest) var(--easing-emphasized) 260ms;
+  }
+  .cm-page {
+    display: grid; grid-template-columns: 1.15fr 1fr; gap: var(--dimension-space-16); align-items: center;
+    padding: clamp(14px, 4%, 28px); background: var(--cm-page, #d9e3f8); color: #171513;
+    font-family: var(--font-family-body);
+    transition: background-color var(--duration-slower) var(--easing-emphasized) 130ms;
+  }
+  .cm-main b { display: block; margin-top: var(--dimension-space-12); font-size: var(--font-size-lg); font-weight: var(--font-weight-bold); line-height: 1.2; }
+  .cm-main small { font-size: var(--font-size-sm); }
+  .cm-cover {
+    position: relative; overflow: hidden; aspect-ratio: 16 / 10; border-radius: var(--dimension-radius-sm);
+    background: var(--cm-btn, #1463f3); transition: background-color var(--duration-slow) var(--easing-emphasized) 60ms;
+  }
+  .cm-cover i { position: absolute; border-radius: 50%; background: #fff; }
+  .cm-cover i:nth-child(1) { width: 62%; aspect-ratio: 1; left: -12%; bottom: -46%; opacity: .22; }
+  .cm-cover i:nth-child(2) { width: 34%; aspect-ratio: 1; right: 8%; top: 16%; opacity: .9; }
+  .cm-cover i:nth-child(3) { width: 80%; aspect-ratio: 1; right: -44%; bottom: -80%; opacity: .16; }
+  .cm-card { display: grid; gap: var(--dimension-space-6); padding: var(--dimension-space-16); border-radius: var(--dimension-radius-sm); background: #fff; font-size: var(--font-size-sm); }
+  .cm-field { height: 30px; border-radius: 4px; box-shadow: inset 0 0 0 1px #9b948d; }
+  .cm-btn {
+    display: grid; place-items: center; min-height: 40px; margin-top: var(--dimension-space-6);
+    border-radius: 6px; font-style: normal; font-weight: var(--font-weight-bold); font-size: var(--font-size-base);
+    background: var(--cm-btn, #1463f3); color: var(--cm-text, #fff); box-shadow: inset 0 0 0 1px var(--cm-stroke, transparent);
+    transition: background-color var(--duration-base) var(--easing-emphasized), color var(--duration-base) var(--easing-emphasized);
+  }
+  .cm-swatches { display: flex; flex-wrap: wrap; gap: var(--dimension-space-4); border: 0; margin: 0; padding: 0; }
+  .cm-swatches label { position: relative; display: grid; place-items: center; min-width: var(--dimension-size-44); height: var(--dimension-size-44); }
+  .cm-swatches input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+  .cm-swatches label:not(.cm-own) span { width: 28px; height: 28px; border-radius: 50%; background: var(--c); transition: transform var(--duration-base) var(--easing-emphasized), box-shadow var(--duration-base) var(--easing-emphasized); }
+  .cm-swatches input:checked + span { box-shadow: 0 0 0 3px var(--color-neutral-100), 0 0 0 5px var(--text-primary); }
+  .cm-swatches input:focus-visible + span { outline: 2px solid var(--border-focus); outline-offset: 7px; }
+  .cm-own span { padding: 0 var(--dimension-space-12); font-size: var(--font-size-sm); color: var(--text-secondary); text-decoration: underline; text-underline-offset: 0.25em; }
+  .cm-swatches .cm-own input:focus-visible + span { outline-offset: 2px; }
+  @media (max-width: 480px) {
+    .cm-page { gap: var(--dimension-space-10); padding: var(--dimension-space-12); }
+    .cm-card { padding: var(--dimension-space-10); }
+    .cm-field { height: 22px; }
+    .cm-btn { min-height: 34px; }
+  }
+</style>

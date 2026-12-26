@@ -9,12 +9,13 @@
 import CaseBodyLightbox from './CaseBodyLightbox.astro';
 import CaseDetail from './CaseDetail.astro';
 import CaseReadBar from './CaseReadBar.astro';
+import CaseModel from './models/CaseModel.astro';
 ---
 
 <div class="rwc-body">
 
   {/* HERO */}
-  <section class="rwc-hero" id="case-context">
+  <section class="rwc-hero rwc-hero--model" id="case-context">
     <div class="rwc-hero-left">
       <div class="case-cat" data-pt={'Caso de estudo · Design system da StreamYard'}>Case study · StreamYard Design System</div>
       <h1 class="case-title" data-pt={'Liderar e gerir um design system'}>Leading and managing a design system</h1>
@@ -43,9 +44,7 @@ import CaseReadBar from './CaseReadBar.astro';
     </div>
 
     <div class="rwc-hero-right">
-      <div class="case-img-ph rwc-hero-img is-filled" data-ratio="4-3">
-        <img src="/assets/images/cases/sy-ds/hero.webp" alt="StreamYard design system planning overview" data-pt-alt="Visão geral do planeamento do design system da StreamYard" loading="eager" fetchpriority="high" />
-      </div>
+      <CaseModel slug="leading-and-managing-a-design-system" uid="article" />
     </div>
   </section>
 

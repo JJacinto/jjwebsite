@@ -1,0 +1,83 @@
+---
+/* Design system: the same button drifted across teams, then one set of values
+   for all of them, with one setting for light and dark. The drift is drawn for
+   this page; the values are not the product's. */
+import ModelFrame from './ModelFrame.astro';
+interface Props { uid: string; }
+const { uid } = Astro.props;
+const drift = [
+  '--w:70px;--h:30px;--r:2px;--bg:#2f6bff;--fw:400;--tt:none;--sh:none;--x:-3px;--y:-5px;--a:-3deg',
+  '--w:88px;--h:40px;--r:999px;--bg:#1b4fd1;--fw:700;--tt:uppercase;--sh:0 4px 10px rgba(27,79,209,0.5);--x:2px;--y:4px;--a:2deg',
+  '--w:78px;--h:34px;--r:6px;--bg:#3f7fe8;--fw:500;--tt:lowercase;--sh:0 1px 3px rgba(0,0,0,0.35);--x:4px;--y:-2px;--a:-1deg',
+  '--w:74px;--h:44px;--r:14px;--bg:#0f3fae;--fw:800;--tt:none;--sh:0 4px 0 #07245f;--x:-4px;--y:3px;--a:3deg',
+  '--w:90px;--h:28px;--r:0px;--bg:#4553c9;--fw:600;--tt:uppercase;--sh:3px 3px 0 rgba(0,0,0,0.28);--x:3px;--y:5px;--a:-2deg',
+];
+---
+<ModelFrame
+  kind="system"
+  title="Five teams, five Save buttons. Make them one."
+  titlePt="Cinco equipas, cinco botões Guardar. Junta-os num só."
+  note="Rebuilt for this page. The drift is drawn, not copied from the product."
+  notePt="Refeito para esta página. A divergência é desenhada, não copiada do produto."
+  xnote="// Tokens and scoped variables meant the whole theme could switch between light and dark with one setting."
+  xnotePt="// Os tokens e as variáveis com âmbito definido permitiram mudar o tema inteiro entre claro e escuro com uma só definição."
+>
+  <div slot="stage" class="sm-board" data-state="five" data-theme="light" aria-hidden="true">
+    {drift.map((style, i) => (
+      <div class="sm-team" style={`--i:${i}`}>
+        <small data-pt={`Equipa ${i + 1}`}>{`Team ${i + 1}`}</small>
+        <span class="sm-slot"><span class="sm-btn" style={style} data-pt="Guardar">Save</span></span>
+      </div>
+    ))}
+  </div>
+  <div slot="control" class="sm-controls">
+    <fieldset class="model-seg">
+      <legend class="sr-only" data-pt="Botões">Buttons</legend>
+      <label><input type="radio" name={`${uid}-system`} value="five" checked /><span data-pt="Cinco versões">Five versions</span></label>
+      <label><input type="radio" name={`${uid}-system`} value="one" /><span data-pt="Um sistema">One system</span></label>
+    </fieldset>
+    <fieldset class="model-seg sm-theme" disabled>
+      <legend class="sr-only" data-pt="Tema">Theme</legend>
+      <label><input type="radio" name={`${uid}-theme`} value="light" checked /><span data-pt="Claro">Light</span></label>
+      <label><input type="radio" name={`${uid}-theme`} value="dark" /><span data-pt="Escuro">Dark</span></label>
+    </fieldset>
+  </div>
+</ModelFrame>
+
+<style is:global>
+  .sm-board {
+    display: flex; flex-wrap: wrap; justify-content: center; gap: var(--dimension-space-8);
+    padding: var(--dimension-space-12); background: #dfe2e9; font-family: var(--font-family-body);
+    transition: background-color var(--duration-slow) var(--easing-emphasized);
+  }
+  .sm-team {
+    flex: 0 0 calc((100% - 2 * var(--dimension-space-8)) / 3); display: grid; gap: var(--dimension-space-4);
+    justify-items: center; padding: var(--dimension-space-8) 0 var(--dimension-space-10);
+    border-radius: var(--dimension-radius-sm); background: #fff; color: #454b57;
+    transition: background-color var(--duration-slow) var(--easing-emphasized), color var(--duration-slow) var(--easing-emphasized);
+  }
+  .sm-team small { font-size: var(--font-size-sm); }
+  .sm-slot { display: grid; place-items: center; height: 56px; }
+  .sm-btn {
+    display: grid; place-items: center; width: var(--w); height: var(--h); border-radius: var(--r);
+    background: var(--bg); color: #fff; font-size: 12px; font-weight: var(--fw); text-transform: var(--tt);
+    box-shadow: var(--sh); transform: translate(var(--x), var(--y)) rotate(var(--a));
+    transition-property: width, height, border-radius, background-color, color, box-shadow, transform;
+    transition-duration: var(--duration-slower);
+    transition-timing-function: var(--easing-emphasized), var(--easing-emphasized), var(--easing-emphasized), var(--easing-emphasized), var(--easing-emphasized), var(--easing-emphasized), var(--easing-spring);
+  }
+  /* Staggered only when the shapes change, so a theme flip lands at once. */
+  .sm-board[data-stagger] .sm-btn { transition-delay: calc(var(--i) * 60ms); }
+  .sm-board[data-state="one"] .sm-btn {
+    width: 80px; height: 36px; border-radius: 8px; background: #2459e0;
+    font-weight: 600; text-transform: none; box-shadow: none; transform: none;
+  }
+  .sm-board[data-theme="dark"] { background: #0f1115; }
+  .sm-board[data-theme="dark"] .sm-team { background: #222630; color: #c9ccd4; }
+  .sm-board[data-state="one"][data-theme="dark"] .sm-btn { background: #9bb8ff; color: #0d1730; }
+
+  .sm-controls { display: grid; gap: var(--dimension-space-8); }
+  .sm-theme:disabled input { cursor: default; }
+  .sm-theme:disabled input + span,
+  .sm-theme:disabled input:checked + span { background: transparent; color: var(--text-secondary); box-shadow: inset 0 0 0 1px var(--border-default); opacity: 0.75; }
+</style>
