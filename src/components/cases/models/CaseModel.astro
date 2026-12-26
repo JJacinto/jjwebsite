@@ -1,0 +1,15 @@
+---
+/* The working model for a case, by slug. Cases without one render nothing. */
+import ColourModel from './ColourModel.astro';
+import SupportModel from './SupportModel.astro';
+import SystemModel from './SystemModel.astro';
+interface Props { slug: string; uid: string; }
+const { slug, uid } = Astro.props;
+const models: Record<string, typeof ColourModel> = {
+  'redefining-webinar-customization': ColourModel,
+  'designing-a-support-chat-experience': SupportModel,
+  'leading-and-managing-a-design-system': SystemModel,
+};
+const Model = models[slug];
+---
+{Model && <Model uid={uid} />}

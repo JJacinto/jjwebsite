@@ -1,0 +1,86 @@
+---
+/* Shared frame for a working model: a small rebuild of the decision a case
+   study is about, which the visitor can operate. One stage, one control, one
+   readout. The behaviour lives in public/scripts/case-models.js (SupportModel keeps its own).
+   `uid` keeps field names unique: a model can sit on the password gate and in
+   the article on the same page. */
+import { versioned } from '../../../lib/script-url';
+interface Props {
+  kind: string;
+  title: string; titlePt: string;
+  note: string; notePt: string;
+  xnote: string; xnotePt: string;
+}
+const { kind, title, titlePt, note, notePt, xnote, xnotePt } = Astro.props;
+---
+<figure class="model" data-model={kind}>
+  <figcaption class="model-title" data-pt={titlePt}>{title}</figcaption>
+  <div class="model-stage"><slot name="stage" /></div>
+  <div class="model-control"><slot name="control" /></div>
+  <p class="model-readout" role="status"></p>
+  <p class="model-note" data-pt={notePt}>{note}</p>
+  <span class="case-xnote" data-pt={xnotePt}>{xnote}</span>
+</figure>
+
+<style is:global>
+  @property --pick { syntax: '<color>'; inherits: true; initial-value: #5c5cd4; }
+
+  .model {
+    position: relative; isolation: isolate; min-width: 0; margin: 0;
+    padding: var(--dimension-space-20);
+    border-radius: var(--dimension-radius-2xl);
+    background: linear-gradient(180deg, var(--glass-sheen), transparent 30%), var(--glass-fill);
+    -webkit-backdrop-filter: var(--glass-filter); backdrop-filter: var(--glass-filter);
+    box-shadow: 0 20px 44px -12px rgba(0,0,0,0.6), inset 0 0 0 1px var(--border-subtle);
+  }
+  .model-title {
+    font-family: var(--font-family-body); font-weight: var(--font-weight-medium);
+    font-size: var(--font-size-md); line-height: var(--font-line-height-snug);
+    color: var(--text-primary); margin-bottom: var(--dimension-space-16);
+  }
+  .model .sr-only {
+    position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+    overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0;
+  }
+  .model-stage { position: relative; border-radius: var(--dimension-radius-lg); overflow: hidden; }
+  .model-control { margin-top: var(--dimension-space-12); }
+  .model p.model-readout {
+    margin: var(--dimension-space-8) 0 0; min-height: 3.2em;
+    font-size: var(--font-size-base); line-height: var(--font-line-height-relaxed);
+    color: var(--text-primary);
+  }
+  .model p.model-note {
+    margin: var(--dimension-space-8) 0 0;
+    font-size: var(--font-size-sm); line-height: var(--font-line-height-normal);
+    color: var(--text-tertiary);
+  }
+
+  /* Two-way control, shared by the models that switch between states. */
+  .model-seg { display: flex; flex-wrap: wrap; gap: var(--dimension-space-4); border: 0; margin: 0; padding: 0; min-width: 0; }
+  .model-seg label { position: relative; flex: 1 1 auto; }
+  .model-seg input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+  .model-seg span {
+    display: flex; align-items: center; justify-content: center;
+    min-height: var(--dimension-size-44); padding: 0 var(--dimension-space-16);
+    border-radius: var(--dimension-radius-full);
+    box-shadow: inset 0 0 0 1px var(--border-default);
+    font-size: var(--font-size-sm); color: var(--text-secondary);
+    transition: background-color var(--duration-base) var(--easing-emphasized), color var(--duration-base) var(--easing-emphasized);
+  }
+  .model-seg input:checked + span { background: var(--color-primary-50); color: #fff; box-shadow: none; }
+  .model-seg input:focus-visible + span { outline: 2px solid var(--border-focus); outline-offset: 2px; }
+
+  /* The model takes the hero's picture slot. On phones it comes straight after
+     the title, before the role and team facts. */
+  @media (max-width: 960px) {
+    .rwc-hero--model .rwc-hero-left { display: contents; }
+    .rwc-hero--model .rwc-facts { order: 3; }
+    .rwc-hero--model { gap: var(--dimension-space-16); }
+    .rwc-hero--model .case-title, .rwc-hero--model .case-subtitle { margin-bottom: 0; }
+    .model { padding: var(--dimension-space-12); }
+  }
+  .case-gate-main .model { margin-top: var(--dimension-space-8); }
+  .case-gate-main:has(.model) .case-gate-head { min-height: 0; margin-bottom: var(--dimension-space-24); }
+  @media (prefers-reduced-motion: reduce) { .model * { transition: none !important; } }
+</style>
+<script is:inline src={versioned('/scripts/case-models.js')} defer></script>
