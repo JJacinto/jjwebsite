@@ -1,63 +1,64 @@
 ---
-/* Home page work wall: seven tiles, each a small mockup of one decision.
-   Three lead tiles (lead: true) sit large on top and loop all the time;
-   the other four sit small below and rest on their final frame, playing
+/* Home page work wall: each tile is a small mockup of one decision.
+   Tiles of hidden cases (see cases.ts) are left out.
+   The lead tiles (lead: true) sit large on top and loop all the time;
+   the others sit small below and rest on their final frame, playing
    only on hover or focus. Hover, focus or tap shows the decision behind
    it; with X-ray on, every tile shows it at once. Facts come from
    src/data/cases.ts. Styles live in global.css, "Work wall". */
 import { CASES } from '../../data/cases';
 
-const slugOf = (slug: string) => {
+const caseOf = (slug: string) => {
   const c = CASES.find((x) => x.slug === slug);
   if (!c) throw new Error('WorkWall: unknown case ' + slug);
-  return `/case-studies/${c.slug}`;
+  return c;
 };
 
 type Tile = {
   id: string; cat: 'ui' | 'ds' | 'rs' | 'ft'; company: string; title: string;
-  href?: string; lead?: boolean;
+  caseSlug: string; lead?: boolean;
   decision: string; resultLabel: string; result: string;
   titlePt?: string; decisionPt?: string; resultLabelPt?: string; resultPt?: string;
 };
 
-const tiles: Tile[] = [
-  { id: 'h', lead: true, cat: 'ft', company: 'Anchorage', title: '40+ operations → 1', href: slugOf('policies-and-permissions'),
+const allTiles: Tile[] = [
+  { id: 'h', lead: true, cat: 'ft', company: 'Anchorage', title: '40+ operations → 1', caseSlug: 'policies-and-permissions',
     decision: 'Adding one person to every vault took one client more than 40 operations. I made the policy a template that covers many vaults, so now it takes one.',
     resultLabel: 'Result', result: 'The migration has removed more than 2,500 policies.',
     titlePt: '40+ operações → 1',
     decisionPt: 'Juntar uma pessoa a todos os cofres obrigava um cliente a mais de 40 operações. Fiz da política um modelo que abrange vários cofres, e agora basta uma.',
     resultLabelPt: 'Resultado', resultPt: 'A migração já removeu mais de 2500 políticas.' },
-  { id: 'b', lead: true, cat: 'ui', company: 'StreamYard', title: 'Custom registration fields', href: slugOf('redefining-webinar-customization'),
+  { id: 'b', lead: true, cat: 'ui', company: 'StreamYard', title: 'Custom registration fields', caseSlug: 'redefining-webinar-customization',
     decision: 'Registration only collected a name and an email. I shipped a settings page with five custom registration fields.',
     resultLabel: 'Result', result: '32.9% of webinars used custom fields within four months.',
     titlePt: 'Campos de registo personalizados',
     decisionPt: 'O registo só pedia um nome e um email. Lancei uma página de definições com cinco campos de registo personalizados.',
     resultLabelPt: 'Resultado', resultPt: '32,9% dos webinars usaram campos personalizados em quatro meses.' },
-  { id: 'c', lead: true, cat: 'rs', company: 'StreamYard', title: 'Journey map', href: slugOf('understanding-webinar-organizers'),
+  { id: 'c', lead: true, cat: 'rs', company: 'StreamYard', title: 'Journey map', caseSlug: 'understanding-webinar-organizers',
     decision: 'The roadmap came from sales calls and support tickets. I interviewed organisers who paid for competing tools, then mapped five stages for the whole company.',
     resultLabel: 'Result', result: "The company's first shared knowledge base on webinar organisers. Two other teams briefed.",
     titlePt: 'Mapa de jornada',
     decisionPt: 'O roadmap vinha de chamadas de vendas e tickets de suporte. Entrevistei organizadores que pagavam por ferramentas concorrentes e depois mapeei cinco fases para a empresa toda.',
     resultLabelPt: 'Resultado', resultPt: 'A primeira base de conhecimento partilhada da empresa sobre organizadores de webinars. Duas outras equipas receberam o briefing.' },
-  { id: 'a', cat: 'ui', company: 'StreamYard', title: 'One colour, whole palette', href: slugOf('redefining-webinar-customization'),
+  { id: 'a', cat: 'ui', company: 'StreamYard', title: 'One colour, whole palette', caseSlug: 'redefining-webinar-customization',
     decision: 'I cut the full page builder. One colour choice generates the whole palette, so hosts get an on-brand webinar without designing one.',
     resultLabel: 'Result', result: 'Weekly webinars went from about 200 to about 600.',
     titlePt: 'Uma cor, a paleta toda',
     decisionPt: 'Cortei o page builder completo. Uma só escolha de cor gera a paleta inteira, e quem organiza fica com um webinar com a sua marca sem ter de o desenhar.',
     resultLabelPt: 'Resultado', resultPt: 'Os webinars semanais passaram de cerca de 200 para cerca de 600.' },
-  { id: 'd', cat: 'ds', company: 'StreamYard', title: 'Five versions, one button', href: slugOf('leading-and-managing-a-design-system'),
+  { id: 'd', cat: 'ds', company: 'StreamYard', title: 'Five versions, one button', caseSlug: 'leading-and-managing-a-design-system',
     decision: 'Some components existed in five or more versions. I skipped new headcount and a big-bang rebuild. Designers from six teams proposed components through fixed checkpoints.',
     resultLabel: 'Result', result: 'Six teams on one roadmap.',
     titlePt: 'Cinco versões, um botão',
     decisionPt: 'Havia componentes com cinco ou mais versões. Dispensei mais headcount e uma reconstrução de uma só vez. Designers de seis equipas propuseram componentes através de checkpoints fixos.',
     resultLabelPt: 'Resultado', resultPt: 'Seis equipas num só roadmap.' },
-  { id: 'e', cat: 'ds', company: 'StreamYard', title: 'Theme from one setting', href: slugOf('leading-and-managing-a-design-system'),
+  { id: 'e', cat: 'ds', company: 'StreamYard', title: 'Theme from one setting', caseSlug: 'leading-and-managing-a-design-system',
     decision: 'Tokens first. Scoped variables mean the whole theme switches between light and dark with one setting.',
     resultLabel: 'Result', result: 'Tokens and 15+ specified components, with six teams on one roadmap.',
     titlePt: 'Tema a partir de uma definição',
     decisionPt: 'Primeiro os tokens. Com variáveis com âmbito, o tema inteiro passa de claro a escuro com uma só definição.',
     resultLabelPt: 'Resultado', resultPt: 'Tokens e 15+ componentes especificados, com seis equipas num só roadmap.' },
-  { id: 'f', cat: 'ui', company: 'Namecheap', title: 'Floating chat widget', href: slugOf('designing-a-support-chat-experience'),
+  { id: 'f', cat: 'ui', company: 'Namecheap', title: 'Floating chat widget', caseSlug: 'designing-a-support-chat-experience',
     decision: 'The old tool opened a separate window. I cut it, and the chat became a floating widget that stays with you while you browse.',
     resultLabel: 'Result', result: 'Chats grew 28.9% in four months, and 97.4% of feedback was positive.',
     titlePt: 'Widget de chat flutuante',
@@ -65,7 +66,23 @@ const tiles: Tile[] = [
     resultLabelPt: 'Resultado', resultPt: 'As conversas cresceram 28,9% em quatro meses, e 97,4% do feedback foi positivo.' },
 ];
 
-const cats = [
+const tiles = allTiles
+  .map((t) => ({ ...t, case: caseOf(t.caseSlug) }))
+  .filter((t) => !t.case.hidden)
+  .map((t) => ({ ...t, href: `/case-studies/${t.case.slug}` }));
+
+/* Spans on the 12 columns, set from the tiles that are showing. Rows fill for
+   1-3 leads and 2, 3, 4 or 6 small tiles; look at the wall after changing them. */
+const leads = tiles.filter((t) => t.lead).length;
+const more = tiles.length - leads;
+const spans = [
+  `--first-lead-span-tablet:${leads % 2 ? 12 : 6}`,
+  `--more-span-tablet:${more % 2 ? 4 : 6}`,
+  `--lead-span:${12 / leads}`,
+  `--more-span:${12 / more}`,
+].join(';');
+
+const allCats = [
   { f: 'all', label: 'All', labelPt: 'Todos' },
   { f: 'ui', label: 'Product UI', labelPt: 'UI de produto' },
   { f: 'ds', label: 'Design systems', labelPt: 'Design systems' },
@@ -73,6 +90,7 @@ const cats = [
   { f: 'ft', label: 'Fintech', labelPt: 'Fintech' },
 ];
 const count = (f: string) => (f === 'all' ? tiles.length : tiles.filter((t) => t.cat === f).length);
+const cats = allCats.filter((c) => count(c.f) > 0);
 
 /* Mockup pieces generated here so the markup is static and the resting
    state is the final frame (no JS needed). */
@@ -102,7 +120,7 @@ const steps = Array.from({ length: 40 }, (_, i) => ({ i, s: 24 + (i % 4) * 2, dy
   <button type="button" class="wall-pause" aria-pressed="false" data-umami-event="home-wall-pause"><span class="wall-sw" aria-hidden="true"></span><span data-pt="Pausar pré-visualizações">Pause previews</span></button>
 </div>
 
-<div class="wall" id="wall" role="list" aria-label="Selected work" data-pt-aria-label="Trabalho selecionado">
+<div class="wall" id="wall" style={spans} role="list" aria-label="Selected work" data-pt-aria-label="Trabalho selecionado">
   {tiles.map((t) => (
     <div class={`tile ${t.lead ? 'tile--lead' : 'tile--more'}`} role="listitem" data-cat={t.cat} tabindex="0" aria-label={`${t.company}, ${t.title}`} data-pt-aria-label={`${t.company}, ${t.titlePt ?? t.title}`}>
       <div class="media" aria-hidden="true">

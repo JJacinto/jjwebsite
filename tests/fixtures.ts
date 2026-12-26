@@ -22,9 +22,11 @@ export { expect } from '@playwright/test';
 export const VISIBLE_CASE_SLUGS = [
   'policies-and-permissions',
   'redefining-webinar-customization',
-  'understanding-webinar-organizers',
   'leading-and-managing-a-design-system',
-  'designing-a-support-chat-experience',
 ];
 
-export const HIDDEN_CASE_SLUG = 'reshaping-an-ai-training-platform';
+export const HIDDEN_CASE_SLUGS = [
+  'understanding-webinar-organizers',
+  'reshaping-an-ai-training-platform',
+  'designing-a-support-chat-experience',
+];

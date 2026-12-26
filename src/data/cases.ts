@@ -53,9 +53,12 @@ export interface Case {
   /* Three decisions, shown under the summary. */
   decisions: CaseDecision[];
   /* Hidden cases are not built at all: no page, no sitemap entry, no
-     index card, no next-case link. Flip to false (or remove) to surface
-     again once the data is real. */
+     index card, no home tile, no next-case link. Their old addresses redirect
+     to the case list and their images go out empty
+     (integrations/hidden-cases.mjs). Remove the flag to bring one back. */
   hidden?: boolean;
+  /* Folder in public/ with the images only this case uses. */
+  assetDir?: string;
 }
 
 export const CASES: Case[] = [
@@ -142,6 +145,8 @@ export const CASES: Case[] = [
   {
     slug: 'understanding-webinar-organizers',
     legacyId: 'case-research',
+    hidden: true,
+    assetDir: '/assets/images/cases/sy-research/',
     cat: 'Research Ops · StreamYard',
     title: 'Understanding webinar organisers',
     catPt: 'Research Ops · StreamYard',
@@ -247,6 +252,8 @@ export const CASES: Case[] = [
   {
     slug: 'designing-a-support-chat-experience',
     legacyId: 'case-namecheap',
+    hidden: true,
+    assetDir: '/assets/images/cases/namecheap/',
     cat: 'Design · Namecheap',
     title: 'Designing a support chat experience',
     catPt: 'Design · Namecheap',

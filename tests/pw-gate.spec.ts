@@ -1,6 +1,6 @@
 import { lockedTest as test, expect } from './fixtures';
 
-const CASE_URL = '/case-studies/designing-a-support-chat-experience';
+const CASE_URL = '/case-studies/redefining-webinar-customization';
 
 test.describe('case-study password gate', () => {
   test('locked state hides case content and shows overlay', async ({ page }) => {

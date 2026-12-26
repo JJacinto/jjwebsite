@@ -5734,17 +5734,18 @@ html[data-motion="reduce"] {
   grid-template-columns: minmax(0, 1fr);
   gap: var(--dimension-space-20);
 }
+/* 12 columns, every row full width: lead tiles on top, smaller tiles below.
+   Two leads to a row on tablets, one row of each on desktop. WorkWall.astro
+   sets the spans from the number of tiles. */
 @media (min-width: 700px) {
-  .wall { grid-template-columns: repeat(6, minmax(0, 1fr)); }
-  .wall .tile--lead { grid-column: span 3; }
-  .wall .tile--lead:first-child { grid-column: span 6; }
-  .wall .tile--more { grid-column: span 3; }
-}
-/* 12 columns: three lead tiles (4 each) on top, four smaller tiles (3 each) below, both rows full width. */
-@media (min-width: 1080px) {
   .wall { grid-template-columns: repeat(12, minmax(0, 1fr)); }
-  .wall .tile--lead, .wall .tile--lead:first-child { grid-column: span 4; }
-  .wall .tile--more { grid-column: span 3; }
+  .wall .tile--lead { grid-column: span 6; }
+  .wall .tile--lead:first-child { grid-column: span var(--first-lead-span-tablet); }
+  .wall .tile--more { grid-column: span var(--more-span-tablet); }
+}
+@media (min-width: 1080px) {
+  .wall .tile--lead, .wall .tile--lead:first-child { grid-column: span var(--lead-span); }
+  .wall .tile--more { grid-column: span var(--more-span); }
 }
 
 .wall .tile {
