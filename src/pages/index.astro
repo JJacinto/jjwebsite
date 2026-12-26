@@ -17,7 +17,7 @@ import WorkWall from '../components/home/WorkWall.astro';
   <Fragment slot="head">
     {/* The three hero scripts start downloading with the page, not when the
         parser reaches them: the intro cannot begin before they have run, and
-        the headline arrives about a second into it. */}
+        the headline arrives about half a second into it. */}
     <link rel="preload" href={versioned('/scripts/hero-cut.js')} as="script">
     <link rel="preload" href={versioned('/scripts/hero-face.js')} as="script">
     <link rel="preload" href={versioned('/scripts/hero-space.js')} as="script">
