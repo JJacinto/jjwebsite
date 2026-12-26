@@ -25,6 +25,8 @@ const caseHref = (slug?: string) => {
   if (!c) throw new Error('Journey: unknown case ' + slug);
   return c.hidden ? undefined : `/case-studies/${c.slug}`;
 };
+/* A number that comes from a hidden case is hidden with it. */
+const winOf = (s: Step) => (s.caseSlug && !caseHref(s.caseSlug) ? undefined : s.win);
 
 const career: Step[] = [
   { id: 'anchorage', years: '2024–now', yearsPt: '2024–agora', name: 'Anchorage Digital', href: 'https://www.anchorage.com',
@@ -87,7 +89,7 @@ const originYear = education[education.length - 1].years.split('–')[0];
         <h3 data-pt={track.titlePt}>{track.title}</h3>
         <span data-pt={track.spanPt}>{track.span}</span>
       </li>
-      {track.steps.map((s, j) => { const cs = caseHref(s.caseSlug); return (
+      {track.steps.map((s, j) => { const cs = caseHref(s.caseSlug); const win = winOf(s); return (
         <li class={`journey-item journey-item--${track.key} reveal`} data-step={s.id} data-year={endYear(s)} style={age(track.base + 1 + j)}>
           <div class="journey-years" data-pt={s.yearsPt}>{s.years}</div>
           <div class="journey-main">
@@ -96,10 +98,10 @@ const originYear = education[education.length - 1].years.split('–')[0];
               : <span class="journey-co" data-pt={s.namePt}>{s.name}</span>}
             <p class="journey-role" data-pt={s.rolePt}>{s.role}</p>
             <p class="journey-line" data-pt={s.linePt}>{s.line}</p>
-            {s.win && (
+            {win && (
               <p class="journey-win">
-                <b>{s.win.pre}<span data-count data-from={s.win.from} data-to={s.win.to} data-decimals={s.win.decimals} data-suffix={s.win.suffix} data-duration="1100" data-pt={s.win.textPt}>{s.win.text}</span></b>
-                <span data-pt={s.win.labelPt}>{s.win.label}</span>
+                <b>{win.pre}<span data-count data-from={win.from} data-to={win.to} data-decimals={win.decimals} data-suffix={win.suffix} data-duration="1100" data-pt={win.textPt}>{win.text}</span></b>
+                <span data-pt={win.labelPt}>{win.label}</span>
               </p>
             )}
             {s.learned && s.learned.length > 0 && (

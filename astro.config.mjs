@@ -2,6 +2,7 @@ import { defineConfig } from 'astro/config';
 import sitemap from '@astrojs/sitemap';
 import react from '@astrojs/react';
 import i18nPages from './integrations/i18n-pages.mjs';
+import hiddenCases from './integrations/hidden-cases.mjs';
 
 /* React is only needed in dev to mount the Retune visual-editing
    overlay. Skip the integration in prod so the production bundle
@@ -20,6 +21,9 @@ export default defineConfig({
        needs to switch language in place. Must stay after sitemap(): it edits
        the sitemap file that sitemap() writes. */
     i18nPages(),
+    /* Last: checks the finished pages, then overwrites the old addresses and
+       images of hidden cases. */
+    hiddenCases(),
   ],
   outDir: './dist',
   /* Astro 7 defaults to 'jsx', which drops whitespace between inline
