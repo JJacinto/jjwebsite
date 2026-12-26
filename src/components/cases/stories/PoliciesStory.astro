@@ -1,0 +1,120 @@
+---
+import StoryShell from './StoryShell.astro';
+---
+<StoryShell story="policies">
+  <section id="problem" class="scene s-vaults">
+    <div class="vaults" data-grid="hand" aria-hidden="true"></div>
+    <div class="under">
+      <div>
+        <h1 data-chapter="The problem" data-chapter-pt="O problema" data-pt="Um colega novo, quarenta&nbsp;cofres">One new colleague, forty&nbsp;vaults</h1>
+        <p class="lede" data-pt="As instituições guardam os seus criptoativos em cofres. Cada cofre tem uma política que diz quem pode iniciar uma operação, quem a tem de aprovar e quantas aprovações são precisas. O Ken acabou de chegar e tem de estar em todos.">Institutions keep their crypto in vaults. Each vault has a policy that says who can start an operation, who has to approve it, and how many approvals it needs. Ken has just joined, and has to be in every one of them.</p>
+        <p class="facts" data-pt="Políticas partilhadas, Anchorage Digital. Senior Product Designer, Core Experience. Discovery, o modelo de papéis e políticas, o esquema das regras. Lançado em novembro de 2025.">Shared Policies, Anchorage Digital. Senior Product Designer, Core Experience. Discovery, the roles and policies model, the rule framework. Shipped November 2025.</p>
+      </div>
+      <div class="ops">
+        <p class="tally" role="status"></p>
+        <p class="fine" data-pt="Redesenhado com dados de exemplo. Um cliente tinha mais de 40 cofres. Cada operação precisava de pelo menos duas aprovações.">Redrawn with sample data. One client had more than 40 vaults. Every operation needed at least two approvals.</p>
+      </div>
+    </div>
+    <aside class="case-xnote"><p data-pt="O caso abre com a tarefa tal como o cliente a tinha, sem alternativa melhor à vista. Os cofres preenchem-se um a um, devagar de propósito, e a mesma grelha volta no fim.">The case opens on the job as the client had it, with no better way on offer. The vaults fill one at a time, slowly on purpose, and the same grid comes back at the end.</p></aside>
+  </section>
+
+  <section id="copies" class="scene split">
+    <div class="say">
+      <h2 data-chapter="The copies" data-chapter-pt="As cópias" data-pt="Cada cofre tinha a sua cópia, e as cópias divergiram">Every vault kept its own copy, and the copies drifted</h2>
+      <p data-pt="Não dava para copiar nem reutilizar políticas. Um cofre novo obrigava a definir outra vez as mesmas pessoas e as mesmas regras. Com o tempo, cofres que deviam ser iguais deixaram de o ser.">Policies couldn’t be copied or reused. A new vault meant setting the same people and the same rules again. Over time, vaults that were meant to match stopped matching.</p>
+      <p data-pt="Desde 2022, mais de 15 clientes tinham pedido algo melhor. Queriam que os aprovadores passassem para os cofres novos e uma forma de ver todos os cofres em que uma pessoa estava antes de a remover.">More than 15 clients had asked for something better since 2022. They wanted approvers to carry over to new vaults, and a way to see every vault a person was in before removing them.</p>
+      <p data-pt="Para o cliente com mais de 40 cofres, a entrada ou saída de uma pessoa significava mais de 40 operações e mais de 80 aprovações.">For the client with more than 40 vaults, one person joining or leaving meant more than 40 operations and more than 80 approvals.</p>
+      <aside class="case-xnote"><p data-pt="A divergência fica escondida até abrir o último cofre, porque era assim que os clientes a descobriam. Os pedidos deles vêm antes de qualquer design.">The drift stays hidden until the last vault is opened, because that is how clients found it. Their requests come before any design.</p></aside>
+    </div>
+    <div class="stage copies">
+      <ul class="vlist"></ul>
+      <p class="readout big" role="status"></p>
+    </div>
+  </section>
+
+  <section id="cause" class="scene split flip">
+    <div class="say">
+      <h2 data-chapter="The cause" data-chapter-pt="A causa" data-pt="Tudo vinha de uma limitação: uma política pertencia a um só cofre">It came down to one constraint: a policy belonged to a single vault</h2>
+      <p data-pt="Comecei pelo sistema por trás dos ecrãs: que papéis existiam, o que cada um podia fazer, o que uma política controlava. A maior parte do trabalho repetido vinha dessa limitação, por isso propus invertê-la.">I started with the system behind the screens: which roles existed, what each could do, what a policy controlled. Most of the repeated work came from that one constraint, so I proposed turning it around.</p>
+      <p data-pt="Aquilo a que chamávamos política passou a ser uma regra. A política passou a ser o que reúne as regras e as pessoas e abrange os cofres que o cliente escolher.">What we called a policy became a rule. The policy became the thing that holds the rules and the people, and covers as many vaults as the client picks.</p>
+      <p data-pt="O compromisso: um cofre que precise de regras próprias pode continuar a ter a sua política, pelo que pode haver mais do que uma para gerir.">The trade-off: a vault that needs its own rules can still have its own policy, so there can be more than one policy to look after.</p>
+      <aside class="case-xnote"><p data-pt="O título é o que descobri, e a ideia vem daí. O cofre 5 fica fora da fusão porque as regras são diferentes.">The heading is what I found, and the idea follows from it. Vault 5 stays out of the merge because its rules differ.</p></aside>
+    </div>
+    <div class="stage tpl">
+      <div class="pol">
+        <h3 data-pt="Política de tesouraria">Treasury policy</h3>
+        <p class="pol-n"></p>
+        <div class="pol-rule"><span data-pt="Para">For</span><span class="tag" data-pt="Qualquer operação do cofre">Any vault operation</span><span data-pt="o quórum é">then quorum is</span>
+          <span class="step"><button type="button" data-q="-1" aria-label="Fewer approvals" data-pt-aria-label="Menos aprovações">−</button><output class="tag q"></output><button type="button" data-q="1" aria-label="More approvals" data-pt-aria-label="Mais aprovações">+</button></span></div>
+        <button class="btn" type="button" data-merge data-pt="Juntar as políticas iguais">Merge the matching policies</button>
+      </div>
+      <ul class="vlist"></ul>
+      <p class="readout" role="status"></p>
+    </div>
+  </section>
+
+  <section id="conflict" class="scene split">
+    <div class="say">
+      <h2 data-chapter="The conflict" data-chapter-pt="O conflito" data-pt="O papel dizia uma coisa, as políticas podiam dizer outra">Your role said one thing, your policies could say another</h2>
+      <p data-pt="Uma política partilhada passou a ter pessoas além de regras, e isso trouxe à tona um problema antigo. Os papéis e as políticas tinham crescido como dois sistemas separados.">A shared policy now held people as well as rules, and that brought up an older problem. Roles and policies had grown up as two separate systems.</p>
+      <p data-pt="Propus um híbrido entre acesso por papéis e acesso por atributos. O papel define a base. Os administradores pertencem à política de administração. Os operadores pertencem a uma ou mais políticas de cofre e em cada uma podem iniciar operações, ou iniciá-las e aprová-las.">I proposed a hybrid of role-based and attribute-based access. The role sets the baseline. Admins belong to the admin policy. Operators belong to one or more vault policies, and in each they can start operations, or start and approve them.</p>
+      <p data-pt="Os engenheiros opuseram-se, porque implicava mudar a estrutura no backend. Apresentei-a ao nosso responsável de produto, que ficou convencido, e avançámos.">Engineers pushed back, because it meant changing how things were structured in the backend. I pitched it to our head of product, who was convinced, and we went ahead.</p>
+      <aside class="case-xnote"><p data-pt="Primeiro a contradição, depois o modelo. A oposição está no texto principal porque isto podia ter parado aqui.">The contradiction comes first, then the model. The pushback is in the main text because this could have stopped here.</p></aside>
+    </div>
+    <div class="stage roles">
+      <div class="person"><span class="ava" aria-hidden="true">EJ</span><div><h3>Emma J</h3><p>emma.j@example.com</p></div></div>
+      <fieldset class="seg"><legend data-pt="Papel">Role</legend><label><input type="radio" name="role" value="op" checked><span data-pt="Operador">Operator</span></label><label><input type="radio" name="role" value="ad"><span data-pt="Administrador">Administrator</span></label></fieldset>
+      <div class="perms"></div>
+      <p class="readout big" role="status"></p>
+    </div>
+  </section>
+
+  <section id="rules" class="scene split wide">
+    <div class="say">
+      <h2 data-chapter="The rules" data-chapter-pt="As regras" data-pt="Os clientes queriam regras mais finas, e uma regra ainda não tinha forma">Clients wanted finer rules, and a rule had no shape yet</h2>
+      <p data-pt="Deixámos as condições de fora até fechar como uma regra se construía e avaliava. A resposta foi uma frase: uma operação, uma condição opcional e um resultado.">We held conditions back until we had settled how a rule would be built and evaluated. The answer was a sentence: an operation, an optional condition, and an outcome.</p>
+      <p data-pt="As regras correm de cima para baixo e aplica-se a primeira que corresponder. Uma regra por omissão no fim garante que todas as operações têm resposta.">Rules run from top to bottom and the first match applies. A default at the end means every operation gets an answer.</p>
+      <p data-pt="A frase é a mesma na web, no iOS e no back office.">The sentence is the same on the web, on iOS and in the back office.</p>
+      <details><summary data-pt="Porquê frases">Why sentences</summary><p data-pt="Cada parte é uma etiqueta, por isso uma regra constrói-se depressa e lê-se de relance. O esquema também diz como acrescentar operações e condições, para que o próximo tipo de regra não precise de um ecrã novo. O motor corre hoje nas aplicações da Anchorage Digital e da Porto. As condições vieram com o projeto seguinte.">Each part is a tag, so a rule is quick to build and easy to scan. The framework also says how to add operations and conditions, so the next rule type doesn’t need a new screen. The engine now runs in both the Anchorage Digital and Porto apps. Conditions came with the follow-up project.</p></details>
+      <aside class="case-xnote"><p data-pt="O mesmo levantamento corre duas vezes, antes e depois de a regra existir. A miniatura usa a lógica do motor real: aplica-se a primeira que corresponder.">The same withdrawal runs twice, before and after its rule is written. The miniature uses the logic of the real engine: the first match applies.</p></aside>
+    </div>
+    <div class="stage engine">
+      <form class="send">
+        <span data-pt="Enviar">Send a</span>
+        <select aria-label="Operation to send" data-pt-aria-label="Operação a enviar" data-s="op"><option value="w" data-pt="um levantamento">withdrawal</option><option value="s" data-pt="uma operação de staking">staking operation</option><option value="o" data-pt="outra operação">different operation</option></select>
+        <span class="to"><span data-pt="para">to</span> <select aria-label="Destination" data-pt-aria-label="Destino" data-s="to"><option value="t" data-pt="um endereço de confiança">a trusted address</option><option value="n" data-pt="um endereço novo">a new address</option></select></span>
+        <button class="btn" type="submit" data-pt="Executar">Run it</button>
+      </form>
+      <ol class="rules"></ol>
+      <p class="readout big" role="status"></p>
+    </div>
+  </section>
+
+  <section id="old-mess" class="scene end">
+    <canvas class="dots" data-dots="policies" aria-hidden="true"></canvas>
+    <div class="endcopy">
+      <h2 data-chapter="The old mess" data-chapter-pt="A confusão antiga" data-pt="Os clientes existentes ainda tinham a velha&nbsp;confusão">Existing clients still had the old&nbsp;mess</h2>
+      <p data-pt="Um modelo melhor só para cofres novos deixava todos os outros com as suas cópias. Por isso arrumámos por eles. Procurámos cofres com a mesma configuração, avisámos os clientes e juntámos automaticamente as políticas iguais. Quem quisesse um cofre com política própria podia separá-lo depois.">A better model for new vaults would have left everyone else with their copies. So we did the tidying for them. We looked for vaults with the same configuration, sent the clients a heads-up, and merged the matching policies automatically. A client who wanted a vault on its own policy could detach it afterwards.</p>
+      <p data-pt="A migração eliminou mais de 2500 políticas, a maioria de cerca de 200 clientes maiores.">The migration removed more than 2,500 policies, most of them from around 200 larger clients.</p>
+      <p class="readout big" role="status" data-pt="2500 pontos, um por cada política.">2,500 dots, one for each policy.</p>
+      <aside class="case-xnote"><p data-pt="O último obstáculo vem mesmo antes do resultado. Cada ponto é uma política, e os pontos saem à medida que a migração as funde.">The last obstacle sits just before the result. One dot is one policy, and they leave as the migration merges them.</p></aside>
+    </div>
+  </section>
+
+  <section id="ken-again" class="scene s-vaults fin">
+    <div class="vaults" data-grid="once" aria-hidden="true"></div>
+    <div class="under">
+      <div>
+        <h2 data-chapter="Ken again" data-chapter-pt="O Ken outra vez" data-pt="O Ken outra vez, e os mesmos quarenta cofres">Ken again, and the same forty vaults</h2>
+        <p data-pt="Para esse cliente, mais de 40 operações passaram a uma, e mais de 80 aprovações passaram a um mínimo de duas. Estimamos que o tempo de trabalho desceu de cerca de 5 horas para menos de 10 minutos, sem contar a espera entre aprovadores.">For that client, more than 40 operations became one, and more than 80 approvals became a minimum of two. We estimate the hands-on time fell from about 5 hours to under 10 minutes, without counting the wait between approvers.</p>
+        <p data-pt="Mais de 1400 organizações clientes usam políticas partilhadas. Em janeiro de 2026 recebi o Impact Award da Anchorage por este projeto e pelas regras condicionais que se seguiram.">More than 1,400 client organisations are on shared policies. In January 2026 I received Anchorage’s Impact Award for this project and the conditional rules that followed it.</p>
+        <details><summary data-pt="Ver o ecrã da política">See the policy screen</summary><figure><img loading="lazy" width="1200" height="900" src="/assets/images/cases/anchorage-policies/hero.webp" alt="The Treasury policy screen with its rules and people." data-pt-alt="O ecrã da política de tesouraria, com as suas regras e pessoas."><figcaption data-pt="Redesenhado com dados de exemplo.">Redrawn with sample data.</figcaption></figure></details>
+      </div>
+      <div class="ops">
+        <p class="mine" data-pt="Da primeira vez foram 40 operações e 80 aprovações.">The first time, it took 40 operations and 80 approvals.</p>
+        <p class="readout big once" role="status"></p>
+      </div>
+    </div>
+    <aside class="case-xnote"><p data-pt="A tarefa do primeiro ecrã, feita de uma só vez. A contagem antiga fica ao lado da nova para as poderes comparar.">The job from the first screen, done once. The old count stays beside the new one so you can compare them.</p></aside>
+  </section>
+</StoryShell>

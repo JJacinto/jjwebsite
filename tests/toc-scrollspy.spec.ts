@@ -50,14 +50,20 @@ test.describe('side TOC scroll-spy', () => {
     }
   });
 
+  /* The case now opens on a full-width story, where there is no room for the
+     TOC. It comes back over the text column, so that is where it is measured. */
   test('shows only where it clears the case text', async ({ page }) => {
+    await page.setViewportSize({ width: 1600, height: 800 });
     await page.goto(CASE_URL);
+    await expect(page.locator('.case-toc-rail')).toBeHidden();
+    const toSummary = () => page.locator('#case-summary').evaluate(el => el.scrollIntoView({ block: 'start', behavior: 'instant' }));
     const rail = page.locator('.case-toc-rail');
     for (const width of [1100, 1280, 1360, 1440, 1600]) {
       await page.setViewportSize({ width, height: 800 });
+      await toSummary();
       await expect.poll(() => page.evaluate(() => {
         const railEl = document.querySelector('.case-toc-rail')!;
-        const column = document.querySelector('.case-wrap .container')!;
+        const column = document.querySelector('.case-wrap .story ~ .container')!;
         const textEnd = column.getBoundingClientRect().right - parseFloat(getComputedStyle(column).paddingRight);
         const clears = railEl.getBoundingClientRect().left >= textEnd;
         return clears === (getComputedStyle(railEl).visibility === 'visible');
@@ -65,6 +71,7 @@ test.describe('side TOC scroll-spy', () => {
     }
     await expect(rail).toBeVisible();
     await page.setViewportSize({ width: 1280, height: 800 });
+    await toSummary();
     await expect(rail).toBeHidden();
   });
 });

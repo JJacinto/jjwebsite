@@ -1,0 +1,92 @@
+---
+import StoryShell from './StoryShell.astro';
+---
+<StoryShell story="webinar">
+  <section id="problem" class="scene split hero-w">
+    <div class="say">
+      <h1 data-chapter="The problem" data-chapter-pt="O problema" data-pt="Todos os anfitriões tinham a mesma&nbsp;página">Every host got the same&nbsp;page</h1>
+      <p class="lede" data-pt="Os webinars do On-Air arrancaram com uma personalização mínima. O formulário pedia nome próprio, apelido e email, e o registo era um único interruptor. Os anfitriões queriam que a página se parecesse com a sua marca e queriam fazer as suas próprias perguntas.">On-Air webinars launched with bare-bones customisation. The form asked for first name, last name and email, and registration was a single switch. Hosts wanted the page to look like their brand, and they wanted to ask their own questions.</p>
+      <p class="do" data-pt="No registo, a única escolha era ligado ou desligado.">For registration, on or off was the only choice.</p>
+      <label class="onoff"><input type="checkbox" role="switch" data-reg checked><span></span><b class="lbl" data-pt="Registo">Registration</b></label>
+      <p class="readout" role="status" data-pt="O registo está ligado. Não há mais nada para configurar.">Registration is on. There is nothing else to set.</p>
+      <p class="facts" data-pt="StreamYard On-Air. Senior / Staff Product Designer: lead designer, investigação e revisão de código front-end, num trio com um PM e um responsável de engenharia. Quatro meses.">StreamYard On-Air. Senior / Staff Product Designer: lead designer, researcher, front-end code reviewer, in a trio with a PM and an engineering lead. Four months.</p>
+      <details><summary data-pt="Como soubemos">How we heard about it</summary><p data-pt="Dezenas de chamadas de suporte e de vendas, chamadas semanais com clientes e comentários em town halls. Depois, entrevistas e testes de conceito com anfitriões mostraram como organizam um webinar e onde o fluxo falhava.">Dozens of support and sales calls, weekly customer calls and town hall comments. Interviews and concept tests with hosts then showed how they organise a webinar and where the flow hurt.</p></details>
+      <aside class="case-xnote"><p data-pt="O ecrã mostra o que um anfitrião tinha: um interruptor e uma página que não era sua. A página está redesenhada a cinzento.">The screen shows what a host had: one switch and a page that isn’t theirs. The page is redrawn in grey.</p></aside>
+    </div>
+    <div class="stage bare"><div class="guest" data-guest="hero"></div></div>
+  </section>
+
+  <section id="easy-answer" class="scene split flip">
+    <div class="say">
+      <h2 data-chapter="The easy answer" data-chapter-pt="A resposta fácil" data-pt="Um editor de páginas resolvia, e tínhamos quatro&nbsp;meses">A page builder would have fixed it, and we had four&nbsp;months</h2>
+      <p data-pt="Um editor completo dava o máximo controlo aos anfitriões. Também implicava construir um criador de sites: um motor de layout e uma biblioteca completa de componentes, que não cabiam em quatro meses.">A full editor gave hosts the most control. It also meant building a website builder: a layout engine and a full component library, which four months didn’t cover.</p>
+      <p data-pt="Por isso lançámos modelos com pequenas pré-visualizações em tempo real. Os anfitriões escolhem o modelo, o tipo de letra, o logótipo e a cor. Não controlam o layout, mas a página parece deles.">So we shipped templates with small live previews. Hosts choose the template, font, logo and colour. They don’t control the layout, but the page looks like theirs.</p>
+      <p class="do" data-pt="O mesmo webinar, o mesmo conteúdo. Só mudam as escolhas do anfitrião.">Same webinar, same content. Only the host’s choices change.</p>
+      <details><summary data-pt="O que não construímos">What we didn’t build</summary><figure><img loading="lazy" width="1024" height="728" src="/assets/images/cases/sy-webinar/4a.webp" alt="An early design of a webinar editor with page background, logo, thumbnail, brand colour and font controls." data-pt-alt="Um primeiro desenho de um editor de webinars, com controlos para fundo da página, logótipo, miniatura, cor da marca e tipo de letra."><figcaption data-pt="Uma primeira exploração do editor.">An early exploration of the editor.</figcaption></figure><p data-pt="A marca saiu primeiro, para os anfitriões terem valor cedo e a engenharia poder começar os campos de registo.">Branding went out first, so hosts got value early and engineering could start on registration fields.</p></details>
+      <aside class="case-xnote"><p data-pt="Primeiro a resposta tentadora, depois a razão para não a seguirmos. Os três modelos da miniatura foram desenhados para esta página.">The tempting answer comes first, then why we couldn’t take it. The three templates in the miniature are drawn for this page.</p></aside>
+    </div>
+    <div class="stage tmpl">
+      <fieldset class="thumbs"><legend data-pt="Modelo">Template</legend></fieldset>
+      <div class="two">
+        <fieldset class="seg"><legend data-pt="Tipo de letra">Font</legend><label><input type="radio" name="font" value="body" checked><span data-pt="Sem serifa">Sans</span></label><label><input type="radio" name="font" value="serif"><span class="f-serif" data-pt="Com serifa">Serif</span></label><label><input type="radio" name="font" value="head"><span class="f-head" data-pt="Forte">Heavy</span></label></fieldset>
+        <fieldset class="seg"><legend data-pt="Logótipo">Logo</legend><label><input type="radio" name="logo" value="circle" checked><span data-pt="Círculo">Circle</span></label><label><input type="radio" name="logo" value="bars"><span data-pt="Barras">Bars</span></label><label><input type="radio" name="logo" value="none"><span data-pt="Nenhum">None</span></label></fieldset>
+      </div>
+      <div class="guest" data-guest="tmpl"></div>
+    </div>
+  </section>
+
+  <section id="colour" class="scene rule">
+    <div class="rule-top">
+      <h2 data-chapter="Colour" data-chapter-pt="Cor" data-pt="Depois um anfitrião escolhe amarelo">Then a host picks yellow</h2>
+      <div class="say">
+        <p data-pt="Queríamos que o anfitrião escolhesse uma cor e dela saísse a paleta toda. Isso só funciona se todas as cores funcionarem, e o texto branco desaparece em algumas.">We wanted a host to pick one colour and get the whole palette from it. That only works if every colour works, and white text disappears on some of them.</p>
+        <p class="do" data-pt="Uma cor muda esta página toda.">One colour changes this whole page.</p>
+        <div class="swatches" role="group" aria-label="Brand colour" data-pt-aria-label="Cor da marca"></div>
+      </div>
+    </div>
+    <div class="bigbtns">
+      <figure><span class="bb raw" data-pt="Registar">Register</span><figcaption><span data-pt="Texto branco, sem regra.">White text, no rule.</span> <b class="c-raw"></b></figcaption></figure>
+      <figure><span class="bb ruled" data-pt="Ainda sem regra">No rule yet</span><figcaption class="cap-ruled"><span data-pt="Com a regra.">With the rule.</span> <b class="c-ruled"></b></figcaption></figure>
+    </div>
+    <div class="sliders">
+      <label><span data-pt="Matiz">Hue</span><input type="range" min="0" max="359" data-h></label>
+      <label><span data-pt="Luminosidade">Lightness</span><input type="range" min="20" max="90" data-l></label>
+      <div class="scale" aria-hidden="true"><i class="lim"><span>3:1</span></i><i class="dot"></i></div>
+      <div class="ruleline"><button class="btn quiet" type="button" data-rule data-pt="Ligar a regra">Switch the rule on</button><p class="readout" role="status"></p></div>
+    </div>
+    <div class="rule-foot">
+      <details><summary data-pt="Ver as regras tal como as escrevemos">See the rules as we wrote them</summary><figure><img loading="lazy" width="1024" height="718" src="/assets/images/cases/sy-webinar/5a.webp" alt="The working board with the colour calculation rules and previews of the registration page, emails and watch page." data-pt-alt="O quadro de trabalho com as regras de cálculo da cor e pré-visualizações da página de registo, dos emails e da página de visualização."><figcaption data-pt="O quadro do projeto.">The board from the project.</figcaption></figure><p data-pt="Se o branco sobre a cor escolhida ficar abaixo de 3:1, o botão ganha um contorno fino e o texto passa à mesma cor escurecida em 70%. O anfitrião nunca vê um aviso.">If white on the picked colour falls below 3:1, the button gets a thin outline and its text becomes the same colour darkened by 70%. The host never sees a warning.</p></details>
+      <aside class="case-xnote"><p data-pt="O texto falha primeiro, depois a regra liga-se e resolve. Uma entrada, um resultado que ninguém desenhou e uma regra que o mantém utilizável: uma interface gerada precisa do mesmo. Esta não tinha IA.">The text breaks first, then the rule comes on and fixes it. One input, an output nobody drew, and a rule that keeps it usable: generated UI needs the same thing. This one had no AI in it.</p></aside>
+    </div>
+  </section>
+
+  <section id="questions" class="scene split wide">
+    <div class="say">
+      <h2 data-chapter="Questions" data-chapter-pt="Perguntas" data-pt="Os anfitriões ainda não podiam fazer as suas perguntas">Hosts still couldn’t ask their own questions</h2>
+      <p data-pt="A marca teve 78% de utilização nas primeiras três semanas. Isso deu-nos confiança para construir os campos de registo e deu-me argumentos para propor algo maior do que um modal: uma página de definições para cada webinar, com a vista do convidado ao lado.">Branding saw 78% usage in its first three weeks. That gave us the confidence to build registration fields, and gave me the case to pitch something bigger than a modal: a settings page for each webinar, with the guest’s view beside it.</p>
+      <p data-pt="A investigação fixou a primeira versão em cinco tipos de campo.">Research settled the first version on five field types.</p>
+      <details><summary data-pt="Ver o que foi lançado">See what shipped</summary><figure><img loading="lazy" width="1600" height="939" src="/assets/images/cases/sy-webinar/7c.webp" alt="The shipped registration settings page: fields on the left and the guest page preview on the right." data-pt-alt="A página de definições do registo tal como foi lançada: campos à esquerda e pré-visualização da página do convidado à direita."><figcaption data-pt="A página de definições do registo.">The registration settings page.</figcaption></figure></details>
+      <aside class="case-xnote"><p data-pt="A segunda necessidade do primeiro ecrã regressa, ainda por resolver, e a página de definições responde-lhe.">The second need from the first screen comes back, still unsolved, and the settings page answers it.</p></aside>
+    </div>
+    <div class="stage builder">
+      <div class="edit">
+        <h3 data-pt="Campos">Fields</h3>
+        <ul class="fields"></ul>
+        <div class="adds" role="group" aria-label="Add a field" data-pt-aria-label="Acrescentar um campo"></div>
+        <fieldset class="toggles"><legend data-pt="Página">Page</legend><label><input type="checkbox" data-t="thumb" checked><span data-pt="Miniatura">Thumbnail</span></label><label><input type="checkbox" data-t="desc" checked><span data-pt="Descrição">Description</span></label></fieldset>
+        <p class="readout" role="status" data-pt="O nome e o email ficam sempre no topo, porque a segurança do webinar depende deles.">Name and email stay on top, because webinar security depends on them.</p>
+      </div>
+      <div class="guest" data-guest="form"></div>
+    </div>
+  </section>
+
+  <section id="what-changed" class="scene end">
+    <canvas class="dots" data-dots="webinar" aria-hidden="true"></canvas>
+    <div class="endcopy">
+      <h2 data-chapter="What changed" data-chapter-pt="O que mudou" data-pt="Um em cada três webinars usou&#8209;o em quatro meses">One in three webinars used it within four months</h2>
+      <p data-pt="32,9% de todos os webinars, com mais de 6000 campos personalizados criados. Os webinars semanais passaram de cerca de 200 para cerca de 600 nos meses após o lançamento, e a percentagem de inscritos que apareceu para assistir subiu de cerca de 10% para cerca de 15%.">32.9% of all webinars, with more than 6,000 custom fields created. Weekly webinars went from about 200 to about 600 in the months after release, and the share of registrants who showed up to watch rose from about 10% to about 15%.</p>
+      <p class="readout big" role="status" data-pt="Cerca de 200 webinars por semana, um ponto cada.">About 200 webinars a week, one dot each.</p>
+      <aside class="case-xnote"><p data-pt="O crescimento está desenhado à escala real, um ponto por cada webinar. O texto diz «após o lançamento» e não afirma mais do que isso.">The growth is drawn at true scale, one dot for each webinar. The text says “after release” and claims no more than that.</p></aside>
+    </div>
+  </section>
+</StoryShell>

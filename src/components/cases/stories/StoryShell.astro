@@ -1,0 +1,28 @@
+---
+// Frame shared by the three case stories: icons, the styled wrapper, the script and the play control.
+import { versioned } from '../../../lib/script-url';
+import '../../../styles/case-stories.css';
+
+interface Props { story: 'policies' | 'webinar' | 'system'; }
+const { story } = Astro.props;
+---
+<svg width="0" height="0" class="sprite" aria-hidden="true">
+  <symbol id="i-up" viewBox="0 0 20 20"><path d="M10 16V4M5 9l5-5 5 5"/></symbol>
+  <symbol id="i-down" viewBox="0 0 20 20"><path d="M10 4v12M5 11l5 5 5-5"/></symbol>
+  <symbol id="i-x" viewBox="0 0 20 20"><path d="m5 5 10 10M15 5 5 15"/></symbol>
+  <symbol id="i-check" viewBox="0 0 20 20"><path d="m4 10.5 4 4 8-9"/></symbol>
+  <symbol id="i-lock" viewBox="0 0 20 20"><path d="M5 9h10v7H5zM7 9V6.5a3 3 0 0 1 6 0V9"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 20 20"><path d="M10 4v12M4 10h12"/></symbol>
+  <symbol id="i-vault" viewBox="0 0 20 20"><path d="M3 3.5h14v12H3zM5.5 15.5V18M14.5 15.5V18M13.5 7.5v4"/><circle cx="8.5" cy="9.5" r="2.3"/></symbol>
+</svg>
+
+<div class="story" data-story={story}>
+  <slot />
+  <button class="player" type="button" hidden aria-label="Pause the animation" data-pt-aria-label="Pausar a animação">
+    <svg class="ic ic-pause" viewBox="0 0 20 20" aria-hidden="true"><path d="M7 5v10M13 5v10"/></svg>
+    <svg class="ic ic-play" viewBox="0 0 20 20" aria-hidden="true"><path d="M7 5l8 5-8 5z"/></svg>
+    <svg class="ic ic-replay" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 10a5 5 0 1 0 1.6-3.7M6 3v3.6h3.6"/></svg>
+  </button>
+</div>
+
+<script is:inline src={versioned('/scripts/case-stories.js')} defer></script>

@@ -1,0 +1,75 @@
+---
+import StoryShell from './StoryShell.astro';
+---
+<StoryShell story="system">
+  <section id="problem" class="scene drift" data-state="off">
+    <h1 data-chapter="The problem" data-chapter-pt="O problema" aria-label="Designs and code had drifted apart" data-pt-aria-label="O design e o código tinham divergido"><span aria-hidden="true" data-pt="<i>O</i> <i>design</i> <i>e</i> <i>o</i> <i>código</i> <i>tinham</i> <i>divergido</i>"><i>Designs</i> <i>and</i> <i>code</i> <i>had</i> <i>drifted</i> <i>apart</i></span></h1>
+    <div class="saves" aria-hidden="true"><span data-pt="Guardar">Save</span><span data-pt="Guardar">Save</span><span data-pt="Guardar">Save</span><span data-pt="Guardar">Save</span><span data-pt="Guardar">Save</span></div>
+    <div class="under">
+      <div>
+        <p class="lede" data-pt="Alguns componentes do StreamYard existiam em cinco ou mais variantes. Os designers refaziam-nos porque as dimensões e o espaçamento não batiam certo. Os engenheiros reconstruíam ou ajustavam o que já existia.">Some StreamYard components existed in five or more variations. Designers kept redoing them because dimensions and spacing were off. Engineers kept rebuilding or adjusting what already existed.</p>
+        <p class="facts" data-pt="Design system do StreamYard. Lead designer e responsável pelo design system. 2 design leads, 6 designers, 7 engenheiros de 6 equipas de produto, 1 engineering manager. 10 meses.">StreamYard design system. Lead designer and design system manager. 2 design leads, 6 designers, 7 engineers from 6 product teams, 1 engineering manager. 10 months.</p>
+      </div>
+      <div class="ops"><p class="readout big" role="status" data-pt="Cinco versões de um botão Guardar, e um título a condizer.">Five versions of one Save button, and a heading to match.</p><p class="fine" data-pt="A divergência foi desenhada para esta página.">The drift is drawn for this page.</p></div>
+    </div>
+    <aside class="case-xnote"><p data-pt="O título diverge como os componentes divergiam. Os botões são corrigidos um a um, e as correções não se aguentam.">The title drifts the way the components had. The buttons get fixed one at a time, and the fixes don’t hold.</p></aside>
+  </section>
+
+  <section id="no-team" class="scene split">
+    <div class="say">
+      <h2 data-chapter="No team" data-chapter-pt="Sem equipa" data-pt="Resolver isto pedia uma equipa, e não havia nenhuma">Fixing it needed a team, and there wasn’t one</h2>
+      <p data-pt="Uma auditoria à utilização dos componentes mostrou a escala. O produto já era grande e estava em produção, não havia nada montado no Figma e a equipa de design estava no limite, sem orçamento para crescer.">An audit of component usage showed the scale. The product was already large and live, nothing was set up in Figma, and the design team was at full capacity with no budget to grow.</p>
+      <p data-pt="Por isso o sistema teve de ser construído por designers e engenheiros de seis equipas de produto, que já tinham outro trabalho. Conduzi workshops para acordar os pontos de controlo por que um componente passa, da ideia à adoção. Passaram a fazer parte da documentação de cada componente.">So the system had to be built by designers and engineers from six product teams, who already had other work. I led workshops to agree on the checkpoints a component goes through, from idea to adoption. They became part of every component’s documentation.</p>
+      <p class="do" data-pt="Este é um novo Tooltip a passar por eles.">This is a new Tooltip going through them.</p>
+      <details><summary data-pt="Ver o fluxo original">See the original flow</summary><figure><img loading="lazy" width="1024" height="527" src="/assets/images/cases/sy-ds/contribution-model.webp" alt="Version 2 of the contribution model as a flowchart: decide to build, adjust or reuse, then share and validate the need." data-pt-alt="Versão 2 do modelo de contribuição em fluxograma: decidir entre construir, ajustar ou reutilizar, depois partilhar e validar a necessidade."><figcaption data-pt="Versão 2 do modelo de contribuição.">Version 2 of the contribution model.</figcaption></figure></details>
+      <aside class="case-xnote"><p data-pt="Primeiro a auditoria e a falta de orçamento, porque são a razão de o modelo existir. As perguntas e os desfechos vêm do quadro do projeto, palavra por palavra sempre que cabem.">The audit and the missing budget come first, because they are why the model exists. The questions and endings come from the project’s own board, word for word where they fit.</p></aside>
+    </div>
+    <div class="stage flow">
+      <ol class="trail"></ol>
+      <div class="ask" role="group" aria-live="polite"></div>
+    </div>
+  </section>
+
+  <section id="numbers" class="scene split wide">
+    <div class="say">
+      <h2 data-chapter="The numbers" data-chapter-pt="Os números" data-pt="A divergência estava nos pequenos números">The drift was in the small numbers</h2>
+      <p data-pt="Um raio aqui, um padding ali. Por isso começámos pelos tokens de base e depois especificámos cada componente com todos os tipos, variantes, tamanhos, estados e tokens de espaçamento.">A radius here, some padding there. So we started with foundational tokens, then specified each component with every type, variant, size, state and spacing token.</p>
+      <p data-pt="Com variáveis com âmbito, o tema inteiro passava de claro a escuro numa só definição.">Scoped variables meant the whole theme could switch between light and dark with one setting.</p>
+      <p class="do" data-pt="Os cinco botões alinham-se quando partilham tokens. Quando um token muda, o resto deste caso muda também.">The five buttons line up once they share tokens. When a token changes, the rest of this case changes too.</p>
+      <details><summary data-pt="Ver a especificação de um componente">See a component spec</summary><figure><img loading="lazy" width="1024" height="640" src="/assets/images/cases/sy-ds/button-spec.webp" alt="The button specification in light and dark, with spacing, sizes, loading state and usage guidance." data-pt-alt="A especificação do botão em claro e escuro, com espaçamento, tamanhos, estado de carregamento e orientações de uso."><figcaption data-pt="A especificação do botão, nos dois temas.">The button spec, in both themes.</figcaption></figure></details>
+      <aside class="case-xnote"><p data-pt="Os botões do primeiro ecrã regressam, e desta vez a correção aguenta-se. Os valores dos tokens foram criados para esta página.">The buttons from the first screen come back, and this time the fix holds. The token values are made for this page.</p></aside>
+    </div>
+    <div class="stage tokens">
+      <div class="lineup" data-state="off"><div class="saves" aria-hidden="true"><span data-pt="Guardar">Save</span><span data-pt="Guardar">Save</span><span data-pt="Guardar">Save</span><span data-pt="Guardar">Save</span><span data-pt="Guardar">Save</span></div>
+      <div class="ruleline"><button class="btn quiet" type="button" data-align data-pt="Dar os mesmos tokens aos cinco">Give all five the same tokens</button><p class="readout" role="status" data-pt="Os mesmos cinco botões do primeiro ecrã.">The same five buttons from the first screen.</p></div></div>
+      <div class="knobs">
+        <fieldset class="tsw"><legend data-pt="primária">primary</legend></fieldset>
+        <label><span data-pt="raio">radius</span><input type="range" min="0" max="22" value="8" data-tok="r"></label>
+        <label><span data-pt="espaço">space</span><input type="range" min="8" max="20" value="13" data-tok="s"></label>
+        <button class="btn quiet" type="button" data-theme-btn data-pt="Mudar para claro">Switch to light</button>
+      </div>
+      <div class="sheet"></div>
+    </div>
+  </section>
+
+  <section id="adoption" class="scene split flip">
+    <div class="say">
+      <h2 data-chapter="Adoption" data-chapter-pt="Adoção" data-pt="Um componente publicado podia ficar por usar">A published component could still go unused</h2>
+      <p data-pt="Construí-lo era metade do trabalho. Escrevemos objetivos para as duas áreas: componentes documentados para os designers, merges e adoção para os engenheiros. Conduzi um ponto de situação semanal para os acompanhar, por isso a última coluna do quadro é a adoção.">Building it was half the work. We wrote goals for both crafts: documented components for designers, merges and adoption for engineers. I ran a weekly sync to track them, so the last column on the board is adoption.</p>
+      <details><summary data-pt="Ver o quadro real">See the real board</summary><figure><img loading="lazy" width="1024" height="652" src="/assets/images/cases/sy-ds/progress-board.webp" alt="The Jira board with To do, In progress, Ready to publish, Published and In adoption columns." data-pt-alt="O quadro do Jira com as colunas To do, In progress, Ready to publish, Published e In adoption."><figcaption data-pt="O quadro do design system no Jira.">The design system board in Jira.</figcaption></figure></details>
+      <aside class="case-xnote"><p data-pt="A cena parte do risco, e a última coluna do quadro responde-lhe.">The scene starts from the risk, and the last column of the board answers it.</p></aside>
+    </div>
+    <div class="stage board"></div>
+  </section>
+
+  <section id="sale" class="scene end">
+    <canvas class="dots" data-dots="system" aria-hidden="true"></canvas>
+    <div class="endcopy">
+      <h2 data-chapter="The sale" data-chapter-pt="A venda" data-pt="Seis equipas num só roadmap, até a venda o parar">Six teams on one roadmap, until the sale stopped it</h2>
+      <p data-pt="Foram desenhados e documentados mais de 15 componentes. A acessibilidade WCAG AA e a sincronização entre design e código ficaram parcialmente feitas, e o modo escuro vinha a caminho.">More than 15 components were designed and documented. Accessibility to WCAG AA and the sync between design and code were partly done, and dark mode was on its way.</p>
+      <p data-pt="O projeto parou mais cedo quando a nossa empresa-mãe foi vendida. Nessa altura, a adoção parcial já tinha reduzido trabalho repetido a designers e engenheiros front-end, e o produto estava mais consistente.">The project stopped early when our parent company was sold. By then the partial rollout had already cut repeated work for designers and front-end engineers, and the product was more consistent.</p>
+      <p class="readout big" role="status" data-pt="Seis equipas, cada uma no seu carril.">Six teams, each on its own track.</p>
+      <aside class="case-xnote"><p data-pt="Os resultados parciais são apresentados como parciais. As equipas juntam-se e o movimento para a meio, como o projeto.">The partial results are called partial. The teams come together and the motion stops mid-turn, like the project.</p></aside>
+    </div>
+  </section>
+</StoryShell>
